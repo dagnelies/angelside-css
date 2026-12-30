@@ -14,7 +14,6 @@ const NAV = {
   Foundation: ["layout", "typography", "surfaces", "colors"],
   Components: ["button", "form", "card", "table", "nav", "tabs", "details", "dialog", "menu", "note", "badge", "avatar", "progress", "tooltip"],
   "Landing page": ["mockup", "review", "stats", "steps", "icon", "cta", "reveal"],
-  Project: ["extending"],
 };
 
 const read = (path) => readFileSync(path, "utf8");
@@ -92,11 +91,13 @@ const pages = Object.values(NAV).flat().map((slug) => {
 });
 const bySlug = Object.fromEntries(pages.map((page) => [page.slug, page]));
 
+const icon = (slug) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[slug] ?? ""}"/></svg>`;
+
 // Rendered twice per page, in the sidebar and the phone menu, so each needs its own accordion name.
 const navigation = (current, name) =>
   `<nav aria-label="Documentation">${Object.entries(NAV).map(([group, slugs], i) =>
     `<details name="${name}"${slugs.includes(current) || (i === 0 && !bySlug[current]) ? " open" : ""}><summary>${group}</summary><ul>${slugs.map((slug) =>
-      `<li><a href="${slug}.html"${slug === current ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[slug] ?? ""}"/></svg>${bySlug[slug].title}</a></li>`).join("")}</ul></details>`).join("")}</nav>`;
+      `<li><a href="${slug}.html"${slug === current ? ' aria-current="page"' : ""}>${icon(slug)}${bySlug[slug].title}</a></li>`).join("")}</ul></details>`).join("")}</nav>`;
 
 function write(slug, title, content) {
   const html = fill(template, { ...shared, title, content, navigation: navigation(slug, "menu") });
@@ -121,7 +122,9 @@ pages.forEach(({ slug, source, parts, title }, i) => {
 
 // The home page marks its code samples with <script type="text/html">…</script>.
 const home = read("docs/home.html").replace(/<script type="text\/(\w+)">([^]*?)<\/script>/g, (_, lang, code) => `<div class="code" data-theme="dark">${highlight(code, lang)}</div>`);
-write("index", "Angelside CSS · Featherlight simplicity", fill(home, shared));
+const components = [...NAV.Components, ...NAV["Landing page"]].map((slug) =>
+  `<a class="card" href="${slug}.html"><span class="icon">${icon(slug)}</span>${bySlug[slug].title}</a>`).join("\n");
+write("index", "Angelside CSS · Featherlight simplicity", fill(home, { ...shared, components }));
 
 // A script rather than JSON, so search also works from file://
 const index = pages.flatMap((page) => page.parts.map(({ level, ...entry }) => entry));

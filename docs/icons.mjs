@@ -30,5 +30,4 @@ export default {
   icon: `${circle}M9 10v.01M15 10v.01M8.5 14.5c2 2 5 2 7 0`,
   cta: "M4 10v4h3l9 5V5l-9 5zM20 10v4",
   reveal: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
-  extending: "M4 4h16v16H4zM12 8v8M8 12h8",
 };

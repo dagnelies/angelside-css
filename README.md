@@ -36,7 +36,6 @@ Import only what you need:
 ```shell
 npm install
 npm run build   # dist/ (framework) and site/ (docs and demos)
-npm run dev     # rebuild on change
 ```
 
-Then open `site/index.html`. No server is needed. See `docs/pages/extending.md` for how to add a component.
+Then open `site/index.html`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the project structure and how to add a component.

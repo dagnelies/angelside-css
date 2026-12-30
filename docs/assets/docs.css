@@ -33,7 +33,17 @@ nav[aria-label="Documentation"] {
   & summary { padding: 0.75rem; }
   & a { display: flex; align-items: center; gap: 0.7rem; }
   & :is(a, summary):focus-visible { outline-offset: -3px; } /* the accordion clips what is outside */
-  & svg { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  & svg { flex: none; width: 1.2rem; height: 1.2rem; }
+}
+:is(nav[aria-label="Documentation"], .component-list) svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Seven tiles in a row on the full page width, two on phones. */
+.component-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--as-space);
+  & > a { margin: 0; padding: calc(var(--as-space) * 1.25) calc(var(--as-space) * 0.5); font-weight: 600; text-align: center; }
+  & .icon { margin-inline: auto; }
 }
 
 /* The sidebar is a panel in the navbar's material, reaching the window's edge while its links stay on the page grid. */
