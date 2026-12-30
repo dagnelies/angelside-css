@@ -23,8 +23,8 @@ Theme it with a few properties:
 Import only what you need:
 
 ```css
-@import "angelside/src/core.css";
-@import "angelside/src/components/button.css";
+@import "angelside-css/core.css";
+@import "angelside-css/components/button.css";
 ```
 
 ## Development

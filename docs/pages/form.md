@@ -54,7 +54,7 @@ Add help text with `<small>`.
 
 ```html demo
 <label>Volume <input type="range" value="60"></label>
-<label>Colour <input type="color" value="#4cb8f5"></label>
+<label>Colour <input type="color" value="#087cbc"></label>
 <label>Attachment <input type="file"></label>
 ```
 

@@ -39,12 +39,12 @@ That page is complete: a sticky header, centred content and dark mode are alread
 Every component is a separate file in `src/components`. Import `core.css` first, then what you need:
 
 ```css
-@import "angelside/src/core.css";
-@import "angelside/src/components/button.css";
-@import "angelside/src/components/form.css";
+@import "angelside-css/core.css";
+@import "angelside-css/components/button.css";
+@import "angelside-css/components/form.css";
 ```
 
-These are plain CSS imports. They work directly in the browser, and any bundler will flatten them for production. Components depend on the core and never on each other.
+These paths are for a bundler, which finds the package and flattens the imports. Without one, copy `src/` into your project and import the files by relative path, such as `./src/core.css`. Components depend on the core and never on each other.
 
 | Part | Contains |
 | --- | --- |

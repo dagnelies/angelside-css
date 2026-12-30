@@ -32,8 +32,11 @@
   <button class="success">Approve</button>
   <button class="soft danger">Reject</button>
   <button class="ghost info">Details</button>
+  <button class="neutral">Skip</button>
 </div>
 ```
+
+A `.neutral` button stays close to the page background, in light and dark mode.
 
 ## States
 

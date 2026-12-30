@@ -27,6 +27,16 @@
     &:disabled, &[aria-disabled="true"] { opacity: 0.5; filter: saturate(0.4); pointer-events: none; }
   }
 
+  /* Neutral stays close to the page, light or dark. Before .soft and .ghost, so that they still win. */
+  :where(.neutral):where(button, input, [role="button"], .button) {
+    --tone: light-dark(color-mix(in oklab, var(--paper), var(--ink) 11%), color-mix(in oklab, var(--paper), var(--ink) 27%));
+    border-color: var(--line);
+    color: var(--ink);
+    text-shadow: none;
+    background: linear-gradient(var(--tone), color-mix(in oklab, var(--tone), #000 calc(var(--depth) * 6%)));
+    box-shadow: inset 0 1px 0 var(--shine), var(--raise-1);
+  }
+
   /* Secondary: same shape in the surface material. Reset buttons get it for free. */
   :where(.soft, [type="reset"]):where(button, input, [role="button"], .button) {
     border-color: var(--line);

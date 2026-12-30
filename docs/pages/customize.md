@@ -14,7 +14,7 @@ Set them on `:root`, after or before Angelside is loaded.
 
 | Property | Default | Controls |
 | --- | --- | --- |
-| `--accent` | `#4cb8f5` | Buttons, links, selection, and the faint tint in every neutral |
+| `--accent` | `#087cbc` | Buttons, links, selection, and the faint tint in every neutral |
 | `--success` `--warning` `--danger` `--info` | | The [colour classes](colors.html) |
 | `--depth` | `1` | Strength of all shadows and gradients. `0` is flat, `2` is dramatic |
 | `--radius` | `0.75rem` | Corners. Cards are a bit rounder, small controls a bit tighter |

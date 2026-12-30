@@ -3,7 +3,7 @@
 @layer angelside.tokens {
   /* 1. The knobs. This is the public API: override any of them. */
   :root {
-    --accent: #4cb8f5;
+    --accent: #087cbc;
     --success: #2c7a3d;
     --warning: #dc960f;
     --danger: #c2352f;
@@ -26,7 +26,7 @@
   :where(.warning) { --accent: var(--warning); }
   :where(.danger) { --accent: var(--danger); }
   :where(.info) { --accent: var(--info); }
-  :where(.neutral) { --accent: light-dark(#4d5759, #606b6e); }
+  :where(.neutral) { --accent: light-dark(#555, #696969); } /* pure grey: browsers drop the hue of near-greys, and the derived shades turn pink */
 
   /* 3. Light / dark. Follows the OS unless told otherwise. */
   [data-theme="light"], :root:has([name="theme"][value="light"]:checked) { color-scheme: light; }

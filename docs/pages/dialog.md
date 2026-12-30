@@ -45,5 +45,5 @@ A form with `method="dialog"` closes it. `closedby="any"` also lets people click
 Where `command` is missing, open the dialog yourself:
 
 ```html
-<button onclick="document.getElementById(confirm_dialog.showModal()#39;confirmconfirm_dialog.showModal()#39;).showModal()">Delete project</button>
+<button onclick="document.getElementById('confirm').showModal()">Delete project</button>
 ```
