@@ -22,9 +22,9 @@ You can also use several `<section>` elements in place of `<main>` content to bu
 
 ```html demo
 <div class="cols-1-2-3">
-  <div class="sunk">One</div>
-  <div class="sunk">Two</div>
-  <div class="sunk">Three</div>
+  <div class="sunk">One column on small screens</div>
+  <div class="sunk">Two columns on medium screens</div>
+  <div class="sunk">Three columns on large screens</div>
 </div>
 ```
 
@@ -36,7 +36,17 @@ The three numbers stand for:
 | Second | Medium, from `48rem` |
 | Third | Large, from `64rem` |
 
-Three columns is the most, and the number can only grow with the screen: `.cols-1-1-2`, `.cols-1-1-3`, `.cols-1-2-2`, `.cols-1-2-3`, `.cols-1-3-3`, `.cols-2-2-3` and `.cols-2-3-3`. For the same number everywhere, write it once: `.cols-2` or `.cols-3`.
+The last number carries on to larger screens, so you can leave out repeats:
+
+| Short | Same as |
+| --- | --- |
+| `.cols-2` | `.cols-2-2-2` |
+| `.cols-3` | `.cols-3-3-3` |
+| `.cols-1-2` | `.cols-1-2-2` |
+| `.cols-1-3` | `.cols-1-3-3` |
+| `.cols-2-3` | `.cols-2-3-3` |
+
+`.cols-1-1-2`, `.cols-1-1-3`, `.cols-1-2-3` and `.cols-2-2-3` have no short form. Three columns is the most, and the number can only grow with the screen.
 
 ## Automatic columns
 
