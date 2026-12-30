@@ -24,7 +24,7 @@ Add help text with `<small>`.
 ## Side by side
 
 ```html demo
-<div class="grid" style="--min: 10rem">
+<div class="cols-2">
   <label>City <input type="text"></label>
   <label>Postcode <input type="text"></label>
 </div>
@@ -33,7 +33,7 @@ Add help text with `<small>`.
 ## Checkbox, radio and switch
 
 ```html demo
-<div class="grid" style="--min: 11rem">
+<div class="cols-1-3-3">
   <div>
     <label><input type="checkbox" checked> Newsletter</label>
     <label><input type="checkbox"> Product updates</label>

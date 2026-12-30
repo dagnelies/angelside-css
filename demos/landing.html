@@ -21,30 +21,77 @@
 </header>
 <main>
   <section class="hero">
-    <h1>One budget the whole team can see</h1>
-    <p>Tidepool collects spending from every card and shows what is left, before anyone has to ask.</p>
-    <div class="row">
+    <h1 class="reveal now">One budget the whole team can see</h1>
+    <p class="reveal now" style="--delay: 0.1s">Tidepool collects spending from every card and shows what is left, before anyone has to ask.</p>
+    <div class="row reveal now" style="--delay: 0.2s">
       <a class="button large" href="#pricing">Start free</a>
-      <a class="button soft large" href="#features">How it works</a>
+      <a class="button soft large" href="#how">How it works</a>
     </div>
   </section>
 
-  <section class="grid" aria-label="Example budget">
-    <article>
-      <header><strong>Travel</strong> <span class="badge success">On track</span></header>
-      <h2>€ 2,140 left</h2>
-      <meter max="100" low="60" high="85" optimum="20" value="46" aria-label="Travel budget used"></meter>
-    </article>
-    <article>
-      <header><strong>Software</strong> <span class="badge warning">Watch</span></header>
-      <h2>€ 310 left</h2>
-      <meter max="100" low="60" high="85" optimum="20" value="78" aria-label="Software budget used"></meter>
-    </article>
-    <article>
-      <header><strong>Events</strong> <span class="badge danger">Over soon</span></header>
-      <h2>€ 45 left</h2>
-      <meter max="100" low="60" high="85" optimum="20" value="96" aria-label="Events budget used"></meter>
-    </article>
+  <section>
+    <div class="browser reveal now" data-url="tidepool.example/budgets" style="--delay: 0.3s" inert>
+      <div class="cols-1-3-3">
+        <article>
+          <header><strong>Travel</strong> <span class="badge success">On track</span></header>
+          <h2>€ 2,140 left</h2>
+          <meter max="100" low="60" high="85" optimum="20" value="46"></meter>
+        </article>
+        <article>
+          <header><strong>Software</strong> <span class="badge warning">Watch</span></header>
+          <h2>€ 310 left</h2>
+          <meter max="100" low="60" high="85" optimum="20" value="78"></meter>
+        </article>
+        <article>
+          <header><strong>Events</strong> <span class="badge danger">Over soon</span></header>
+          <h2>€ 45 left</h2>
+          <meter max="100" low="60" high="85" optimum="20" value="96"></meter>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <dl class="stats">
+      <div><dt>Teams</dt><dd>4,200</dd></div>
+      <div><dt>Receipts filed</dt><dd>1.8 M</dd></div>
+      <div><dt>Average setup</dt><dd>9 min</dd></div>
+      <div><dt>Rating</dt><dd>4.6</dd></div>
+    </dl>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li class="reveal"><h3>Connect</h3><p>Link the cards you already have.</p></li>
+      <li class="reveal"><h3>Set budgets</h3><p>One for each team, trip or project.</p></li>
+      <li class="reveal"><h3>Relax</h3><p>Everyone sees what is left, all the time.</p></li>
+    </ol>
+  </section>
+
+  <section class="split">
+    <div class="reveal left">
+      <h2>In your pocket, too</h2>
+      <p>Take a photo of the receipt at the table. By the time you leave, it is filed.</p>
+      <ul class="checks">
+        <li>Matches receipts to card payments</li>
+        <li>Works without a connection</li>
+        <li>Asks only when it is unsure</li>
+      </ul>
+    </div>
+    <div class="reveal right">
+      <div class="phone" inert>
+        <h3>Good morning</h3>
+        <article>
+          <small>Left for travel</small>
+          <h2>€ 2,140</h2>
+          <progress value="46" max="100"></progress>
+        </article>
+        <p role="note" class="success">Lunch, € 38. Filed.</p>
+        <label><input type="checkbox" role="switch" checked> Daily summary</label>
+        <button>Add receipt</button>
+      </div>
+    </div>
   </section>
 
   <section id="features">
@@ -74,25 +121,46 @@
     </div>
   </section>
 
+  <section>
+    <h2>What teams say</h2>
+    <div class="cols-1-3-3">
+      <figure class="reveal">
+        <span class="stars" role="img" aria-label="5 out of 5 stars"></span>
+        <blockquote>We stopped asking who paid for what.</blockquote>
+        <figcaption><span class="avatar">IA</span> <strong>Ines Aalto</strong> <small>Studio manager</small></figcaption>
+      </figure>
+      <figure class="reveal">
+        <span class="stars" role="img" aria-label="5 out of 5 stars"></span>
+        <blockquote>Set up during lunch, used by everyone the same afternoon.</blockquote>
+        <figcaption><span class="avatar success">TR</span> <strong>Tomás Reyes</strong> <small>Founder</small></figcaption>
+      </figure>
+      <figure class="reveal">
+        <span class="stars" style="--stars: 4" role="img" aria-label="4 out of 5 stars"></span>
+        <blockquote>I would like more export formats, but the CSV has everything our accountant needs.</blockquote>
+        <figcaption><span class="avatar neutral">YM</span> <strong>Yuki Mori</strong> <small>Finance lead</small></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="pricing">
     <h2>Pricing</h2>
-    <div class="grid">
+    <div class="cols-1-3-3">
       <article>
         <header><h3>Solo</h3></header>
         <h2>Free</h2>
-        <ul><li>One budget</li><li>Two cards</li></ul>
+        <ul class="checks"><li>One budget</li><li>Two cards</li></ul>
         <footer><button class="soft">Choose Solo</button></footer>
       </article>
-      <article>
+      <article class="featured">
         <header><h3>Team</h3> <span class="badge">Most teams</span></header>
         <h2>€ 6 <small>per person, monthly</small></h2>
-        <ul><li>Unlimited budgets</li><li>Approvals</li><li>CSV export</li></ul>
+        <ul class="checks"><li>Unlimited budgets</li><li>Approvals</li><li>CSV export</li></ul>
         <footer><button>Choose Team</button></footer>
       </article>
       <article>
         <header><h3>Company</h3></header>
         <h2>€ 11 <small>per person, monthly</small></h2>
-        <ul><li>Everything in Team</li><li>Single sign-on</li></ul>
+        <ul class="checks"><li>Everything in Team</li><li>Single sign-on</li></ul>
         <footer><button class="soft">Choose Company</button></footer>
       </article>
     </div>
@@ -112,6 +180,12 @@
       <summary>Can we leave with our data?</summary>
       <p>Yes. The export contains everything, including receipts.</p>
     </details>
+  </section>
+
+  <section class="cta reveal zoom">
+    <h2>See your budget by tonight</h2>
+    <p>Free for one budget and two cards. No credit card needed.</p>
+    <div class="row"><a class="button soft large" href="#pricing">Start free</a></div>
   </section>
 </main>
 <footer><small>Tidepool is a fictional product and a demo page for <a href="../index.html">Angelside</a>.</small></footer>

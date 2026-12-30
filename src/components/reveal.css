@@ -1,0 +1,30 @@
+/* .reveal fades in while it scrolls into view. Variants: .left .right .zoom, and .now to play on load instead. */
+@layer angelside.components {
+  /* Only ever hides something where it is sure to come back: not in print, nor without scroll-driven animations. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal {
+      --shift: 0 2.5rem;
+      --grow: 1;
+      &.left { --shift: -4rem 0; }
+      &.right { --shift: 4rem 0; }
+      &.zoom { --shift: 0 0; --grow: 0.85; }
+      &.now { animation: angelside-reveal 0.7s ease-out var(--delay, 0s) backwards; }
+
+      /* Ends once the element is fully in, so the last one on a page completes too. */
+      @supports (animation-timeline: view()) {
+        &:not(.now) {
+          /* Not the shorthand: Lightning CSS would merge the timeline into it, which browsers reject. */
+          animation-name: angelside-reveal;
+          animation-timing-function: linear;
+          animation-fill-mode: backwards;
+          animation-timeline: view();
+          animation-range: entry 0% entry min(100%, 16rem);
+        }
+      }
+    }
+    /* Things waiting beside the page must not make it scroll sideways. On <body> itself, clip would turn into hidden. */
+    body > :has(.reveal) { overflow-x: clip; }
+  }
+
+  @keyframes angelside-reveal { from { opacity: 0; translate: var(--shift); scale: var(--grow); } }
+}

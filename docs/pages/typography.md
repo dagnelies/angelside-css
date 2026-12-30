@@ -44,7 +44,7 @@ Use `.muted` for secondary text, and `.visually-hidden` for text meant only for 
 ## Lists
 
 ```html demo
-<div class="grid">
+<div class="cols-1-3-3">
   <ul>
     <li>Raised</li>
     <li>Carved</li>
@@ -58,6 +58,15 @@ Use `.muted` for secondary text, and `.visually-hidden` for text meant only for 
     <dd>Light, strong and shaped by air.</dd>
   </dl>
 </div>
+```
+
+Add `.checks` to a list to tick off what is included:
+
+```html demo
+<ul class="checks">
+  <li>Unlimited projects</li>
+  <li>Cancel at any time</li>
+</ul>
 ```
 
 ## Code block

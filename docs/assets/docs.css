@@ -91,8 +91,7 @@ nav[aria-label="Documentation"] h2, .toc h2 { margin: 1.25rem 0 0.4rem 0.75rem; 
 .demo .code { margin: 0; }
 .demo pre { border-width: 0; border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px); }
 
-.playground { grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 48rem) { .playground { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.playground { align-items: start; }
 .playground label { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.5rem; gap: var(--space); align-items: center; }
 .playground output { font: 0.875rem var(--font-mono); text-align: end; }
 

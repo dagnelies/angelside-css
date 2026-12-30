@@ -35,7 +35,7 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 
 - A custom property resolves `var()` where it is declared. Tokens derived from `--primary` or `--depth` are therefore declared again on the selector lists in `tokens.css`. Add new derived tokens there, not on `:root` alone.
 - `:where()` has zero specificity, so within one layer it loses to a plain element selector such as `h3`, whatever the order.
-- Resetting margins on children breaks `<dialog>` and `[popover]`, which use `margin: auto` to centre. Exclude them, as `.grid` and `.row` do.
+- Resetting margins on children breaks `<dialog>` and `[popover]`, which use `margin: auto` to centre. Exclude them, as `.cols-*` and `.row` do.
 - Vendor pseudo-elements (`::-webkit-*`, `::-moz-*`) can't share a selector list.
 
 ## Adding or changing a component

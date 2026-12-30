@@ -21,13 +21,16 @@
     & > :last-child:not(footer, dialog, [popover]) { margin-bottom: 0; }
   }
 
-  /* In a grid, footers line up along the bottom edge. */
-  .grid > :where(article, .card):has(> footer) {
+  /* In columns, footers line up along the bottom edge. */
+  :is([class^="cols-"], [class*=" cols-"]) > :where(article, .card):has(> footer) {
     display: flex;
     flex-direction: column;
     & > footer { margin-top: auto; }
     & > :nth-last-child(2) { margin-bottom: var(--pad); }
   }
+
+  /* The one to pick, such as the recommended plan. */
+  :where(article, .card).featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--raise-3); }
 
   a.card {
     transition: translate 0.2s, box-shadow 0.2s;

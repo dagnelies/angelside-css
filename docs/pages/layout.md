@@ -1,6 +1,6 @@
 # Layout
 
-Landmark elements lay out the page. Four classes cover most of the rest.
+Landmark elements lay out the page. A few classes cover most of the rest.
 
 ## Page shell
 
@@ -16,17 +16,41 @@ Direct children of `<body>` stretch across the window while their content stays 
 
 You can also use several `<section>` elements in place of `<main>` content to build full-width bands.
 
-## Grid
+## Columns
 
-`.grid` fits as many equal columns as it can. `--min` sets the smallest column width, `16rem` by default.
+`.cols-1-2-3` makes one column on small screens, two on medium and three on large ones.
 
 ```html demo
-<div class="grid" style="--min: 9rem">
+<div class="cols-1-2-3">
   <div class="sunk">One</div>
   <div class="sunk">Two</div>
   <div class="sunk">Three</div>
 </div>
 ```
+
+The three numbers stand for:
+
+| Number | Screen |
+| --- | --- |
+| First | Small, such as phones |
+| Second | Medium, from `48rem` |
+| Third | Large, from `64rem` |
+
+Three columns is the most, and the number can only grow with the screen: `.cols-1-1-2`, `.cols-1-1-3`, `.cols-1-2-2`, `.cols-1-2-3`, `.cols-1-3-3`, `.cols-2-2-3` and `.cols-2-3-3`. For the same number everywhere, write it once: `.cols-2` or `.cols-3`.
+
+## Automatic columns
+
+`.cols-auto` makes each column as wide as its content, shares out the space that is left, and wraps when the columns no longer fit.
+
+```html demo
+<div class="cols-auto">
+  <label>Street <input type="text"></label>
+  <label>Postcode <input type="text"></label>
+  <label>City <input type="text"></label>
+</div>
+```
+
+It suits short content, such as fields or figures. A long paragraph wants a whole row for itself, so use numbered columns for text.
 
 ## Row
 
@@ -49,6 +73,24 @@ You can also use several `<section>` elements in place of `<main>` content to bu
   <aside><nav>…</nav></aside>
   <div>…</div>
 </main>
+```
+
+## Split
+
+`.split` puts two things side by side, such as text and a picture. They stack on small screens. Swap them in the HTML to change sides.
+
+```html demo
+<div class="split">
+  <div>
+    <h3>See where it went</h3>
+    <p>Every payment lands in a budget by itself.</p>
+    <button class="soft">Learn more</button>
+  </div>
+  <div class="browser" data-url="tidepool.example" inert>
+    <label>Travel <progress value="46" max="100"></progress></label>
+    <label>Software <progress value="78" max="100"></progress></label>
+  </div>
+</div>
 ```
 
 ## Hero

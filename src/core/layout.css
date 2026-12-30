@@ -1,4 +1,4 @@
-/* Page shell from landmarks, and four layout classes. */
+/* Page shell from landmarks, and the layout classes. */
 @layer angelside.base {
   /* Full-bleed bands whose content stays centred: no wrapper needed. */
   body > :where(header, main, section, footer) {
@@ -32,14 +32,32 @@
 
   main > section + section { margin-top: calc(var(--space) * 4); }
 
-  /* As many equal columns as fit. Tune with style="--min: 20rem". */
-  .grid {
+  /* Equal columns on small, medium and large screens: .cols-1-2-3. One number stands for all three. */
+  :is([class^="cols-"], [class*=" cols-"]) {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 16rem)), 1fr));
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: calc(var(--space) * 1.25);
+    --cols: 1;
   }
+  .cols-2, .cols-2-2-2, .cols-2-2-3, .cols-2-3-3 { --cols: 2; }
+  .cols-3, .cols-3-3-3 { --cols: 3; }
+  @media (min-width: 48rem) {
+    .cols-1-2-2, .cols-1-2-3 { --cols: 2; }
+    .cols-1-3-3, .cols-2-3-3 { --cols: 3; }
+  }
+  @media (min-width: 64rem) {
+    .cols-1-1-2 { --cols: 2; }
+    .cols-1-1-3, .cols-1-2-3, .cols-2-2-3 { --cols: 3; }
+  }
+  /* Columns as wide as their content, wrapping when they no longer fit. */
+  .cols-auto {
+    display: flex;
+    flex-wrap: wrap;
+    & > * { flex: 1 1 auto; max-width: 100%; }
+  }
+
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 0.75); }
-  :is(.grid, .row):not(:last-child) { margin-bottom: calc(var(--space) * 1.25); }
+  :is([class^="cols-"], [class*=" cols-"], .row):not(:last-child) { margin-bottom: calc(var(--space) * 1.25); }
 
   /* <aside> beside the content, stacked on small screens. */
   .sidebar {
@@ -53,6 +71,15 @@
     }
   }
 
+  /* Two halves, such as text and a picture. Stacked on small screens. */
+  .split {
+    display: grid;
+    gap: calc(var(--space) * 3);
+    align-items: center;
+    & > * { min-width: 0; }
+    @media (min-width: 48rem) { grid-template-columns: 1fr 1fr; }
+  }
+
   .hero {
     padding-block: clamp(1.5rem, 5vw, 4rem);
     text-align: center;
@@ -64,5 +91,5 @@
 }
 
 @layer angelside.utilities {
-  :is(.grid, .row) > :not(dialog, [popover]) { margin-block: 0; }
+  :is([class^="cols-"], [class*=" cols-"], .row, .split) > :not(dialog, [popover]) { margin-block: 0; }
 }

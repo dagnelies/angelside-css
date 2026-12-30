@@ -11,7 +11,7 @@ Use `data-theme` on the page, or on any part of it:
 ```
 
 ```html demo
-<div class="grid">
+<div class="cols-1-2-2">
   <div data-theme="light" class="raised">
     <p>Always light.</p>
     <button>Save</button>

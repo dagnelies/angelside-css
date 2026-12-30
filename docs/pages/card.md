@@ -30,12 +30,31 @@
 
 An image placed first in the card runs to its edges.
 
-## Card links
+## Featured
 
-`.card` turns other elements into cards. Links lift on hover. In a [grid](layout.html), cards share the same height.
+`.featured` makes one card stand out among its neighbours, such as the plan you recommend.
 
 ```html demo
-<div class="grid" style="--min: 12rem">
+<div class="cols-1-2-2">
+  <article>
+    <h3>Solo</h3>
+    <p>For one person.</p>
+    <footer><button class="soft">Choose Solo</button></footer>
+  </article>
+  <article class="featured">
+    <h3>Team</h3>
+    <p>For up to ten people.</p>
+    <footer><button>Choose Team</button></footer>
+  </article>
+</div>
+```
+
+## Card links
+
+`.card` turns other elements into cards. Links lift on hover. In [columns](layout.html), cards share the same height.
+
+```html demo
+<div class="cols-1-2-2">
   <a href="#" class="card">
     <h3>Guides</h3>
     <p class="muted">Step by step.</p>

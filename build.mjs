@@ -12,6 +12,7 @@ const NAV = {
   Start: ["getting-started", "customize", "color-modes"],
   Foundation: ["layout", "typography", "surfaces", "colors"],
   Components: ["button", "form", "card", "table", "nav", "tabs", "details", "dialog", "menu", "note", "badge", "avatar", "progress", "tooltip"],
+  "Landing page": ["mockup", "review", "stats", "steps", "icon", "cta", "reveal"],
   Project: ["extending"],
 };
 
@@ -111,7 +112,7 @@ pages.forEach(({ slug, source, parts, title }, i) => {
 <aside class="site-nav">${navigation(slug)}</aside>
 <div class="doc">
 <div>${fill(md.render(source), shared)}
-<nav class="grid pager" aria-label="Next and previous page">${link(pages[i - 1], "Previous")}${link(pages[i + 1], "Next")}</nav></div>
+<nav class="cols-1-2-2 pager" aria-label="Next and previous page">${link(pages[i - 1], "Previous")}${link(pages[i + 1], "Next")}</nav></div>
 <aside class="toc">${toc.length > 1 ? `<nav aria-label="On this page"><h2>On this page</h2><ul>${toc.map((s) => `<li><a href="${s.url}">${escape(s.title)}</a></li>`).join("")}</ul></nav>` : ""}</aside>
 </div></main>`);
 });

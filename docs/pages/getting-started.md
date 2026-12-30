@@ -69,10 +69,11 @@ button { text-transform: uppercase; }
 
 Angelside targets current versions of Chrome, Edge, Safari and Firefox. It relies on `light-dark()`, `color-mix()`, relative colours, `:has()` and nesting.
 
-Three newer features degrade gracefully:
+Four newer features degrade gracefully:
 
 | Feature | Without it |
 | --- | --- |
 | Anchor positioning | [Menus](menu.html) open centred on the screen |
 | `command` attribute | [Dialogs](dialog.html) need one line of script to open |
 | `::details-content` | [Accordions](details.html) open without animating |
+| Scroll-driven animations | [Reveals](reveal.html) are visible from the start |
