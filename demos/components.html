@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All components · Angelside</title>
 <link rel="stylesheet" href="../dist/angelside.css">
-<style>section[id] { margin-top: calc(var(--space) * 4) }</style>
+<style>section[id] { margin-top: calc(var(--as-space) * 4) }</style>
 </head>
 <body>
 <header>
@@ -23,7 +23,7 @@
   </fieldset>
 </header>
 
-<main class="sidebar" style="--aside: 12rem">
+<main class="sidebar" style="--as-aside: 12rem">
   <aside>
     <nav aria-label="On this page">
       <ul>
@@ -44,8 +44,8 @@
   <div>
     <section class="hero">
       <h1 class="reveal now">All components</h1>
-      <p class="reveal now" style="--delay: 0.1s">Everything in Angelside on one page, to compare at a glance.</p>
-      <div class="row reveal now" style="--delay: 0.2s">
+      <p class="reveal now" style="--as-delay: 0.1s">Everything in Angelside on one page, to compare at a glance.</p>
+      <div class="row reveal now" style="--as-delay: 0.2s">
         <a class="button large" href="#buttons">Start looking</a>
         <a class="button soft large" href="../getting-started.html">Read the docs</a>
       </div>
@@ -76,7 +76,7 @@
       </div>
       <hr>
       <p class="muted">A plain divider above, a labelled one below.</p>
-      <div role="separator">or</div>
+      <div class="divider">or</div>
     </section>
 
     <section id="surfaces">
@@ -139,8 +139,8 @@
           </fieldset>
           <label><input type="checkbox" checked> Newsletter</label>
           <label><input type="checkbox" disabled> Unavailable</label>
-          <label><input type="checkbox" role="switch" checked> Wi-Fi</label>
-          <label><input type="checkbox" role="switch"> Bluetooth</label>
+          <label><input type="checkbox" class="switch" checked> Wi-Fi</label>
+          <label><input type="checkbox" class="switch"> Bluetooth</label>
           <label>Volume <input type="range" value="60"></label>
           <label>Colour <input type="color" value="#087cbc"></label>
           <label>Attachment <input type="file"></label>
@@ -304,11 +304,11 @@
 
     <section id="messages">
       <h2>Messages</h2>
-      <p role="note">Drafts are saved automatically.</p>
-      <p role="note" class="info"><strong>New.</strong> You can now export to CSV.</p>
-      <p role="note" class="success"><strong>Payment received.</strong> Thank you.</p>
-      <p role="note" class="warning"><strong>Your card expires soon.</strong> Update it before June.</p>
-      <p role="note" class="danger"><strong>Upload failed.</strong> The file is larger than 20 MB.</p>
+      <p class="note">Drafts are saved automatically.</p>
+      <p class="note info"><strong>New.</strong> You can now export to CSV.</p>
+      <p class="note success"><strong>Payment received.</strong> Thank you.</p>
+      <p class="note warning"><strong>Your card expires soon.</strong> Update it before June.</p>
+      <p class="note danger"><strong>Upload failed.</strong> The file is larger than 20 MB.</p>
     </section>
 
     <section id="landing">
@@ -335,7 +335,7 @@
             <h2>€ 2,140</h2>
             <progress value="46" max="100"></progress>
           </article>
-          <label><input type="checkbox" role="switch" checked> Daily summary</label>
+          <label><input type="checkbox" class="switch" checked> Daily summary</label>
           <button>Add receipt</button>
         </div>
         <div class="browser reveal right" data-url="tidepool.example" inert>
@@ -353,7 +353,7 @@
           <p>Ready before you are.</p>
         </article>
         <figure class="reveal">
-          <span class="stars" style="--stars: 4.5" role="img" aria-label="4.5 out of 5 stars"></span>
+          <span class="stars" style="--as-stars: 4.5" role="img" aria-label="4.5 out of 5 stars"></span>
           <blockquote>Set up during lunch, used by everyone the same afternoon.</blockquote>
           <figcaption><span class="avatar">TR</span> <strong>Tomás Reyes</strong> <small>Founder, Alto</small></figcaption>
         </figure>

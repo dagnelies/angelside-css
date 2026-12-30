@@ -12,12 +12,12 @@
     <h2>€ 2,140</h2>
     <progress value="46" max="100"></progress>
   </article>
-  <label><input type="checkbox" role="switch" checked> Daily summary</label>
+  <label><input type="checkbox" class="switch" checked> Daily summary</label>
   <button>Add receipt</button>
 </div>
 ```
 
-`--phone` sets the width, `17rem` by default.
+`--as-phone` sets the width, `17rem` by default.
 
 ## Browser
 

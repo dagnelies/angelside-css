@@ -2,12 +2,12 @@
 @layer angelside.components {
   [popover]:where(:not(dialog)) {
     max-width: 22rem;
-    padding: var(--space);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: var(--ink);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-3);
+    padding: var(--as-space);
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
+    color: var(--as-ink);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-3);
     opacity: 0;
     translate: 0 -0.5rem;
     transition: opacity 0.15s, translate 0.15s, overlay 0.15s allow-discrete, display 0.15s allow-discrete;
@@ -33,20 +33,20 @@
     & :is(a, button) {
       display: flex;
       justify-content: space-between;
-      gap: var(--space);
+      gap: var(--as-space);
       width: 100%;
-      padding: calc(var(--space) * 0.45) calc(var(--space) * 0.7);
+      padding: calc(var(--as-space) * 0.45) calc(var(--as-space) * 0.7);
       border: 0;
-      border-radius: calc(var(--radius) - 0.35rem);
+      border-radius: calc(var(--as-radius) - 0.35rem);
       font-weight: 500;
       text-align: start;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--as-ink);
       text-shadow: none;
       background: none;
       box-shadow: none;
-      &:is(.success, .warning, .danger, .info) { color: var(--primary-ink); }
-      &:is(:hover, :focus-visible) { filter: none; background: var(--primary-soft); }
+      &:is(.success, .warning, .danger, .info) { color: var(--as-primary-ink); }
+      &:is(:hover, :focus-visible) { filter: none; background: var(--as-primary-soft); }
     }
   }
 }

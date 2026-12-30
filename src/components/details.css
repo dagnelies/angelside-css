@@ -2,10 +2,10 @@
 @layer angelside.components {
   details {
     interpolate-size: allow-keywords;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
 
     &:has(+ details) { margin-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
     & + & { border-top: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
@@ -13,24 +13,24 @@
     &::details-content {
       height: 0;
       overflow: clip;
-      padding-inline: var(--space);
+      padding-inline: var(--as-space);
       transition: height 0.25s, content-visibility 0.25s allow-discrete;
     }
     &[open]::details-content { height: auto; }
-    &[open] { padding-bottom: var(--space); }
+    &[open] { padding-bottom: var(--as-space); }
   }
 
   summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space);
-    padding: calc(var(--space) * 0.75) var(--space);
+    gap: var(--as-space);
+    padding: calc(var(--as-space) * 0.75) var(--as-space);
     border-radius: inherit;
     font-weight: 600;
     cursor: pointer;
     &::-webkit-details-marker { display: none; }
-    &:hover { color: var(--primary-ink); }
+    &:hover { color: var(--as-primary-ink); }
     &::after {
       content: "";
       flex: none;

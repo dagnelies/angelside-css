@@ -19,7 +19,7 @@ A form with `method="dialog"` closes it. `closedby="any"` also lets people click
 </dialog>
 ```
 
-`--dialog` sets the width, `32rem` by default.
+`--as-dialog` sets the width, `32rem` by default.
 
 ## Drawer
 

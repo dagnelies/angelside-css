@@ -1,19 +1,19 @@
-/* .icon: a raised tile for an emoji or an inline <svg>. Size it with style="--size: 4rem". */
+/* .icon: a raised tile for an emoji or an inline <svg>. Size it with style="--as-size: 4rem". */
 @layer angelside.components {
   .icon {
     display: grid;
     place-content: center;
     flex: none;
-    width: var(--size, 3rem);
-    height: var(--size, 3rem);
-    margin-bottom: var(--space);
-    border: 1px solid var(--primary-line);
-    border-radius: var(--radius);
-    font-size: calc(var(--size, 3rem) * 0.5);
+    width: var(--as-size, 3rem);
+    height: var(--as-size, 3rem);
+    margin-bottom: var(--as-space);
+    border: 1px solid var(--as-primary-line);
+    border-radius: var(--as-radius);
+    font-size: calc(var(--as-size, 3rem) * 0.5);
     line-height: 1;
-    color: var(--primary-ink);
-    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
-    box-shadow: var(--raise-1);
+    color: var(--as-primary-ink);
+    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
+    box-shadow: var(--as-raise-1);
     & > svg { width: 1em; height: 1em; }
   }
 }

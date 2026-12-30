@@ -22,11 +22,11 @@ Create `src/components/rating.css`:
 ```css
 @layer angelside.components {
   .rating {
-    padding: calc(var(--space) * 0.5);
-    border-radius: var(--radius);
-    color: var(--on-primary);
-    background: var(--fill);
-    box-shadow: var(--raise-1);
+    padding: calc(var(--as-space) * 0.5);
+    border-radius: var(--as-radius);
+    color: var(--as-on-primary);
+    background: var(--as-fill);
+    box-shadow: var(--as-raise-1);
   }
 }
 ```
@@ -35,9 +35,9 @@ Then import it in `src/angelside.css`, document it in `docs/pages/rating.md`, an
 
 ## House rules
 
-- Style the element or its ARIA attribute. Add a class only when HTML has neither.
-- Never write a fixed colour or shadow. Use the [tokens](customize.html), so that dark mode, `--depth` and colour classes keep working.
-- Express every gap as `calc(var(--space) * n)`.
+- Style the element, and its state through attributes such as `disabled` or `aria-busy`. When HTML has no element for it, add a class. Never style a `role`.
+- Never write a fixed colour or shadow. Use the [tokens](customize.html), so that dark mode, `--as-depth` and colour classes keep working.
+- Express every gap as `calc(var(--as-space) * n)`.
 - Depend on the core only, never on another component.
 - Wrap element selectors in `:where()` when other components need to restyle them.
 

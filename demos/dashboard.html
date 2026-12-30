@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orders · Kiln</title>
 <link rel="stylesheet" href="../dist/angelside.css">
-<style>:root { --width: 84rem }</style>
+<style>:root { --as-width: 84rem }</style>
 </head>
 <body>
 <header>
@@ -15,7 +15,7 @@
     <label><input type="radio" name="theme" value="light"> Light</label>
     <label><input type="radio" name="theme" value="dark" checked> Dark</label>
   </fieldset>
-  <button class="ghost" popovertarget="account" aria-label="Account"><span class="avatar" style="--size: 2rem">MV</span></button>
+  <button class="ghost" popovertarget="account" aria-label="Account"><span class="avatar" style="--as-size: 2rem">MV</span></button>
   <menu popover id="account">
     <li><a href="#">Profile</a></li>
     <li><a href="#">Shop settings</a></li>
@@ -24,7 +24,7 @@
   </menu>
 </header>
 
-<main class="sidebar" style="--aside: 13rem">
+<main class="sidebar" style="--as-aside: 13rem">
   <aside>
     <nav aria-label="Shop">
       <ul>
@@ -45,7 +45,7 @@
       <button command="show-modal" commandfor="new-order">New order</button>
     </div>
 
-    <p role="status" class="warning"><strong>Two glazes are running low.</strong> Celadon and iron red need a refill this week.</p>
+    <p class="note warning"><strong>Two glazes are running low.</strong> Celadon and iron red need a refill this week.</p>
 
     <div class="cols-1-3-3">
       <article><small>Revenue this month</small><h2>€ 8,420</h2><span class="badge success">12% up</span></article>
@@ -91,7 +91,7 @@
       <label>Piece <select><option>Tea bowl</option><option>Tall vase</option><option>Serving plate</option></select></label>
       <label>Quantity <input type="number" min="1" value="1"></label>
     </div>
-    <label><input type="checkbox" role="switch"> Gift wrap</label>
+    <label><input type="checkbox" class="switch"> Gift wrap</label>
     <div class="row">
       <button>Create order</button>
       <button class="soft" formnovalidate>Cancel</button>

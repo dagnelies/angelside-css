@@ -1,29 +1,29 @@
 /* Labels wrap their control: <label>Email <input type="email"></label> */
 @layer angelside.components {
-  label { display: block; margin-bottom: var(--space); font-weight: 600; }
-  label > :is(progress, meter, [type="range"], [type="color"]) { margin-top: calc(var(--space) * 0.35); }
-  label + :is(button, .row) { margin-top: var(--space); }
-  label > small { display: block; margin-top: calc(var(--space) * 0.35); font-weight: 400; }
+  label { display: block; margin-bottom: var(--as-space); font-weight: 600; }
+  label > :is(progress, meter, [type="range"], [type="color"]) { margin-top: calc(var(--as-space) * 0.35); }
+  label + :is(button, .row) { margin-top: var(--as-space); }
+  label > small { display: block; margin-top: calc(var(--as-space) * 0.35); font-weight: 400; }
 
   /* Fields are carved into the page. */
   :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="reset"], [type="button"], [type="image"]), select, textarea) {
     display: block;
     width: 100%;
     min-width: 0;
-    padding: calc(var(--space) * 0.55) calc(var(--space) * 0.8);
-    border: 1px solid color-mix(in oklab, var(--ink) 24%, transparent);
-    border-radius: var(--radius);
+    padding: calc(var(--as-space) * 0.55) calc(var(--as-space) * 0.8);
+    border: 1px solid color-mix(in oklab, var(--as-ink) 24%, transparent);
+    border-radius: var(--as-radius);
     font-weight: 400;
     line-height: 1.5;
-    background-color: light-dark(#fff, var(--well));
-    box-shadow: var(--sink);
+    background-color: light-dark(#fff, var(--as-well));
+    box-shadow: var(--as-sink);
     transition: border-color 0.15s, outline-color 0.15s;
 
-    &:hover { border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
-    &:focus-visible { border-color: var(--primary-ink); outline-offset: 0; }
+    &:hover { border-color: color-mix(in oklab, var(--as-ink) 40%, transparent); }
+    &:focus-visible { border-color: var(--as-primary-ink); outline-offset: 0; }
     &:disabled { opacity: 0.55; cursor: not-allowed; }
-    &::placeholder { color: var(--ink-muted); opacity: 0.85; }
-    label > & { margin-top: calc(var(--space) * 0.35); }
+    &::placeholder { color: var(--as-ink-muted); opacity: 0.85; }
+    label > & { margin-top: calc(var(--as-space) * 0.35); }
     .row > & { width: auto; }
     .group > & { flex: 1; }
   }
@@ -31,20 +31,20 @@
 
   select:not([multiple], [size]) {
     appearance: none;
-    padding-inline-end: calc(var(--space) * 2.25);
+    padding-inline-end: calc(var(--as-space) * 2.25);
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
     background-size: 5px 5px;
-    background-position: calc(100% - var(--space) - 5px) 55%, calc(100% - var(--space)) 55%;
+    background-position: calc(100% - var(--as-space) - 5px) 55%, calc(100% - var(--as-space)) 55%;
     background-repeat: no-repeat;
   }
-  option { color: var(--ink); background: var(--surface); }
+  option { color: var(--as-ink); background: var(--as-surface); }
 
   /* Validation: native after interaction, or explicit through aria-invalid. */
-  :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) { border-color: var(--danger); }
-  :where(input, select, textarea)[aria-invalid="false"] { border-color: var(--success); }
-  /* The help text becomes the error message. Lightness as in --primary-ink, so that it stays readable. */
+  :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) { border-color: var(--as-danger); }
+  :where(input, select, textarea)[aria-invalid="false"] { border-color: var(--as-success); }
+  /* The help text becomes the error message. Lightness as in --as-primary-ink, so that it stays readable. */
   label:has(> :is(:user-invalid, [aria-invalid="true"])) > small {
-    color: light-dark(oklch(from var(--danger) min(l, 0.46) c h), oklch(from var(--danger) 0.8 c h));
+    color: light-dark(oklch(from var(--as-danger) min(l, 0.46) c h), oklch(from var(--as-danger) 0.8 c h));
   }
 
   /* Checkbox, radio, switch: carved when off, raised when on. */
@@ -54,7 +54,7 @@
     align-items: center;
     gap: 0 0.6em;
     width: fit-content;
-    margin-bottom: calc(var(--space) * 0.5);
+    margin-bottom: calc(var(--as-space) * 0.5);
     font-weight: 400;
     cursor: pointer;
     & > small { flex-basis: 100%; margin: 0; padding-inline-start: 2.17em; }
@@ -68,32 +68,32 @@
     height: 1.3em;
     margin: 0;
     vertical-align: -0.25em;
-    border: 1px solid color-mix(in oklab, var(--ink) 38%, transparent);
-    border-radius: min(var(--radius), 0.4em);
-    color: var(--on-primary);
-    background: light-dark(#fff, var(--well));
-    box-shadow: var(--sink);
+    border: 1px solid color-mix(in oklab, var(--as-ink) 38%, transparent);
+    border-radius: min(var(--as-radius), 0.4em);
+    color: var(--as-on-primary);
+    background: light-dark(#fff, var(--as-well));
+    box-shadow: var(--as-sink);
     cursor: pointer;
 
     &::before { content: ""; width: 0.75em; height: 0.75em; scale: 0; background: currentColor; transition: scale 0.15s, translate 0.15s; }
-    &:is(:checked, :indeterminate) { border-color: var(--fill-line); background: var(--fill); box-shadow: var(--raise-1); }
+    &:is(:checked, :indeterminate) { border-color: var(--as-fill-line); background: var(--as-fill); box-shadow: var(--as-raise-1); }
     &:is(:checked, :indeterminate)::before { scale: 1; }
     &:disabled { opacity: 0.5; cursor: not-allowed; }
   }
-  [type="checkbox"]:not([role="switch"])::before { clip-path: polygon(14% 44%, 0 60%, 38% 95%, 100% 20%, 85% 6%, 37% 66%); }
+  [type="checkbox"]:not(.switch)::before { clip-path: polygon(14% 44%, 0 60%, 38% 95%, 100% 20%, 85% 6%, 37% 66%); }
   [type="checkbox"]:indeterminate::before { clip-path: inset(40% 5%); }
   [type="radio"] { border-radius: 50%; }
   [type="radio"]::before { width: 0.5em; height: 0.5em; border-radius: 50%; }
 
-  [role="switch"] {
+  .switch {
     place-content: center start;
     width: 2.5em;
     height: 1.45em;
     padding: 0 0.15em;
     border-radius: 1em;
-    &:not(:checked) { background: var(--well); }
+    &:not(:checked) { background: var(--as-well); }
     &::before { width: 1.05em; height: 1.05em; scale: 1; border-radius: 50%; background: linear-gradient(#fff, #dfe5e5); box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
-    &:checked { box-shadow: var(--sink); }
+    &:checked { box-shadow: var(--as-sink); }
     &:checked::before { translate: 1.02em; }
     &:checked:dir(rtl)::before { translate: -1.02em; }
   }
@@ -107,10 +107,10 @@
     margin: 0;
     background: none;
     cursor: pointer;
-    &::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 1rem; background: var(--well); box-shadow: var(--sink); }
-    &::-moz-range-track { height: 0.5rem; border-radius: 1rem; background: var(--well); box-shadow: var(--sink); }
-    &::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; margin-top: -0.4rem; border: 1px solid var(--fill-line); border-radius: 50%; background: var(--fill); box-shadow: var(--raise-1); }
-    &::-moz-range-thumb { box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid var(--fill-line); border-radius: 50%; background: var(--fill); box-shadow: var(--raise-1); }
+    &::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 1rem; background: var(--as-well); box-shadow: var(--as-sink); }
+    &::-moz-range-track { height: 0.5rem; border-radius: 1rem; background: var(--as-well); box-shadow: var(--as-sink); }
+    &::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; margin-top: -0.4rem; border: 1px solid var(--as-fill-line); border-radius: 50%; background: var(--as-fill); box-shadow: var(--as-raise-1); }
+    &::-moz-range-thumb { box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid var(--as-fill-line); border-radius: 50%; background: var(--as-fill); box-shadow: var(--as-raise-1); }
   }
 
   [type="color"] {
@@ -118,14 +118,14 @@
     width: 3.5rem;
     height: 2.6rem;
     padding: 0.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-1);
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-1);
     cursor: pointer;
     &::-webkit-color-swatch-wrapper { padding: 0; }
-    &::-webkit-color-swatch { border: 0; border-radius: calc(var(--radius) - 0.25rem); }
-    &::-moz-color-swatch { border: 0; border-radius: calc(var(--radius) - 0.25rem); }
+    &::-webkit-color-swatch { border: 0; border-radius: calc(var(--as-radius) - 0.25rem); }
+    &::-moz-color-swatch { border: 0; border-radius: calc(var(--as-radius) - 0.25rem); }
   }
 
   [type="file"] {
@@ -133,18 +133,18 @@
     &::file-selector-button {
       margin-inline-end: 0.8em;
       padding: 0.3em 0.9em;
-      border: 1px solid var(--line);
-      border-radius: calc(var(--radius) * 0.7);
+      border: 1px solid var(--as-line);
+      border-radius: calc(var(--as-radius) * 0.7);
       font: inherit;
       font-weight: 600;
-      color: var(--primary-ink);
-      background: linear-gradient(var(--surface-lit), var(--surface));
-      box-shadow: var(--raise-1);
+      color: var(--as-primary-ink);
+      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      box-shadow: var(--as-raise-1);
       cursor: pointer;
     }
   }
 
-  fieldset:where(:not(.group)) { min-width: 0; padding: var(--space); border: 1px solid var(--line); border-radius: var(--radius); }
+  fieldset:where(:not(.group)) { min-width: 0; padding: var(--as-space); border: 1px solid var(--as-line); border-radius: var(--as-radius); }
   fieldset.group { padding: 0; border: 0; }
   legend { padding: 0 0.5em; font-weight: 600; }
   output { font-variant-numeric: tabular-nums; }

@@ -29,4 +29,4 @@ Leave out the sections to get a compact choice for a form.
 </fieldset>
 ```
 
-<p role="note"><strong>Accessibility.</strong> Screen readers announce a group of radio buttons rather than tabs. If you need the full ARIA tab pattern, it requires JavaScript.</p>
+<p class="note"><strong>Accessibility.</strong> Screen readers announce a group of radio buttons rather than tabs. If you need the full ARIA tab pattern, it requires JavaScript.</p>

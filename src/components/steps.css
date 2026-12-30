@@ -3,7 +3,7 @@
   .steps {
     display: grid;
     @media (min-width: 48rem) { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-    gap: calc(var(--space) * 2) var(--space);
+    gap: calc(var(--as-space) * 2) var(--as-space);
     padding: 0;
     list-style: none;
     counter-reset: step;
@@ -19,13 +19,13 @@
         place-content: center;
         width: 2.5rem;
         height: 2.5rem;
-        margin-bottom: var(--space);
+        margin-bottom: var(--as-space);
         border-radius: 50%;
         font-weight: 700;
-        color: var(--on-primary);
-        text-shadow: var(--on-primary-shadow);
-        background: var(--fill);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.25)), var(--raise-1);
+        color: var(--as-on-primary);
+        text-shadow: var(--as-on-primary-shadow);
+        background: var(--as-fill);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * 0.25)), var(--as-raise-1);
       }
       &::after {
         content: "";
@@ -33,7 +33,7 @@
         top: calc(1.25rem - 1px);
         inset-inline: 3.25rem 0;
         height: 2px;
-        background: linear-gradient(var(--line) 50%, var(--shine) 50%);
+        background: linear-gradient(var(--as-line) 50%, var(--as-shine) 50%);
       }
     }
   }

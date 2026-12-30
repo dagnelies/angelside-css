@@ -23,8 +23,10 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 ## CSS rules
 
 - No JavaScript in the framework. The docs site may use some.
-- Style the native element or its ARIA attribute first. Add a class only when HTML has neither.
-- Use tokens for colours and shadows, and `calc(var(--space) * n)` for gaps. Multiply effects by `--depth`; at `0` the design must be flat.
+- Style the native element first, and its state through attributes (`disabled`, `aria-current`, `aria-busy`). When HTML has no element for it, add a class.
+- Never select on `role`: it is there for accessibility, not styling. Demos and docs use it only where screen readers need it.
+- Use tokens for colours and shadows, and `calc(var(--as-space) * n)` for gaps. Multiply effects by `--as-depth`; at `0` the design must be flat.
+- Every custom property starts with `--as-`, private ones included, so that none clash with the user's own.
 - New public properties are a last resort. Derive with `color-mix()`, `calc()` or relative colours instead.
 - Components depend on the core, never on each other: each must work with only `core.css` loaded.
 - Put rules in the existing layers: `angelside.tokens`, `angelside.base`, `angelside.components`, `angelside.utilities`.
@@ -33,7 +35,7 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 
 ## Pitfalls
 
-- A custom property resolves `var()` where it is declared. Tokens derived from `--primary` or `--depth` are therefore declared again on the selector lists in `tokens.css`. Add new derived tokens there, not on `:root` alone.
+- A custom property resolves `var()` where it is declared. Tokens derived from `--as-primary` or `--as-depth` are therefore declared again on the selector lists in `tokens.css`. Add new derived tokens there, not on `:root` alone.
 - `:where()` has zero specificity, so within one layer it loses to a plain element selector such as `h3`, whatever the order.
 - Resetting margins on children breaks `<dialog>` and `[popover]`, which use `margin: auto` to centre. Exclude them, as `.cols-*` and `.row` do.
 - Vendor pseudo-elements (`::-webkit-*`, `::-moz-*`) can't share a selector list.
@@ -51,7 +53,7 @@ In the docs, a code block marked `html demo` is rendered above its source. Its i
 There is no automated test suite. Look at the affected docs page and the demos in a browser:
 
 - light and dark mode, and about 380px wide without sideways scrolling
-- `--depth` at 0 and 2, and a light primary colour such as `#ffd43b` (the playground on the Customize page sets these)
+- `--as-depth` at 0 and 2, and a light primary colour such as `#ffd43b` (the playground on the Customize page sets these)
 - keyboard focus, and text contrast of about 4.5:1, including on gradients
 
 So far only Edge has been tested, not Firefox or Safari.

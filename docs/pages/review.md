@@ -23,7 +23,7 @@ Put an [avatar](avatar.html) first in the caption. In [columns](layout.html), th
     <figcaption><span class="avatar">TR</span> <strong>Tomás Reyes</strong> <small>Founder, Alto</small></figcaption>
   </figure>
   <figure>
-    <span class="stars" style="--stars: 4" role="img" aria-label="4 out of 5 stars"></span>
+    <span class="stars" style="--as-stars: 4" role="img" aria-label="4 out of 5 stars"></span>
     <blockquote>Clear and quick. I would like more export formats, but the CSV has everything our accountant needs.</blockquote>
     <figcaption><span class="avatar info">YM</span> <strong>Yuki Mori</strong> <small>Finance lead</small></figcaption>
   </figure>
@@ -32,8 +32,8 @@ Put an [avatar](avatar.html) first in the caption. In [columns](layout.html), th
 
 ## Stars
 
-`--stars` takes any number from 0 to 5. Say the rating in `aria-label`.
+`--as-stars` takes any number from 0 to 5. Say the rating in `aria-label`.
 
 ```html demo
-<p><span class="stars" style="--stars: 4.6" role="img" aria-label="4.6 out of 5 stars"></span> 4.6 from 212 reviews</p>
+<p><span class="stars" style="--as-stars: 4.6" role="img" aria-label="4.6 out of 5 stars"></span> 4.6 from 212 reviews</p>
 ```

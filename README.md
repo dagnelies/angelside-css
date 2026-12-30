@@ -17,7 +17,7 @@
 Theme it with a few properties:
 
 ```css
-:root { --primary: #b4552d; --radius: 0.3rem; --depth: 0.6; }
+:root { --as-primary: #b4552d; --as-radius: 0.3rem; --as-depth: 0.6; }
 ```
 
 Import only what you need:

@@ -22,24 +22,24 @@ They nest well:
 
 ## Page background
 
-The page has a repeating pattern of gentle waves. It fades with `--depth`. For a plain page, set your own background:
+The page has a repeating pattern of gentle waves. It fades with `--as-depth`. For a plain page, set your own background:
 
 ```css
-body { background: var(--paper); }
+body { background: var(--as-paper); }
 ```
 
 ## In your own CSS
 
 ```css
 .panel {
-  background: linear-gradient(var(--surface-lit), var(--surface));
-  box-shadow: var(--raise-2);
+  background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+  box-shadow: var(--as-raise-2);
 }
 
 .slot {
-  background: var(--well);
-  box-shadow: var(--sink);
+  background: var(--as-well);
+  box-shadow: var(--as-sink);
 }
 ```
 
-`--raise-1` suits small controls, `--raise-2` cards, and `--raise-3` things that float above the page.
+`--as-raise-1` suits small controls, `--as-raise-2` cards, and `--as-raise-3` things that float above the page.

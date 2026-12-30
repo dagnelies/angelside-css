@@ -23,4 +23,4 @@
 </div>
 ```
 
-SVG icons drawn with `currentColor` follow the tile's colour. `--size` sets the size, `3rem` by default.
+SVG icons drawn with `currentColor` follow the tile's colour. `--as-size` sets the size, `3rem` by default.

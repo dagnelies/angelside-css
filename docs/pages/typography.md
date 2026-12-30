@@ -83,10 +83,10 @@ Add `.checks` to a list to tick off what is included:
 <p>Below the groove.</p>
 ```
 
-An `<hr>` can't hold text. For a divider with a label, use `role="separator"`:
+An `<hr>` can't hold text. For a divider with a label, use `.divider`:
 
 ```html demo
 <button>Sign in</button>
-<div role="separator">or</div>
+<div class="divider">or</div>
 <button class="soft">Create an account</button>
 ```

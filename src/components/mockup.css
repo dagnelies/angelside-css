@@ -1,35 +1,35 @@
 /* .phone and .browser frame a screenshot or live markup. They clip rather than hide, so that .reveal works inside. */
 @layer angelside.components {
   .phone {
-    --space: 0.7rem;
+    --as-space: 0.7rem;
     position: relative;
-    width: min(100%, var(--phone, 17rem));
+    width: min(100%, var(--as-phone, 17rem));
     aspect-ratio: 9 / 19;
     margin-inline: auto;
-    padding: 2.75rem var(--space) 1.5rem;
+    padding: 2.75rem var(--as-space) 1.5rem;
     overflow: clip;
     border: 0.55rem solid #1b2023; /* hardware, so the same in both modes */
     border-radius: 2.75rem;
     font-size: 0.875rem;
-    background: var(--paper);
-    box-shadow: 0 0 0 1px #59646a, var(--raise-3);
+    background: var(--as-paper);
+    box-shadow: 0 0 0 1px #59646a, var(--as-raise-3);
 
     /* Camera and home bar */
     &::before, &::after { content: ""; position: absolute; z-index: 1; left: 50%; translate: -50%; border-radius: 1rem; }
     &::before { top: 0.6rem; width: 32%; height: 1.4rem; background: #0c0f10; }
-    &::after { bottom: 0.45rem; width: 38%; height: 0.25rem; background: color-mix(in oklab, var(--ink) 55%, transparent); }
+    &::after { bottom: 0.45rem; width: 38%; height: 0.25rem; background: color-mix(in oklab, var(--as-ink) 55%, transparent); }
   }
 
   /* The address comes from data-url. */
   .browser {
-    --bar: 2.75rem;
+    --as-bar: 2.75rem;
     position: relative;
-    padding: calc(var(--bar) + var(--space)) var(--space) var(--space);
+    padding: calc(var(--as-bar) + var(--as-space)) var(--as-space) var(--as-space);
     overflow: clip;
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) * 1.25);
-    background: linear-gradient(var(--surface-lit), var(--surface)) 0 0 / 100% var(--bar) no-repeat, var(--paper);
-    box-shadow: var(--raise-3);
+    border: 1px solid var(--as-line);
+    border-radius: calc(var(--as-radius) * 1.25);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface)) 0 0 / 100% var(--as-bar) no-repeat, var(--as-paper);
+    box-shadow: var(--as-raise-3);
 
     &::before {
       content: attr(data-url);
@@ -40,13 +40,13 @@
       padding-inline: 1rem;
       overflow: hidden;
       border-radius: 1rem;
-      font: 0.8125rem/1.75rem var(--font);
+      font: 0.8125rem/1.75rem var(--as-font);
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
-      color: var(--ink-muted);
-      background: var(--well);
-      box-shadow: var(--sink);
+      color: var(--as-ink-muted);
+      background: var(--as-well);
+      box-shadow: var(--as-sink);
     }
     &::after {
       content: "";
@@ -56,15 +56,15 @@
       width: 3rem;
       height: 0.75rem;
       background:
-        radial-gradient(circle closest-side, var(--danger) 90%, transparent) 0 0 / 1rem 100% no-repeat,
-        radial-gradient(circle closest-side, var(--warning) 90%, transparent) 1rem 0 / 1rem 100% no-repeat,
-        radial-gradient(circle closest-side, var(--success) 90%, transparent) 2rem 0 / 1rem 100% no-repeat;
+        radial-gradient(circle closest-side, var(--as-danger) 90%, transparent) 0 0 / 1rem 100% no-repeat,
+        radial-gradient(circle closest-side, var(--as-warning) 90%, transparent) 1rem 0 / 1rem 100% no-repeat,
+        radial-gradient(circle closest-side, var(--as-success) 90%, transparent) 2rem 0 / 1rem 100% no-repeat;
     }
   }
 
   /* A lone screenshot fills the screen. */
   .phone:has(> :is(img, video, iframe):only-child) { padding: 0; }
-  .browser:has(> :is(img, video, iframe):only-child) { padding: var(--bar) 0 0; }
+  .browser:has(> :is(img, video, iframe):only-child) { padding: var(--as-bar) 0 0; }
   :is(.phone, .browser) > :is(img, video, iframe):only-child { display: block; width: 100%; border: 0; border-radius: 0; box-shadow: none; }
   .phone > :is(img, video, iframe):only-child { height: 100%; object-fit: cover; object-position: top; }
 }

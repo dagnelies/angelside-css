@@ -3,11 +3,11 @@
   .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--space) * 1.5);
+    gap: calc(var(--as-space) * 1.5);
     text-align: center;
 
     & > div { flex: 1 1 auto; display: flex; flex-direction: column-reverse; }
-    & dt { font-weight: 400; color: var(--ink-muted); }
-    & dd { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; color: var(--primary-ink); text-shadow: 0 1px 0 var(--shine); }
+    & dt { font-weight: 400; color: var(--as-ink-muted); }
+    & dd { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; color: var(--as-primary-ink); text-shadow: 0 1px 0 var(--as-shine); }
   }
 }

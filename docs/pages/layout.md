@@ -4,7 +4,7 @@ Landmark elements lay out the page. A few classes cover most of the rest.
 
 ## Page shell
 
-Direct children of `<body>` stretch across the window while their content stays centred at `--width`. No wrapper is needed.
+Direct children of `<body>` stretch across the window while their content stays centred at `--as-width`. No wrapper is needed.
 
 ```html
 <body>
@@ -76,10 +76,10 @@ It suits short content, such as fields or figures. A long paragraph wants a whol
 
 ## Sidebar
 
-`.sidebar` puts an `<aside>` before or after the content, depending on the order in the HTML. The aside sticks while scrolling, and stacks on small screens. `--aside` sets its width.
+`.sidebar` puts an `<aside>` before or after the content, depending on the order in the HTML. The aside sticks while scrolling, and stacks on small screens. `--as-aside` sets its width.
 
 ```html
-<main class="sidebar" style="--aside: 14rem">
+<main class="sidebar" style="--as-aside: 14rem">
   <aside><nav>…</nav></aside>
   <div>…</div>
 </main>

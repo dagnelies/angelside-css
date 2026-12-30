@@ -54,8 +54,8 @@ These paths are for a bundler, which finds the package and flattens the imports.
 ## How it is organised
 
 - **Elements first.** `<button>`, `<article>`, `<dialog>` and friends need no class.
-- **Attributes next.** State comes from HTML and ARIA: `disabled`, `aria-current`, `aria-busy`, `role="switch"`.
-- **Classes last.** They cover [variants](button.html), [colours](colors.html) and the few things HTML has no element for.
+- **Attributes next.** State comes from HTML and ARIA: `disabled`, `aria-current`, `aria-busy`.
+- **Classes last.** They cover [variants](button.html), [colours](colors.html) and the things HTML has no element for, such as a [note](note.html) or a [switch](form.html).
 
 ## Override anything
 

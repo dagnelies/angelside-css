@@ -8,29 +8,29 @@
     border: 0;
     border-radius: 1rem;
     overflow: hidden;
-    background: var(--well);
-    box-shadow: var(--sink);
+    background: var(--as-well);
+    box-shadow: var(--as-sink);
   }
   progress::-webkit-progress-bar { background: none; }
-  progress::-webkit-progress-value { border-radius: 1rem; background: var(--fill); transition: width 0.3s; }
-  progress::-moz-progress-bar { border-radius: 1rem; background: var(--fill); }
+  progress::-webkit-progress-value { border-radius: 1rem; background: var(--as-fill); transition: width 0.3s; }
+  progress::-moz-progress-bar { border-radius: 1rem; background: var(--as-fill); }
   progress:not([value]) {
-    background: linear-gradient(90deg, transparent, var(--primary), transparent) 0 0 / 40% 100% no-repeat, var(--well);
+    background: linear-gradient(90deg, transparent, var(--as-primary), transparent) 0 0 / 40% 100% no-repeat, var(--as-well);
     animation: angelside-slide 2.4s ease-in-out infinite;
     &::-moz-progress-bar { background: none; }
   }
 
   /* Browsers report good / middling / bad through separate pseudo-elements. */
-  meter { --primary: var(--success); }
+  meter { --as-primary: var(--as-success); }
   meter::-webkit-meter-inner-element { display: block; height: 100%; }
   meter::-webkit-meter-bar { top: 0; height: 100%; border: 0; border-radius: 1rem; background: none; }
   meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { height: 100%; }
-  meter::-webkit-meter-optimum-value { border-radius: 1rem; background: var(--success); }
-  meter::-webkit-meter-suboptimum-value { border-radius: 1rem; background: var(--warning); }
-  meter::-webkit-meter-even-less-good-value { border-radius: 1rem; background: var(--danger); }
-  meter::-moz-meter-bar { border-radius: 1rem; background: var(--success); }
-  meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--warning); }
-  meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--danger); }
+  meter::-webkit-meter-optimum-value { border-radius: 1rem; background: var(--as-success); }
+  meter::-webkit-meter-suboptimum-value { border-radius: 1rem; background: var(--as-warning); }
+  meter::-webkit-meter-even-less-good-value { border-radius: 1rem; background: var(--as-danger); }
+  meter::-moz-meter-bar { border-radius: 1rem; background: var(--as-success); }
+  meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--as-warning); }
+  meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--as-danger); }
 
   [aria-busy="true"]:not(html, body)::before {
     content: "";
@@ -44,8 +44,8 @@
     border-radius: 50%;
     animation: angelside-spin 0.8s linear infinite;
   }
-  [aria-busy="true"]:not(button, [role="button"], .button, :empty)::before { margin-inline-end: 0.5em; }
-  :is(button, [role="button"], .button)[aria-busy="true"] { pointer-events: none; }
+  [aria-busy="true"]:not(button, .button, :empty)::before { margin-inline-end: 0.5em; }
+  :is(button, .button)[aria-busy="true"] { pointer-events: none; }
 
   @keyframes angelside-spin { to { rotate: 1turn; } }
   /* The glow is 40% wide, so these positions put it just outside the left and the right end. */

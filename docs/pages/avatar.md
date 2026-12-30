@@ -17,9 +17,9 @@
 
 ```html demo
 <div class="row">
-  <span class="avatar" style="--size: 1.75rem">S</span>
+  <span class="avatar" style="--as-size: 1.75rem">S</span>
   <span class="avatar">M</span>
-  <span class="avatar" style="--size: 4rem">L</span>
+  <span class="avatar" style="--as-size: 4rem">L</span>
 </div>
 ```
 

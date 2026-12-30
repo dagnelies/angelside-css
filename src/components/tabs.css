@@ -3,7 +3,7 @@
   .tabs {
     display: flex;
     flex-wrap: wrap;
-    margin: 0 0 var(--space);
+    margin: 0 0 var(--as-space);
     padding: 0;
     border: 0;
 
@@ -11,34 +11,34 @@
       position: relative;
       isolation: isolate;
       margin: 0;
-      padding: calc(var(--space) * 0.5) calc(var(--space) * 1.1);
+      padding: calc(var(--as-space) * 0.5) calc(var(--as-space) * 1.1);
       font-weight: 600;
-      color: var(--ink-muted);
-      background: var(--well);
-      box-shadow: inset 0 calc(var(--depth) * 2px) calc(var(--depth) * 3px) calc(var(--depth) * -1px) var(--shade), 0 1px 0 var(--shine);
+      color: var(--as-ink-muted);
+      background: var(--as-well);
+      box-shadow: inset 0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 3px) calc(var(--as-depth) * -1px) var(--as-shade), 0 1px 0 var(--as-shine);
       cursor: pointer;
 
-      &:first-of-type { border-start-start-radius: var(--radius); border-end-start-radius: var(--radius); }
-      &:last-of-type { border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); }
-      &:hover { color: var(--ink); }
+      &:first-of-type { border-start-start-radius: var(--as-radius); border-end-start-radius: var(--as-radius); }
+      &:last-of-type { border-start-end-radius: var(--as-radius); border-end-end-radius: var(--as-radius); }
+      &:hover { color: var(--as-ink); }
 
       /* The raised tile behind the selected label. */
-      &:has(:checked) { color: var(--primary-ink); }
+      &:has(:checked) { color: var(--as-primary-ink); }
       &:has(:checked)::before {
         content: "";
         position: absolute;
         z-index: -1;
         inset: 0.25rem;
-        border: 1px solid var(--line);
-        border-radius: calc(var(--radius) - 0.2rem);
-        background: linear-gradient(var(--surface-lit), var(--surface));
-        box-shadow: var(--raise-1);
+        border: 1px solid var(--as-line);
+        border-radius: calc(var(--as-radius) - 0.2rem);
+        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        box-shadow: var(--as-raise-1);
       }
-      &:has(:focus-visible)::before { outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent); }
+      &:has(:focus-visible)::before { outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); }
       & > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
     }
 
-    & > section { display: none; flex: 0 0 100%; min-width: 0; padding-top: calc(var(--space) * 1.25); }
+    & > section { display: none; flex: 0 0 100%; min-width: 0; padding-top: calc(var(--as-space) * 1.25); }
     &:has(> label:nth-of-type(1) > :checked) > section:nth-of-type(1),
     &:has(> label:nth-of-type(2) > :checked) > section:nth-of-type(2),
     &:has(> label:nth-of-type(3) > :checked) > section:nth-of-type(3),

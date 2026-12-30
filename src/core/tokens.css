@@ -3,93 +3,93 @@
 @layer angelside.tokens {
   /* 1. The knobs. This is the public API: override any of them. */
   :root {
-    --primary: #087cbc;
-    --success: #2c7a3d;
-    --warning: #dc960f;
-    --danger: #c2352f;
-    --info: #2a69b5;
+    --as-primary: #087cbc;
+    --as-success: #2c7a3d;
+    --as-warning: #dc960f;
+    --as-danger: #c2352f;
+    --as-info: #2a69b5;
 
-    --radius: 0.65rem;
-    --space: 0.9rem;
-    --depth: 0.8; /* 0 = flat, 2 = dramatic */
-    --width: 72rem;
+    --as-radius: 0.65rem;
+    --as-space: 0.9rem;
+    --as-depth: 0.8; /* 0 = flat, 2 = dramatic */
+    --as-width: 72rem;
 
-    --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    --font-heading: var(--font);
-    --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    --as-font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --as-font-heading: var(--as-font);
+    --as-font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
 
     color-scheme: light dark;
   }
 
-  /* 2. Colour classes only re-point --primary, for the element and its content. */
-  :where(.success) { --primary: var(--success); }
-  :where(.warning) { --primary: var(--warning); }
-  :where(.danger) { --primary: var(--danger); }
-  :where(.info) { --primary: var(--info); }
-  :where(.neutral) { --primary: light-dark(#555, #696969); } /* pure grey: browsers drop the hue of near-greys, and the derived shades turn pink */
+  /* 2. Colour classes only re-point --as-primary, for the element and its content. */
+  :where(.success) { --as-primary: var(--as-success); }
+  :where(.warning) { --as-primary: var(--as-warning); }
+  :where(.danger) { --as-primary: var(--as-danger); }
+  :where(.info) { --as-primary: var(--as-info); }
+  :where(.neutral) { --as-primary: light-dark(#555, #696969); } /* pure grey: browsers drop the hue of near-greys, and the derived shades turn pink */
 
   /* 3. Light / dark. Follows the OS unless told otherwise. */
   [data-theme="light"], :root:has([name="theme"][value="light"]:checked) { color-scheme: light; }
   [data-theme="dark"], :root:has([name="theme"][value="dark"]:checked) { color-scheme: dark; }
 
   /* 4. Neutrals, slightly tinted by the primary colour. */
-  :where(:root, [data-theme], [style*="--primary"]) {
-    --paper: light-dark(color-mix(in oklab, var(--primary) 3.5%, #f1f3f3), color-mix(in oklab, var(--primary) 5%, #101314));
-    --surface: light-dark(color-mix(in oklab, var(--primary) 2%, #fafbfb), color-mix(in oklab, var(--primary) 8%, #191d1f));
-    --surface-lit: light-dark(#fff, color-mix(in oklab, var(--surface), #fff calc(var(--depth) * 5%)));
-    --well: light-dark(color-mix(in oklab, var(--primary) 7%, #e9eded), color-mix(in oklab, var(--primary) 5%, #0b0d0e));
-    --ink: light-dark(color-mix(in oklab, var(--primary) 12%, #13181a), color-mix(in oklab, var(--primary) 6%, #e8eced));
-    --ink-muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
-    --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  :where(:root, [data-theme], [style*="--as-primary"]) {
+    --as-paper: light-dark(color-mix(in oklab, var(--as-primary) 3.5%, #f1f3f3), color-mix(in oklab, var(--as-primary) 5%, #101314));
+    --as-surface: light-dark(color-mix(in oklab, var(--as-primary) 2%, #fafbfb), color-mix(in oklab, var(--as-primary) 8%, #191d1f));
+    --as-surface-lit: light-dark(#fff, color-mix(in oklab, var(--as-surface), #fff calc(var(--as-depth) * 5%)));
+    --as-well: light-dark(color-mix(in oklab, var(--as-primary) 7%, #e9eded), color-mix(in oklab, var(--as-primary) 5%, #0b0d0e));
+    --as-ink: light-dark(color-mix(in oklab, var(--as-primary) 12%, #13181a), color-mix(in oklab, var(--as-primary) 6%, #e8eced));
+    --as-ink-muted: color-mix(in oklab, var(--as-ink) 68%, var(--as-paper));
+    --as-line: color-mix(in oklab, var(--as-ink) 14%, transparent);
   }
 
-  /* 5. Everything derived from --primary and --depth. Re-derived wherever those can change. */
-  :where(:root, [data-theme], [style*="--"], .success, .warning, .danger, .info, .neutral) {
-    --primary-2: oklch(from var(--primary) l c calc(h - 14)); /* the lit end of gradients */
+  /* 5. Everything derived from --as-primary and --as-depth. Re-derived wherever those can change. */
+  :where(:root, [data-theme], [style*="--as-"], .success, .warning, .danger, .info, .neutral) {
+    --as-primary-2: oklch(from var(--as-primary) l c calc(h - 14)); /* the lit end of gradients */
     /* Primary colour as text: lightness is capped so that any colour stays readable. */
-    --primary-ink: light-dark(oklch(from var(--primary) min(l, 0.46) c h), oklch(from var(--primary) 0.8 c h));
-    --primary-soft: light-dark(color-mix(in oklab, var(--primary) 11%, #fff), color-mix(in oklab, var(--primary) 24%, #111516));
-    --primary-line: color-mix(in oklab, var(--primary-ink) 32%, transparent);
-    --on-primary: oklch(from var(--primary) clamp(0.16, (0.7 - l) * 1000, 1) 0 h); /* black or white, whichever reads */
-    --on-primary-shade: oklch(from var(--primary) 0 0 0 / clamp(0, (0.7 - l) * 1000, 1)); /* only behind white text */
-    --on-primary-shadow:
-      0 1px 2px color-mix(in srgb, var(--on-primary-shade) 80%, transparent),
-      0 0 4px color-mix(in srgb, var(--on-primary-shade) 50%, transparent);
+    --as-primary-ink: light-dark(oklch(from var(--as-primary) min(l, 0.46) c h), oklch(from var(--as-primary) 0.8 c h));
+    --as-primary-soft: light-dark(color-mix(in oklab, var(--as-primary) 11%, #fff), color-mix(in oklab, var(--as-primary) 24%, #111516));
+    --as-primary-line: color-mix(in oklab, var(--as-primary-ink) 32%, transparent);
+    --as-on-primary: oklch(from var(--as-primary) clamp(0.16, (0.7 - l) * 1000, 1) 0 h); /* black or white, whichever reads */
+    --as-on-primary-shade: oklch(from var(--as-primary) 0 0 0 / clamp(0, (0.7 - l) * 1000, 1)); /* only behind white text */
+    --as-on-primary-shadow:
+      0 1px 2px color-mix(in srgb, var(--as-on-primary-shade) 80%, transparent),
+      0 0 4px color-mix(in srgb, var(--as-on-primary-shade) 50%, transparent);
 
-    --fill: linear-gradient(
-      color-mix(in oklab, var(--primary-2), #fff calc(var(--depth) * 7%)),
-      color-mix(in oklab, var(--primary), #000 calc(var(--depth) * 9%))
+    --as-fill: linear-gradient(
+      color-mix(in oklab, var(--as-primary-2), #fff calc(var(--as-depth) * 7%)),
+      color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 9%))
     );
-    --fill-line: color-mix(in oklab, var(--primary), #000 calc(var(--depth) * 22%));
+    --as-fill-line: color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 22%));
 
-    --shine: light-dark(rgb(255 255 255 / calc(var(--depth) * 0.85)), rgb(255 255 255 / calc(var(--depth) * 0.09)));
-    --shade: light-dark(rgb(8 32 34 / calc(var(--depth) * 0.1)), rgb(0 0 0 / calc(var(--depth) * 0.38)));
+    --as-shine: light-dark(rgb(255 255 255 / calc(var(--as-depth) * 0.85)), rgb(255 255 255 / calc(var(--as-depth) * 0.09)));
+    --as-shade: light-dark(rgb(8 32 34 / calc(var(--as-depth) * 0.1)), rgb(0 0 0 / calc(var(--as-depth) * 0.38)));
 
     /* Light comes from above: raised things catch it on top, carved things on the bottom. */
-    --raise-1:
-      0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
-      0 calc(var(--depth) * 2px) calc(var(--depth) * 5px) var(--shade);
-    --raise-2:
-      inset 0 1px 0 var(--shine),
-      0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
-      0 calc(var(--depth) * 8px) calc(var(--depth) * 20px) calc(var(--depth) * -6px) var(--shade),
-      0 calc(var(--depth) * 16px) calc(var(--depth) * 32px) calc(var(--depth) * -12px) var(--shade);
-    --raise-3:
-      inset 0 1px 0 var(--shine),
-      0 calc(var(--depth) * 4px) calc(var(--depth) * 10px) var(--shade),
-      0 calc(var(--depth) * 24px) calc(var(--depth) * 64px) calc(var(--depth) * -8px) var(--shade),
-      0 calc(var(--depth) * 40px) calc(var(--depth) * 90px) calc(var(--depth) * -12px) var(--shade);
-    --sink:
-      inset 0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
-      inset 0 calc(var(--depth) * 2px) calc(var(--depth) * 6px) var(--shade),
-      0 1px 0 var(--shine);
+    --as-raise-1:
+      0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
+      0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 5px) var(--as-shade);
+    --as-raise-2:
+      inset 0 1px 0 var(--as-shine),
+      0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
+      0 calc(var(--as-depth) * 8px) calc(var(--as-depth) * 20px) calc(var(--as-depth) * -6px) var(--as-shade),
+      0 calc(var(--as-depth) * 16px) calc(var(--as-depth) * 32px) calc(var(--as-depth) * -12px) var(--as-shade);
+    --as-raise-3:
+      inset 0 1px 0 var(--as-shine),
+      0 calc(var(--as-depth) * 4px) calc(var(--as-depth) * 10px) var(--as-shade),
+      0 calc(var(--as-depth) * 24px) calc(var(--as-depth) * 64px) calc(var(--as-depth) * -8px) var(--as-shade),
+      0 calc(var(--as-depth) * 40px) calc(var(--as-depth) * 90px) calc(var(--as-depth) * -12px) var(--as-shade);
+    --as-sink:
+      inset 0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
+      inset 0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 6px) var(--as-shade),
+      0 1px 0 var(--as-shine);
   }
 
   /* Amber is too light for white text on its own, so it relies on the text shadow.
      Its lit end shifts towards yellow, because the usual direction turns it orange. */
   :where(.warning) {
-    --primary-2: oklch(from var(--primary) l c calc(h + 8));
-    --on-primary: #fff;
-    --on-primary-shade: #000;
+    --as-primary-2: oklch(from var(--as-primary) l c calc(h + 8));
+    --as-on-primary: #fff;
+    --as-on-primary-shade: #000;
   }
 }

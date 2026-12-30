@@ -32,6 +32,8 @@ Add help text with `<small>`.
 
 ## Checkbox, radio and switch
 
+Add `.switch` to a checkbox to turn it into a switch.
+
 ```html demo
 <div class="cols-1-3-3">
   <div>
@@ -44,8 +46,8 @@ Add help text with `<small>`.
     <label><input type="radio" name="plan"> Yearly</label>
   </div>
   <div>
-    <label><input type="checkbox" role="switch" checked> Wi-Fi</label>
-    <label><input type="checkbox" role="switch"> Bluetooth</label>
+    <label><input type="checkbox" class="switch" checked> Wi-Fi</label>
+    <label><input type="checkbox" class="switch"> Bluetooth</label>
   </div>
 </div>
 ```

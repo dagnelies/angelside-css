@@ -18,7 +18,7 @@ Five classes change the primary colour for an element and everything in it. They
 ## On any component
 
 ```html demo
-<p role="note" class="warning"><strong>Storage is almost full.</strong> Remove old backups.</p>
+<p class="note warning"><strong>Storage is almost full.</strong> Remove old backups.</p>
 <div class="row">
   <span class="badge success">Paid</span>
   <span class="badge danger">Overdue</span>
@@ -38,10 +38,10 @@ Five classes change the primary colour for an element and everything in it. They
 
 ## Add your own
 
-A colour class only sets `--primary`. Add `data-theme` where you use it, so that the derived shades are recomputed:
+A colour class only sets `--as-primary`. Add `data-theme` where you use it, so that the derived shades are recomputed:
 
 ```css
-.plum { --primary: #8b3a8f; }
+.plum { --as-primary: #8b3a8f; }
 ```
 
 ```html

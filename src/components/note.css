@@ -1,26 +1,26 @@
-/* Messages: role="note" for static asides, role="status" or "alert" for live ones. */
+/* .note, coloured by the usual colour classes. */
 @layer angelside.components {
-  :where([role="note"], [role="status"], [role="alert"]) {
+  .note {
     position: relative;
-    margin: 0 0 var(--space);
-    padding: calc(var(--space) * 0.8) var(--space) calc(var(--space) * 0.8) calc(var(--space) * 1.6 + 1.25em);
-    border: 1px solid var(--primary-line);
-    border-radius: var(--radius);
-    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
-    box-shadow: var(--raise-1);
+    margin: 0 0 var(--as-space);
+    padding: calc(var(--as-space) * 0.8) var(--as-space) calc(var(--as-space) * 0.8) calc(var(--as-space) * 1.6 + 1.25em);
+    border: 1px solid var(--as-primary-line);
+    border-radius: var(--as-radius);
+    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
+    box-shadow: var(--as-raise-1);
 
-    & strong { color: var(--primary-ink); }
+    & strong { color: var(--as-primary-ink); }
     & > :last-child { margin-bottom: 0; }
 
     /* The icon is a mask, so that it takes the message colour. The shapes differ too, for those who can't tell the colours apart. */
     &::before {
       content: "";
       position: absolute;
-      top: calc(var(--space) * 0.8 + (1lh - 1.25em) / 2);
-      left: var(--space);
+      top: calc(var(--as-space) * 0.8 + (1lh - 1.25em) / 2);
+      left: var(--as-space);
       width: 1.25em;
       height: 1.25em;
-      background: var(--primary-ink);
+      background: var(--as-primary-ink);
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM12 11v5.5M12 7.5v.01'/%3E%3C/svg%3E") center / contain no-repeat;
     }
     &.success::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM7.5 12.5l3 3 6-6.5'/%3E%3C/svg%3E"); }

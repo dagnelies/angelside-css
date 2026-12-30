@@ -2,18 +2,18 @@
 :root {
   /* Code is dark in both modes: .code carries data-theme="dark". */
   --code-background: #191d24; /* Shiki sets this inline on each <pre> */
-  --code-foreground: var(--ink);
-  --code-token-comment: var(--ink-muted);
-  --code-token-punctuation: var(--ink-muted);
+  --code-foreground: var(--as-ink);
+  --code-token-comment: var(--as-ink-muted);
+  --code-token-punctuation: var(--as-ink-muted);
   --code-token-keyword: #c3a6ff;
   --code-token-function: #f2c46d;
   --code-token-parameter: #f2c46d;
   --code-token-constant: #8fc1ff;
   --code-token-string: #ff9e8a;
   --code-token-string-expression: #ff9e8a;
-  --code-token-link: var(--primary-ink);
+  --code-token-link: var(--as-primary-ink);
 }
-body { --width: 86rem; display: flex; flex-direction: column; }
+body { --as-width: 86rem; display: flex; flex-direction: column; }
 body > main { flex: 1; }
 body > header img { margin-inline-end: 0.3rem; }
 .home > * { max-width: 72rem; margin-inline: auto; }
@@ -39,7 +39,7 @@ nav[aria-label="Documentation"] {
 /* The sidebar is a panel in the navbar's material, reaching the window's edge while its links stay on the page grid. */
 @media (width >= 56rem) {
   main.sidebar {
-    --gutter: max(var(--space) * 1.25, (100% - var(--width)) / 2);
+    --gutter: max(var(--as-space) * 1.25, (100% - var(--as-width)) / 2);
     grid-template-columns: calc(var(--gutter) + 15rem) minmax(0, 1fr) var(--gutter);
     gap: 0;
     padding: 0;
@@ -47,9 +47,9 @@ nav[aria-label="Documentation"] {
   .site-nav.site-nav {
     position: static;
     align-self: stretch;
-    border-inline-end: 1px solid var(--line);
-    background: linear-gradient(90deg, var(--surface-lit), color-mix(in oklab, var(--surface) 82%, transparent));
-    box-shadow: calc(var(--depth) * 1px) 0 calc(var(--depth) * 3px) var(--shade), calc(var(--depth) * 2px) 0 calc(var(--depth) * 8px) var(--shade);
+    border-inline-end: 1px solid var(--as-line);
+    background: linear-gradient(90deg, var(--as-surface-lit), color-mix(in oklab, var(--as-surface) 82%, transparent));
+    box-shadow: calc(var(--as-depth) * 1px) 0 calc(var(--as-depth) * 3px) var(--as-shade), calc(var(--as-depth) * 2px) 0 calc(var(--as-depth) * 8px) var(--as-shade);
   }
   .site-nav nav { position: sticky; top: 4rem; width: 15rem; margin-inline-start: auto; padding: 2rem 1.25rem 2rem 0.25rem; }
   .doc { padding: 3rem 0 3rem 2.5rem; }
@@ -79,21 +79,21 @@ nav[aria-label="Documentation"] {
 .anchor { text-decoration: none; opacity: 0; }
 :is(h2, h3):hover .anchor, .anchor:focus-visible { opacity: 0.7; }
 .toc h2 { margin-top: 0; }
-:is(.demo, .code, [role="note"]) + :is(h2, h3) { margin-top: 2.5rem; }
+:is(.demo, .code, .note) + :is(h2, h3) { margin-top: 2.5rem; }
 .pager { margin-top: 4rem; }
 
-.code { position: relative; margin-bottom: var(--space); border-radius: var(--radius); background: none; }
-.code pre { margin: 0; border: 1px solid var(--line); background: var(--code-background); }
+.code { position: relative; margin-bottom: var(--as-space); border-radius: var(--as-radius); background: none; }
+.code pre { margin: 0; border: 1px solid var(--as-line); background: var(--code-background); }
 .code .copy { position: absolute; top: 0.5rem; right: 0.5rem; opacity: 0; }
 .code:hover .copy, .copy:focus-visible { opacity: 1; }
 @media (hover: none) { .code .copy { opacity: 1; } }
 
-.demo { margin-bottom: calc(var(--space) * 1.5); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--raise-2); }
+.demo { margin-bottom: calc(var(--as-space) * 1.5); border: 1px solid var(--as-line); border-radius: var(--as-radius); box-shadow: var(--as-raise-2); }
 .demo .preview {
-  padding: calc(var(--space) * 2);
-  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  padding: calc(var(--as-space) * 2);
+  border-radius: calc(var(--as-radius) - 1px) calc(var(--as-radius) - 1px) 0 0;
   /* sqrt(2) makes the diagonal spacing exactly 24 pixels across, so all lines render alike. */
-  --grid: color-mix(in oklab, var(--ink) 5.5%, transparent) 0 1px, transparent 1px calc(12px * sqrt(2));
+  --grid: color-mix(in oklab, var(--as-ink) 5.5%, transparent) 0 1px, transparent 1px calc(12px * sqrt(2));
   background:
     repeating-linear-gradient(45deg, var(--grid)),
     repeating-linear-gradient(-45deg, var(--grid)),
@@ -101,15 +101,15 @@ nav[aria-label="Documentation"] {
 }
 .demo .preview > :last-child:not(dialog, [popover]) { margin-bottom: 0; }
 .demo .code { margin: 0; }
-.demo pre { border-width: 0; border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px); }
+.demo pre { border-width: 0; border-radius: 0 0 calc(var(--as-radius) - 1px) calc(var(--as-radius) - 1px); }
 
 .playground { align-items: start; }
-.playground label { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.5rem; gap: var(--space); align-items: center; }
-.playground output { font: 0.875rem var(--font-mono); text-align: end; }
+.playground label { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.5rem; gap: var(--as-space); align-items: center; }
+.playground output { font: 0.875rem var(--as-font-mono); text-align: end; }
 
-#site-search { --dialog: 40rem; margin-top: 12vh; }
-#site-search nav { margin-top: var(--space); }
+#site-search { --as-dialog: 40rem; margin-top: 12vh; }
+#site-search nav { margin-top: var(--as-space); }
 #site-search small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-#site-search a[aria-selected="true"] { color: var(--ink); background: var(--primary-soft); }
-#site-search p { margin: var(--space) 0 0; }
+#site-search a[aria-selected="true"] { color: var(--as-ink); background: var(--as-primary-soft); }
+#site-search p { margin: var(--as-space) 0 0; }
 #site-search p:empty { display: none; }

@@ -1,38 +1,38 @@
 @layer angelside.tokens {
   :root {
-    --primary: #087cbc;
-    --success: #2c7a3d;
-    --warning: #dc960f;
-    --danger: #c2352f;
-    --info: #2a69b5;
-    --radius: .65rem;
-    --space: .9rem;
-    --depth: .8;
-    --width: 72rem;
-    --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    --font-heading: var(--font);
-    --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    --as-primary: #087cbc;
+    --as-success: #2c7a3d;
+    --as-warning: #dc960f;
+    --as-danger: #c2352f;
+    --as-info: #2a69b5;
+    --as-radius: .65rem;
+    --as-space: .9rem;
+    --as-depth: .8;
+    --as-width: 72rem;
+    --as-font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --as-font-heading: var(--as-font);
+    --as-font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
     color-scheme: light dark;
   }
 
   :where(.success) {
-    --primary: var(--success);
+    --as-primary: var(--as-success);
   }
 
   :where(.warning) {
-    --primary: var(--warning);
+    --as-primary: var(--as-warning);
   }
 
   :where(.danger) {
-    --primary: var(--danger);
+    --as-primary: var(--as-danger);
   }
 
   :where(.info) {
-    --primary: var(--info);
+    --as-primary: var(--as-info);
   }
 
   :where(.neutral) {
-    --primary: light-dark(#555, #696969);
+    --as-primary: light-dark(#555, #696969);
   }
 
   [data-theme="light"], :root:has([name="theme"][value="light"]:checked) {
@@ -43,49 +43,49 @@
     color-scheme: dark;
   }
 
-  :where(:root, [data-theme], [style*="--primary"]) {
-    --paper: light-dark(color-mix(in oklab, var(--primary) 3.5%, #f1f3f3), color-mix(in oklab, var(--primary) 5%, #101314));
-    --surface: light-dark(color-mix(in oklab, var(--primary) 2%, #fafbfb), color-mix(in oklab, var(--primary) 8%, #191d1f));
-    --surface-lit: light-dark(#fff, color-mix(in oklab, var(--surface), #fff calc(var(--depth) * 5%)));
-    --well: light-dark(color-mix(in oklab, var(--primary) 7%, #e9eded), color-mix(in oklab, var(--primary) 5%, #0b0d0e));
-    --ink: light-dark(color-mix(in oklab, var(--primary) 12%, #13181a), color-mix(in oklab, var(--primary) 6%, #e8eced));
-    --ink-muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
-    --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  :where(:root, [data-theme], [style*="--as-primary"]) {
+    --as-paper: light-dark(color-mix(in oklab, var(--as-primary) 3.5%, #f1f3f3), color-mix(in oklab, var(--as-primary) 5%, #101314));
+    --as-surface: light-dark(color-mix(in oklab, var(--as-primary) 2%, #fafbfb), color-mix(in oklab, var(--as-primary) 8%, #191d1f));
+    --as-surface-lit: light-dark(#fff, color-mix(in oklab, var(--as-surface), #fff calc(var(--as-depth) * 5%)));
+    --as-well: light-dark(color-mix(in oklab, var(--as-primary) 7%, #e9eded), color-mix(in oklab, var(--as-primary) 5%, #0b0d0e));
+    --as-ink: light-dark(color-mix(in oklab, var(--as-primary) 12%, #13181a), color-mix(in oklab, var(--as-primary) 6%, #e8eced));
+    --as-ink-muted: color-mix(in oklab, var(--as-ink) 68%, var(--as-paper));
+    --as-line: color-mix(in oklab, var(--as-ink) 14%, transparent);
   }
 
-  :where(:root, [data-theme], [style*="--"], .success, .warning, .danger, .info, .neutral) {
-    --primary-2: oklch(from var(--primary) l c calc(h - 14));
-    --primary-ink: light-dark(oklch(from var(--primary) min(l, .46) c h), oklch(from var(--primary) .8 c h));
-    --primary-soft: light-dark(color-mix(in oklab, var(--primary) 11%, #fff), color-mix(in oklab, var(--primary) 24%, #111516));
-    --primary-line: color-mix(in oklab, var(--primary-ink) 32%, transparent);
-    --on-primary: oklch(from var(--primary) clamp(.16, (.7 - l) * 1000, 1) 0 h);
-    --on-primary-shade: oklch(from var(--primary) 0 0 0 / clamp(0, (.7 - l) * 1000, 1));
-    --on-primary-shadow: 0 1px 2px color-mix(in srgb, var(--on-primary-shade) 80%, transparent),
-      0 0 4px color-mix(in srgb, var(--on-primary-shade) 50%, transparent);
-    --fill: linear-gradient(color-mix(in oklab, var(--primary-2), #fff calc(var(--depth) * 7%)),
-      color-mix(in oklab, var(--primary), #000 calc(var(--depth) * 9%)));
-    --fill-line: color-mix(in oklab, var(--primary), #000 calc(var(--depth) * 22%));
-    --shine: light-dark(rgb(255 255 255 / calc(var(--depth) * .85)), rgb(255 255 255 / calc(var(--depth) * .09)));
-    --shade: light-dark(rgb(8 32 34 / calc(var(--depth) * .1)), rgb(0 0 0 / calc(var(--depth) * .38)));
-    --raise-1: 0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
-      0 calc(var(--depth) * 2px) calc(var(--depth) * 5px) var(--shade);
-    --raise-2: inset 0 1px 0 var(--shine),
-      0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
-      0 calc(var(--depth) * 8px) calc(var(--depth) * 20px) calc(var(--depth) * -6px) var(--shade),
-      0 calc(var(--depth) * 16px) calc(var(--depth) * 32px) calc(var(--depth) * -12px) var(--shade);
-    --raise-3: inset 0 1px 0 var(--shine),
-      0 calc(var(--depth) * 4px) calc(var(--depth) * 10px) var(--shade),
-      0 calc(var(--depth) * 24px) calc(var(--depth) * 64px) calc(var(--depth) * -8px) var(--shade),
-      0 calc(var(--depth) * 40px) calc(var(--depth) * 90px) calc(var(--depth) * -12px) var(--shade);
-    --sink: inset 0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
-      inset 0 calc(var(--depth) * 2px) calc(var(--depth) * 6px) var(--shade),
-      0 1px 0 var(--shine);
+  :where(:root, [data-theme], [style*="--as-"], .success, .warning, .danger, .info, .neutral) {
+    --as-primary-2: oklch(from var(--as-primary) l c calc(h - 14));
+    --as-primary-ink: light-dark(oklch(from var(--as-primary) min(l, .46) c h), oklch(from var(--as-primary) .8 c h));
+    --as-primary-soft: light-dark(color-mix(in oklab, var(--as-primary) 11%, #fff), color-mix(in oklab, var(--as-primary) 24%, #111516));
+    --as-primary-line: color-mix(in oklab, var(--as-primary-ink) 32%, transparent);
+    --as-on-primary: oklch(from var(--as-primary) clamp(.16, (.7 - l) * 1000, 1) 0 h);
+    --as-on-primary-shade: oklch(from var(--as-primary) 0 0 0 / clamp(0, (.7 - l) * 1000, 1));
+    --as-on-primary-shadow: 0 1px 2px color-mix(in srgb, var(--as-on-primary-shade) 80%, transparent),
+      0 0 4px color-mix(in srgb, var(--as-on-primary-shade) 50%, transparent);
+    --as-fill: linear-gradient(color-mix(in oklab, var(--as-primary-2), #fff calc(var(--as-depth) * 7%)),
+      color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 9%)));
+    --as-fill-line: color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 22%));
+    --as-shine: light-dark(rgb(255 255 255 / calc(var(--as-depth) * .85)), rgb(255 255 255 / calc(var(--as-depth) * .09)));
+    --as-shade: light-dark(rgb(8 32 34 / calc(var(--as-depth) * .1)), rgb(0 0 0 / calc(var(--as-depth) * .38)));
+    --as-raise-1: 0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
+      0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 5px) var(--as-shade);
+    --as-raise-2: inset 0 1px 0 var(--as-shine),
+      0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
+      0 calc(var(--as-depth) * 8px) calc(var(--as-depth) * 20px) calc(var(--as-depth) * -6px) var(--as-shade),
+      0 calc(var(--as-depth) * 16px) calc(var(--as-depth) * 32px) calc(var(--as-depth) * -12px) var(--as-shade);
+    --as-raise-3: inset 0 1px 0 var(--as-shine),
+      0 calc(var(--as-depth) * 4px) calc(var(--as-depth) * 10px) var(--as-shade),
+      0 calc(var(--as-depth) * 24px) calc(var(--as-depth) * 64px) calc(var(--as-depth) * -8px) var(--as-shade),
+      0 calc(var(--as-depth) * 40px) calc(var(--as-depth) * 90px) calc(var(--as-depth) * -12px) var(--as-shade);
+    --as-sink: inset 0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
+      inset 0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 6px) var(--as-shade),
+      0 1px 0 var(--as-shine);
   }
 
   :where(.warning) {
-    --primary-2: oklch(from var(--primary) l c calc(h + 8));
-    --on-primary: #fff;
-    --on-primary-shade: #000;
+    --as-primary-2: oklch(from var(--as-primary) l c calc(h + 8));
+    --as-on-primary: #fff;
+    --as-on-primary-shade: #000;
   }
 }
 
@@ -95,37 +95,37 @@
   }
 
   html {
-    scroll-padding-top: calc(var(--space) * 6);
+    scroll-padding-top: calc(var(--as-space) * 6);
     -webkit-text-size-adjust: 100%;
-    accent-color: var(--primary);
+    accent-color: var(--as-primary);
   }
 
   body {
     min-height: 100dvh;
-    font: 1rem/1.6 var(--font);
-    color: var(--ink);
-    background: linear-gradient(light-dark(color-mix(in oklab, var(--paper), transparent min(100%, var(--depth) * 70%)), color-mix(in oklab, var(--paper), transparent calc(var(--depth) * 5%))) 0 0),
+    font: 1rem/1.6 var(--as-font);
+    color: var(--as-ink);
+    background: linear-gradient(light-dark(color-mix(in oklab, var(--as-paper), transparent min(100%, var(--as-depth) * 70%)), color-mix(in oklab, var(--as-paper), transparent calc(var(--as-depth) * 5%))) 0 0),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 12C20 12 40 2 60 2S100 12 120 12V24H0Z'/%3E%3Cpath fill='url(%23g)' d='M0 26C20 26 40 36 60 36S100 26 120 26V48H0Z'/%3E%3C/svg%3E"),
-      var(--paper);
+      var(--as-paper);
     margin: 0;
   }
 
   :where([data-theme]:not(:root)) {
-    color: var(--ink);
-    background-color: var(--paper);
+    color: var(--as-ink);
+    background-color: var(--as-paper);
   }
 
   :focus-visible {
-    outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent);
+    outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    background: color-mix(in oklab, var(--as-primary) 35%, transparent);
   }
 
   :where(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address) {
-    margin: 0 0 var(--space);
+    margin: 0 0 var(--as-space);
   }
 
   :where(:not(body) > :last-child:is(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address, label)) {
@@ -133,18 +133,18 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    margin: 0 0 calc(var(--space) * .6);
-    font-family: var(--font-heading);
+    margin: 0 0 calc(var(--as-space) * .6);
+    font-family: var(--as-font-heading);
     letter-spacing: -.015em;
     text-wrap: balance;
-    text-shadow: 0 1px 0 var(--shine);
+    text-shadow: 0 1px 0 var(--as-shine);
     font-weight: 700;
     line-height: 1.2;
   }
 
   h1 {
     letter-spacing: -.03em;
-    margin-bottom: var(--space);
+    margin-bottom: var(--as-space);
     font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
     line-height: 1.08;
   }
@@ -167,19 +167,19 @@
   }
 
   :where(p, ul, ol, dl, pre, figure, table, blockquote, details) + :is(h2, h3, h4) {
-    margin-top: calc(var(--space) * 2);
+    margin-top: calc(var(--as-space) * 2);
   }
 
   hgroup > :not(h1, h2, h3, h4, h5, h6) {
-    color: var(--ink-muted);
+    color: var(--as-ink-muted);
     text-wrap: pretty;
     margin: 0;
     font-size: 1.1em;
   }
 
   a {
-    color: var(--primary-ink);
-    text-decoration-color: var(--primary-line);
+    color: var(--as-primary-ink);
+    text-decoration-color: var(--as-primary-line);
     text-underline-offset: .2em;
   }
 
@@ -188,7 +188,7 @@
   }
 
   small {
-    color: var(--ink-muted);
+    color: var(--as-ink-muted);
     font-size: .875em;
   }
 
@@ -197,8 +197,8 @@
   }
 
   dd {
-    margin: 0 0 calc(var(--space) * .5);
-    color: var(--ink-muted);
+    margin: 0 0 calc(var(--as-space) * .5);
+    color: var(--as-ink-muted);
   }
 
   abbr[title] {
@@ -214,46 +214,46 @@
   }
 
   :where(li + li, li > ul, li > ol) {
-    margin-top: calc(var(--space) * .25);
+    margin-top: calc(var(--as-space) * .25);
   }
 
   li::marker {
-    color: var(--primary-ink);
+    color: var(--as-primary-ink);
   }
 
   mark {
     color: inherit;
-    background: light-dark(oklch(from var(--warning) .88 .12 h), oklch(from var(--warning) .45 .09 h));
+    background: light-dark(oklch(from var(--as-warning) .88 .12 h), oklch(from var(--as-warning) .45 .09 h));
     border-radius: .25em;
     padding: .05em .25em;
   }
 
   code, samp, kbd {
-    font-family: var(--font-mono);
+    font-family: var(--as-font-mono);
     font-size: .875em;
   }
 
   :not(pre) > code {
-    background: color-mix(in oklab, var(--ink) 8%, transparent);
+    background: color-mix(in oklab, var(--as-ink) 8%, transparent);
     overflow-wrap: anywhere;
     border-radius: .4em;
     padding: .15em .4em;
   }
 
   pre {
-    padding: var(--space) calc(var(--space) * 1.25);
+    padding: var(--as-space) calc(var(--as-space) * 1.25);
     tab-size: 2;
-    border-radius: var(--radius);
-    background: var(--well);
-    box-shadow: var(--sink);
+    border-radius: var(--as-radius);
+    background: var(--as-well);
+    box-shadow: var(--as-sink);
     line-height: 1.6;
     overflow-x: auto;
   }
 
   kbd {
-    border: 1px solid var(--line);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-1);
+    border: 1px solid var(--as-line);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-1);
     border-bottom-width: 2px;
     border-radius: .4em;
     padding: 0 .5em;
@@ -261,31 +261,31 @@
   }
 
   blockquote {
-    border-inline-start: 3px solid var(--primary-line);
-    padding-inline-start: calc(var(--space) * 1.25);
+    border-inline-start: 3px solid var(--as-primary-line);
+    padding-inline-start: calc(var(--as-space) * 1.25);
     font-size: 1.1em;
   }
 
   blockquote footer, blockquote cite {
-    color: var(--ink-muted);
+    color: var(--as-ink-muted);
     font-size: .9rem;
     font-style: normal;
   }
 
-  hr, [role="separator"]:not(:empty):before, [role="separator"]:not(:empty):after {
-    background: linear-gradient(var(--line) 50%, var(--shine) 50%);
+  hr, .divider:before, .divider:after {
+    background: linear-gradient(var(--as-line) 50%, var(--as-shine) 50%);
     border: 0;
     height: 2px;
   }
 
-  hr, [role="separator"]:not(:empty) {
-    margin: calc(var(--space) * 2) 0;
+  hr, .divider {
+    margin: calc(var(--as-space) * 2) 0;
   }
 
-  [role="separator"]:not(:empty) {
+  .divider {
     align-items: center;
-    gap: var(--space);
-    color: var(--ink-muted);
+    gap: var(--as-space);
+    color: var(--as-ink-muted);
     font-size: .875rem;
     display: flex;
 
@@ -305,13 +305,13 @@
   }
 
   figure > img {
-    border-radius: var(--radius);
-    box-shadow: var(--raise-2);
+    border-radius: var(--as-radius);
+    box-shadow: var(--as-raise-2);
   }
 
   figcaption {
-    margin-top: calc(var(--space) * .5);
-    color: var(--ink-muted);
+    margin-top: calc(var(--as-space) * .5);
+    color: var(--as-ink-muted);
     font-size: .875rem;
   }
 
@@ -335,31 +335,31 @@
   }
 
   .raised, .sunk {
-    padding: var(--space);
-    border-radius: var(--radius);
+    padding: var(--as-space);
+    border-radius: var(--as-radius);
   }
 
   .raised {
-    border: 1px solid var(--line);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    border: 1px solid var(--as-line);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
   }
 
   .sunk {
-    background: var(--well);
-    box-shadow: var(--sink);
+    background: var(--as-well);
+    box-shadow: var(--as-sink);
   }
 
   :where(article, .card, dialog) {
-    --pad: calc(var(--space) * 1.5);
+    --as-pad: calc(var(--as-space) * 1.5);
 
     & > :where(header, footer) {
       justify-content: space-between;
       align-items: center;
-      gap: calc(var(--space) * .5) var(--space);
-      margin: 0 calc(var(--pad) * -1) var(--pad);
-      padding: calc(var(--pad) * .6) var(--pad);
-      border-bottom: 1px solid var(--line);
+      gap: calc(var(--as-space) * .5) var(--as-space);
+      margin: 0 calc(var(--as-pad) * -1) var(--as-pad);
+      padding: calc(var(--as-pad) * .6) var(--as-pad);
+      border-bottom: 1px solid var(--as-line);
       flex-wrap: wrap;
       display: flex;
     }
@@ -369,35 +369,35 @@
     }
 
     & > :where(header):first-child {
-      margin-top: calc(var(--pad) * -1);
+      margin-top: calc(var(--as-pad) * -1);
     }
 
     & > :where(footer) {
-      margin: var(--pad) calc(var(--pad) * -1) calc(var(--pad) * -1);
+      margin: var(--as-pad) calc(var(--as-pad) * -1) calc(var(--as-pad) * -1);
       border: 0;
-      border-top: 1px solid var(--line);
-      border-radius: 0 0 calc(var(--radius) * 1.25) calc(var(--radius) * 1.25);
-      background: color-mix(in oklab, var(--well) 45%, transparent);
+      border-top: 1px solid var(--as-line);
+      border-radius: 0 0 calc(var(--as-radius) * 1.25) calc(var(--as-radius) * 1.25);
+      background: color-mix(in oklab, var(--as-well) 45%, transparent);
       justify-content: flex-end;
     }
   }
 
   body > :where(header, main, section, footer) {
-    padding-inline: max(var(--space) * 1.25, (100% - var(--width)) / 2);
+    padding-inline: max(var(--as-space) * 1.25, (100% - var(--as-width)) / 2);
   }
 
   body > :where(main, section) {
-    padding-block: calc(var(--space) * 3);
+    padding-block: calc(var(--as-space) * 3);
   }
 
   body > header {
     z-index: 10;
     align-items: center;
-    gap: calc(var(--space) * .5) var(--space);
-    padding-block: calc(var(--space) * .6);
-    border-bottom: 1px solid var(--line);
-    background: linear-gradient(var(--surface-lit), color-mix(in oklab, var(--surface) 82%, transparent));
-    box-shadow: var(--raise-1);
+    gap: calc(var(--as-space) * .5) var(--as-space);
+    padding-block: calc(var(--as-space) * .6);
+    border-bottom: 1px solid var(--as-line);
+    background: linear-gradient(var(--as-surface-lit), color-mix(in oklab, var(--as-surface) 82%, transparent));
+    box-shadow: var(--as-raise-1);
     backdrop-filter: blur(14px);
     flex-wrap: wrap;
     display: flex;
@@ -416,47 +416,47 @@
   }
 
   body > footer {
-    padding-block: calc(var(--space) * 2);
-    border-top: 1px solid var(--line);
-    color: var(--ink-muted);
+    padding-block: calc(var(--as-space) * 2);
+    border-top: 1px solid var(--as-line);
+    color: var(--as-ink-muted);
   }
 
   main > section + section {
-    margin-top: calc(var(--space) * 4);
+    margin-top: calc(var(--as-space) * 4);
   }
 
   :is([class^="cols-"], [class*=" cols-"]) {
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    gap: calc(var(--space) * 1.25);
-    --cols: 1;
+    grid-template-columns: repeat(var(--as-cols), minmax(0, 1fr));
+    gap: calc(var(--as-space) * 1.25);
+    --as-cols: 1;
     display: grid;
   }
 
   .cols-2, .cols-2-2-2, .cols-2-2-3, .cols-2-3, .cols-2-3-3 {
-    --cols: 2;
+    --as-cols: 2;
   }
 
   .cols-3, .cols-3-3-3 {
-    --cols: 3;
+    --as-cols: 3;
   }
 
   @media (width >= 48rem) {
     .cols-1-2, .cols-1-2-2, .cols-1-2-3 {
-      --cols: 2;
+      --as-cols: 2;
     }
 
     .cols-1-3, .cols-1-3-3, .cols-2-3, .cols-2-3-3 {
-      --cols: 3;
+      --as-cols: 3;
     }
   }
 
   @media (width >= 64rem) {
     .cols-1-1-2 {
-      --cols: 2;
+      --as-cols: 2;
     }
 
     .cols-1-1-3, .cols-1-2-3, .cols-2-2-3 {
-      --cols: 3;
+      --as-cols: 3;
     }
   }
 
@@ -472,17 +472,17 @@
 
   .row {
     align-items: center;
-    gap: calc(var(--space) * .75);
+    gap: calc(var(--as-space) * .75);
     flex-wrap: wrap;
     display: flex;
   }
 
   :is([class^="cols-"], [class*=" cols-"], .row, .split):not(:last-child) {
-    margin-bottom: calc(var(--space) * 1.25);
+    margin-bottom: calc(var(--as-space) * 1.25);
   }
 
   .sidebar {
-    gap: calc(var(--space) * 2.5);
+    gap: calc(var(--as-space) * 2.5);
     display: grid;
 
     & > * {
@@ -490,14 +490,14 @@
     }
 
     @media (width >= 56rem) {
-      grid-template-columns: var(--aside, 15rem) minmax(0, 1fr);
+      grid-template-columns: var(--as-aside, 15rem) minmax(0, 1fr);
 
       &:has( > aside:last-child) {
-        grid-template-columns: minmax(0, 1fr) var(--aside, 15rem);
+        grid-template-columns: minmax(0, 1fr) var(--as-aside, 15rem);
       }
 
       & > aside {
-        top: calc(var(--space) * 6);
+        top: calc(var(--as-space) * 6);
         align-self: start;
         position: sticky;
       }
@@ -505,7 +505,7 @@
   }
 
   .split {
-    gap: calc(var(--space) * 3);
+    gap: calc(var(--as-space) * 3);
     align-items: center;
     display: grid;
 
@@ -532,27 +532,27 @@
     }
 
     & > p {
-      color: var(--ink-muted);
+      color: var(--as-ink-muted);
       text-wrap: balance;
       font-size: 1.2rem;
     }
 
     & > .row {
-      margin-top: calc(var(--space) * 2);
+      margin-top: calc(var(--as-space) * 2);
       justify-content: center;
     }
   }
 }
 
 @layer angelside.components {
-  :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"], .button) {
-    padding: calc(var(--space) * .55) calc(var(--space) * 1.1);
-    border: 1px solid var(--fill-line);
-    border-radius: var(--radius);
-    color: var(--on-primary);
-    text-shadow: var(--on-primary-shadow);
-    background: var(--fill);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * .25)), var(--raise-1);
+  :where(button, [type="submit"], [type="reset"], [type="button"], .button) {
+    padding: calc(var(--as-space) * .55) calc(var(--as-space) * 1.1);
+    border: 1px solid var(--as-fill-line);
+    border-radius: var(--as-radius);
+    color: var(--as-on-primary);
+    text-shadow: var(--as-on-primary-shadow);
+    background: var(--as-fill);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
     cursor: pointer;
     user-select: none;
     justify-content: center;
@@ -569,8 +569,8 @@
     }
 
     &:active, &[aria-pressed="true"] {
-      translate: 0 calc(var(--depth) * 1px);
-      box-shadow: inset 0 calc(var(--depth) * 2px) calc(var(--depth) * 5px) #00000047;
+      translate: 0 calc(var(--as-depth) * 1px);
+      box-shadow: inset 0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 5px) #00000047;
     }
 
     &:disabled, &[aria-disabled="true"] {
@@ -580,53 +580,53 @@
     }
   }
 
-  :where(.neutral):where(button, input, [role="button"], .button) {
-    --tone: light-dark(color-mix(in oklab, var(--paper), var(--ink) 11%), color-mix(in oklab, var(--paper), var(--ink) 27%));
-    border-color: var(--line);
-    color: var(--ink);
+  :where(.neutral):where(button, input, .button) {
+    --as-tone: light-dark(color-mix(in oklab, var(--as-paper), var(--as-ink) 11%), color-mix(in oklab, var(--as-paper), var(--as-ink) 27%));
+    border-color: var(--as-line);
+    color: var(--as-ink);
     text-shadow: none;
-    background: linear-gradient(var(--tone), color-mix(in oklab, var(--tone), #000 calc(var(--depth) * 6%)));
-    box-shadow: inset 0 1px 0 var(--shine), var(--raise-1);
+    background: linear-gradient(var(--as-tone), color-mix(in oklab, var(--as-tone), #000 calc(var(--as-depth) * 6%)));
+    box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
   }
 
-  :where(.soft, [type="reset"]):where(button, input, [role="button"], .button) {
-    border-color: var(--line);
-    color: var(--primary-ink);
+  :where(.soft, [type="reset"]):where(button, input, .button) {
+    border-color: var(--as-line);
+    color: var(--as-primary-ink);
     text-shadow: none;
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: inset 0 1px 0 var(--shine), var(--raise-1);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
 
     &:active, &[aria-pressed="true"] {
-      background: var(--well);
-      box-shadow: var(--sink);
+      background: var(--as-well);
+      box-shadow: var(--as-sink);
     }
   }
 
-  :where(.ghost):where(button, input, [role="button"], .button) {
-    color: var(--primary-ink);
+  :where(.ghost):where(button, input, .button) {
+    color: var(--as-primary-ink);
     text-shadow: none;
     box-shadow: none;
     background: none;
     border-color: #0000;
 
     &:hover {
-      background: color-mix(in oklab, var(--primary-ink) 11%, transparent);
+      background: color-mix(in oklab, var(--as-primary-ink) 11%, transparent);
     }
 
     &:active, &[aria-pressed="true"] {
-      background: var(--well);
-      box-shadow: var(--sink);
+      background: var(--as-well);
+      box-shadow: var(--as-sink);
     }
   }
 
-  :where(.small):where(button, input, [role="button"], .button) {
-    padding: calc(var(--space) * .25) calc(var(--space) * .7);
-    border-radius: calc(var(--radius) * .75);
+  :where(.small):where(button, input, .button) {
+    padding: calc(var(--as-space) * .25) calc(var(--as-space) * .7);
+    border-radius: calc(var(--as-radius) * .75);
     font-size: .875rem;
   }
 
-  :where(.large):where(button, input, [role="button"], .button) {
-    padding: calc(var(--space) * .8) calc(var(--space) * 1.6);
+  :where(.large):where(button, input, .button) {
+    padding: calc(var(--as-space) * .8) calc(var(--as-space) * 1.6);
     font-size: 1.125rem;
   }
 
@@ -645,13 +645,13 @@
     }
 
     & > :first-child {
-      border-start-start-radius: var(--radius);
-      border-end-start-radius: var(--radius);
+      border-start-start-radius: var(--as-radius);
+      border-end-start-radius: var(--as-radius);
     }
 
     & > :last-child {
-      border-start-end-radius: var(--radius);
-      border-end-end-radius: var(--radius);
+      border-start-end-radius: var(--as-radius);
+      border-end-end-radius: var(--as-radius);
     }
 
     & > :focus-visible {
@@ -660,21 +660,21 @@
   }
 
   label {
-    margin-bottom: var(--space);
+    margin-bottom: var(--as-space);
     font-weight: 600;
     display: block;
   }
 
   label > :is(progress, meter, [type="range"], [type="color"]) {
-    margin-top: calc(var(--space) * .35);
+    margin-top: calc(var(--as-space) * .35);
   }
 
   label + :is(button, .row) {
-    margin-top: var(--space);
+    margin-top: var(--as-space);
   }
 
   label > small {
-    margin-top: calc(var(--space) * .35);
+    margin-top: calc(var(--as-space) * .35);
     font-weight: 400;
     display: block;
   }
@@ -682,22 +682,22 @@
   :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="reset"], [type="button"], [type="image"]), select, textarea) {
     width: 100%;
     min-width: 0;
-    padding: calc(var(--space) * .55) calc(var(--space) * .8);
-    border: 1px solid color-mix(in oklab, var(--ink) 24%, transparent);
-    border-radius: var(--radius);
-    background-color: light-dark(#fff, var(--well));
-    box-shadow: var(--sink);
+    padding: calc(var(--as-space) * .55) calc(var(--as-space) * .8);
+    border: 1px solid color-mix(in oklab, var(--as-ink) 24%, transparent);
+    border-radius: var(--as-radius);
+    background-color: light-dark(#fff, var(--as-well));
+    box-shadow: var(--as-sink);
     font-weight: 400;
     line-height: 1.5;
     transition: border-color .15s, outline-color .15s;
     display: block;
 
     &:hover {
-      border-color: color-mix(in oklab, var(--ink) 40%, transparent);
+      border-color: color-mix(in oklab, var(--as-ink) 40%, transparent);
     }
 
     &:focus-visible {
-      border-color: var(--primary-ink);
+      border-color: var(--as-primary-ink);
       outline-offset: 0;
     }
 
@@ -707,12 +707,12 @@
     }
 
     &::placeholder {
-      color: var(--ink-muted);
+      color: var(--as-ink-muted);
       opacity: .85;
     }
 
     label > & {
-      margin-top: calc(var(--space) * .35);
+      margin-top: calc(var(--as-space) * .35);
     }
 
     .row > & {
@@ -733,31 +733,31 @@
     appearance: none;
     background-image: linear-gradient(45deg, #0000 50%, currentColor 50%), linear-gradient(-45deg, #0000 50%, currentColor 50%);
     background-size: 5px 5px;
-    background-position: calc(100% - var(--space) - 5px) 55%, calc(100% - var(--space)) 55%;
+    background-position: calc(100% - var(--as-space) - 5px) 55%, calc(100% - var(--as-space)) 55%;
     background-repeat: no-repeat;
-    padding-inline-end: calc(var(--space) * 2.25);
+    padding-inline-end: calc(var(--as-space) * 2.25);
   }
 
   option {
-    color: var(--ink);
-    background: var(--surface);
+    color: var(--as-ink);
+    background: var(--as-surface);
   }
 
   :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) {
-    border-color: var(--danger);
+    border-color: var(--as-danger);
   }
 
   :where(input, select, textarea)[aria-invalid="false"] {
-    border-color: var(--success);
+    border-color: var(--as-success);
   }
 
   label:has( > :is(:user-invalid, [aria-invalid="true"])) > small {
-    color: light-dark(oklch(from var(--danger) min(l, .46) c h), oklch(from var(--danger) .8 c h));
+    color: light-dark(oklch(from var(--as-danger) min(l, .46) c h), oklch(from var(--as-danger) .8 c h));
   }
 
   label:has( > :is([type="checkbox"], [type="radio"])) {
     width: fit-content;
-    margin-bottom: calc(var(--space) * .5);
+    margin-bottom: calc(var(--as-space) * .5);
     cursor: pointer;
     flex-wrap: wrap;
     align-items: center;
@@ -775,13 +775,13 @@
   :where([type="checkbox"], [type="radio"]) {
     appearance: none;
     vertical-align: -.25em;
-    border: 1px solid color-mix(in oklab, var(--ink) 38%, transparent);
-    border-radius: min(var(--radius), .4em);
+    border: 1px solid color-mix(in oklab, var(--as-ink) 38%, transparent);
+    border-radius: min(var(--as-radius), .4em);
     width: 1.3em;
     height: 1.3em;
-    color: var(--on-primary);
-    background: light-dark(#fff, var(--well));
-    box-shadow: var(--sink);
+    color: var(--as-on-primary);
+    background: light-dark(#fff, var(--as-well));
+    box-shadow: var(--as-sink);
     cursor: pointer;
     flex: none;
     place-content: center;
@@ -798,9 +798,9 @@
     }
 
     &:is(:checked, :indeterminate) {
-      border-color: var(--fill-line);
-      background: var(--fill);
-      box-shadow: var(--raise-1);
+      border-color: var(--as-fill-line);
+      background: var(--as-fill);
+      box-shadow: var(--as-raise-1);
     }
 
     &:is(:checked, :indeterminate):before {
@@ -813,7 +813,7 @@
     }
   }
 
-  [type="checkbox"]:not([role="switch"]):before {
+  [type="checkbox"]:not(.switch):before {
     clip-path: polygon(14% 44%, 0 60%, 38% 95%, 100% 20%, 85% 6%, 37% 66%);
   }
 
@@ -831,7 +831,7 @@
     height: .5em;
   }
 
-  [role="switch"] {
+  .switch {
     border-radius: 1em;
     place-content: center start;
     width: 2.5em;
@@ -839,7 +839,7 @@
     padding: 0 .15em;
 
     &:not(:checked) {
-      background: var(--well);
+      background: var(--as-well);
     }
 
     &:before {
@@ -852,7 +852,7 @@
     }
 
     &:checked {
-      box-shadow: var(--sink);
+      box-shadow: var(--as-sink);
     }
 
     &:checked:before {
@@ -874,48 +874,48 @@
     display: block;
 
     &::-webkit-slider-runnable-track {
-      background: var(--well);
+      background: var(--as-well);
       height: .5rem;
-      box-shadow: var(--sink);
+      box-shadow: var(--as-sink);
       border-radius: 1rem;
     }
 
     &::-moz-range-track {
-      background: var(--well);
+      background: var(--as-well);
       height: .5rem;
-      box-shadow: var(--sink);
+      box-shadow: var(--as-sink);
       border-radius: 1rem;
     }
 
     &::-webkit-slider-thumb {
       appearance: none;
-      border: 1px solid var(--fill-line);
-      background: var(--fill);
+      border: 1px solid var(--as-fill-line);
+      background: var(--as-fill);
       width: 1.3rem;
       height: 1.3rem;
-      box-shadow: var(--raise-1);
+      box-shadow: var(--as-raise-1);
       border-radius: 50%;
       margin-top: -.4rem;
     }
 
     &::-moz-range-thumb {
       box-sizing: border-box;
-      border: 1px solid var(--fill-line);
-      background: var(--fill);
+      border: 1px solid var(--as-fill-line);
+      background: var(--as-fill);
       width: 1.3rem;
       height: 1.3rem;
-      box-shadow: var(--raise-1);
+      box-shadow: var(--as-raise-1);
       border-radius: 50%;
     }
   }
 
   [type="color"] {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: linear-gradient(var(--surface-lit), var(--surface));
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
     width: 3.5rem;
     height: 2.6rem;
-    box-shadow: var(--raise-1);
+    box-shadow: var(--as-raise-1);
     cursor: pointer;
     padding: .25rem;
     display: block;
@@ -925,12 +925,12 @@
     }
 
     &::-webkit-color-swatch {
-      border-radius: calc(var(--radius) - .25rem);
+      border-radius: calc(var(--as-radius) - .25rem);
       border: 0;
     }
 
     &::-moz-color-swatch {
-      border-radius: calc(var(--radius) - .25rem);
+      border-radius: calc(var(--as-radius) - .25rem);
       border: 0;
     }
   }
@@ -939,12 +939,12 @@
     padding: .35rem;
 
     &::file-selector-button {
-      border: 1px solid var(--line);
-      border-radius: calc(var(--radius) * .7);
+      border: 1px solid var(--as-line);
+      border-radius: calc(var(--as-radius) * .7);
       font: inherit;
-      color: var(--primary-ink);
-      background: linear-gradient(var(--surface-lit), var(--surface));
-      box-shadow: var(--raise-1);
+      color: var(--as-primary-ink);
+      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      box-shadow: var(--as-raise-1);
       cursor: pointer;
       margin-inline-end: .8em;
       padding: .3em .9em;
@@ -954,9 +954,9 @@
 
   fieldset:where(:not(.group)) {
     min-width: 0;
-    padding: var(--space);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    padding: var(--as-space);
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
   }
 
   fieldset.group {
@@ -984,21 +984,21 @@
   }
 
   :where(article, .card) {
-    margin: 0 0 calc(var(--space) * 1.25);
-    padding: var(--pad);
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) * 1.25);
-    color: var(--ink);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    margin: 0 0 calc(var(--as-space) * 1.25);
+    padding: var(--as-pad);
+    border: 1px solid var(--as-line);
+    border-radius: calc(var(--as-radius) * 1.25);
+    color: var(--as-ink);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
     text-decoration: none;
     display: block;
 
     & > :where(img, video):first-child {
-      width: calc(100% + var(--pad) * 2);
+      width: calc(100% + var(--as-pad) * 2);
       max-width: none;
-      margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad);
-      border-radius: calc(var(--radius) * 1.25 - 1px) calc(var(--radius) * 1.25 - 1px) 0 0;
+      margin: calc(var(--as-pad) * -1) calc(var(--as-pad) * -1) var(--as-pad);
+      border-radius: calc(var(--as-radius) * 1.25 - 1px) calc(var(--as-radius) * 1.25 - 1px) 0 0;
       display: block;
     }
 
@@ -1016,30 +1016,30 @@
     }
 
     & > :nth-last-child(2) {
-      margin-bottom: var(--pad);
+      margin-bottom: var(--as-pad);
     }
   }
 
   :where(article, .card).featured {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 1px var(--primary), var(--raise-3);
+    border-color: var(--as-primary);
+    box-shadow: 0 0 0 1px var(--as-primary), var(--as-raise-3);
   }
 
   a.card {
     transition: translate .2s, box-shadow .2s;
 
     &:hover {
-      translate: 0 calc(var(--depth) * -3px);
-      border-color: var(--primary-line);
-      box-shadow: var(--raise-3);
+      translate: 0 calc(var(--as-depth) * -3px);
+      border-color: var(--as-primary-line);
+      box-shadow: var(--as-raise-3);
     }
   }
 
   :where(table, figure:has( > table)) {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
   }
 
   table {
@@ -1060,8 +1060,8 @@
     }
 
     & > figcaption {
-      padding: calc(var(--space) * .6) var(--space);
-      border-top: 1px solid var(--line);
+      padding: calc(var(--as-space) * .6) var(--as-space);
+      border-top: 1px solid var(--as-line);
       margin: 0;
       position: sticky;
       left: 0;
@@ -1073,13 +1073,13 @@
   }
 
   caption {
-    padding-bottom: calc(var(--space) * .5);
+    padding-bottom: calc(var(--as-space) * .5);
     text-align: start;
     font-weight: 600;
   }
 
   th, td {
-    padding: calc(var(--space) * .65) var(--space);
+    padding: calc(var(--as-space) * .65) var(--as-space);
     text-align: start;
     vertical-align: middle;
   }
@@ -1090,13 +1090,13 @@
 
   :where(thead) th {
     white-space: nowrap;
-    color: var(--ink-muted);
-    background: color-mix(in oklab, var(--well) 60%, transparent);
+    color: var(--as-ink-muted);
+    background: color-mix(in oklab, var(--as-well) 60%, transparent);
     font-size: .875rem;
   }
 
   :where(tbody, tfoot) > tr:not(:first-child) > *, :where(thead + tbody, tbody + tfoot) > tr > * {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--as-line);
   }
 
   tfoot {
@@ -1104,20 +1104,20 @@
   }
 
   tbody tr:hover {
-    background: color-mix(in oklab, var(--primary) 6%, transparent);
+    background: color-mix(in oklab, var(--as-primary) 6%, transparent);
   }
 
   .striped tbody tr:nth-child(2n) {
-    background: color-mix(in oklab, var(--well) 50%, transparent);
+    background: color-mix(in oklab, var(--as-well) 50%, transparent);
   }
 
   tbody tr[aria-selected="true"] {
-    background: var(--primary-soft);
+    background: var(--as-primary-soft);
   }
 
   :where(nav) :where(ul, ol) {
     align-items: center;
-    gap: calc(var(--space) * .25);
+    gap: calc(var(--as-space) * .25);
     flex-wrap: wrap;
     margin: 0;
     padding: 0;
@@ -1130,23 +1130,23 @@
   }
 
   nav ul a {
-    padding: calc(var(--space) * .35) calc(var(--space) * .75);
-    border-radius: calc(var(--radius) * .75);
-    color: var(--ink-muted);
+    padding: calc(var(--as-space) * .35) calc(var(--as-space) * .75);
+    border-radius: calc(var(--as-radius) * .75);
+    color: var(--as-ink-muted);
     font-weight: 500;
     text-decoration: none;
     transition: color .15s, background-color .15s;
     display: block;
 
     &:hover {
-      color: var(--ink);
-      background-color: color-mix(in oklab, var(--ink) 7%, transparent);
+      color: var(--as-ink);
+      background-color: color-mix(in oklab, var(--as-ink) 7%, transparent);
     }
 
     &[aria-current] {
-      color: var(--primary-ink);
-      background-color: var(--well);
-      box-shadow: var(--sink);
+      color: var(--as-primary-ink);
+      background-color: var(--as-well);
+      box-shadow: var(--as-sink);
     }
   }
 
@@ -1155,11 +1155,11 @@
     align-items: stretch;
 
     & + :not(ul) {
-      margin-top: calc(var(--space) * 1.25);
+      margin-top: calc(var(--as-space) * 1.25);
     }
 
     & ul {
-      margin-inline-start: var(--space);
+      margin-inline-start: var(--as-space);
     }
   }
 
@@ -1168,44 +1168,44 @@
 
     & > li + li:before {
       content: "/";
-      color: var(--ink-muted);
+      color: var(--as-ink-muted);
       opacity: .6;
       margin-inline: .4em .65em;
     }
 
     & a {
-      color: var(--ink-muted);
+      color: var(--as-ink-muted);
       text-decoration: none;
 
       &:hover {
-        color: var(--primary-ink);
+        color: var(--as-primary-ink);
       }
     }
 
     & [aria-current] {
-      color: var(--ink);
+      color: var(--as-ink);
       font-weight: 600;
     }
   }
 
   .pagination ul a {
     text-align: center;
-    border: 1px solid var(--line);
-    background: linear-gradient(var(--surface-lit), var(--surface));
+    border: 1px solid var(--as-line);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
     min-width: 2.5em;
-    box-shadow: var(--raise-1);
+    box-shadow: var(--as-raise-1);
 
     &[aria-current] {
-      border-color: var(--fill-line);
-      color: var(--on-primary);
-      text-shadow: var(--on-primary-shadow);
-      background: var(--fill);
-      box-shadow: var(--raise-1);
+      border-color: var(--as-fill-line);
+      color: var(--as-on-primary);
+      text-shadow: var(--as-on-primary-shadow);
+      background: var(--as-fill);
+      box-shadow: var(--as-raise-1);
     }
   }
 
   .tabs {
-    margin: 0 0 var(--space);
+    margin: 0 0 var(--as-space);
     border: 0;
     flex-wrap: wrap;
     padding: 0;
@@ -1213,46 +1213,46 @@
 
     & > label {
       isolation: isolate;
-      padding: calc(var(--space) * .5) calc(var(--space) * 1.1);
-      color: var(--ink-muted);
-      background: var(--well);
-      box-shadow: inset 0 calc(var(--depth) * 2px) calc(var(--depth) * 3px) calc(var(--depth) * -1px) var(--shade), 0 1px 0 var(--shine);
+      padding: calc(var(--as-space) * .5) calc(var(--as-space) * 1.1);
+      color: var(--as-ink-muted);
+      background: var(--as-well);
+      box-shadow: inset 0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 3px) calc(var(--as-depth) * -1px) var(--as-shade), 0 1px 0 var(--as-shine);
       cursor: pointer;
       margin: 0;
       font-weight: 600;
       position: relative;
 
       &:first-of-type {
-        border-start-start-radius: var(--radius);
-        border-end-start-radius: var(--radius);
+        border-start-start-radius: var(--as-radius);
+        border-end-start-radius: var(--as-radius);
       }
 
       &:last-of-type {
-        border-start-end-radius: var(--radius);
-        border-end-end-radius: var(--radius);
+        border-start-end-radius: var(--as-radius);
+        border-end-end-radius: var(--as-radius);
       }
 
       &:hover {
-        color: var(--ink);
+        color: var(--as-ink);
       }
 
       &:has(:checked) {
-        color: var(--primary-ink);
+        color: var(--as-primary-ink);
       }
 
       &:has(:checked):before {
         content: "";
         z-index: -1;
-        border: 1px solid var(--line);
-        border-radius: calc(var(--radius) - .2rem);
-        background: linear-gradient(var(--surface-lit), var(--surface));
-        box-shadow: var(--raise-1);
+        border: 1px solid var(--as-line);
+        border-radius: calc(var(--as-radius) - .2rem);
+        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        box-shadow: var(--as-raise-1);
         position: absolute;
         inset: .25rem;
       }
 
       &:has(:focus-visible):before {
-        outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent);
+        outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
       }
 
       & > input {
@@ -1266,7 +1266,7 @@
 
     & > section {
       min-width: 0;
-      padding-top: calc(var(--space) * 1.25);
+      padding-top: calc(var(--as-space) * 1.25);
       flex: 0 0 100%;
       display: none;
     }
@@ -1278,10 +1278,10 @@
 
   details {
     interpolate-size: allow-keywords;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
 
     &:has( + details) {
       border-end-end-radius: 0;
@@ -1297,7 +1297,7 @@
 
     &::details-content {
       height: 0;
-      padding-inline: var(--space);
+      padding-inline: var(--as-space);
       transition: height .25s, content-visibility .25s allow-discrete;
       overflow: clip;
     }
@@ -1307,15 +1307,15 @@
     }
 
     &[open] {
-      padding-bottom: var(--space);
+      padding-bottom: var(--as-space);
     }
   }
 
   summary {
     justify-content: space-between;
     align-items: center;
-    gap: var(--space);
-    padding: calc(var(--space) * .75) var(--space);
+    gap: var(--as-space);
+    padding: calc(var(--as-space) * .75) var(--as-space);
     border-radius: inherit;
     cursor: pointer;
     font-weight: 600;
@@ -1326,7 +1326,7 @@
     }
 
     &:hover {
-      color: var(--primary-ink);
+      color: var(--as-primary-ink);
     }
 
     &:after {
@@ -1347,16 +1347,16 @@
   }
 
   dialog {
-    width: min(100% - 2rem, var(--dialog, 32rem));
+    width: min(100% - 2rem, var(--as-dialog, 32rem));
     max-height: calc(100dvh - 4rem);
-    padding: var(--pad);
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) * 1.25);
-    color: var(--ink);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-3);
+    padding: var(--as-pad);
+    border: 1px solid var(--as-line);
+    border-radius: calc(var(--as-radius) * 1.25);
+    color: var(--as-ink);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-3);
     opacity: 0;
-    translate: var(--from, 0 1.5rem);
+    translate: var(--as-from, 0 1.5rem);
     transition: opacity .2s, translate .25s, overlay .25s allow-discrete, display .25s allow-discrete;
     overflow: auto;
 
@@ -1379,7 +1379,7 @@
     @starting-style {
       &[open] {
         opacity: 0;
-        translate: var(--from, 0 1.5rem);
+        translate: var(--as-from, 0 1.5rem);
       }
 
       &[open]::backdrop {
@@ -1389,8 +1389,8 @@
   }
 
   dialog.drawer {
-    --from: -100% 0;
-    width: min(85vw, var(--dialog, 20rem));
+    --as-from: -100% 0;
+    width: min(85vw, var(--as-dialog, 20rem));
     border-width: 0 1px 0 0;
     border-radius: 0;
     height: 100dvh;
@@ -1404,12 +1404,12 @@
 
   [popover]:where(:not(dialog)) {
     max-width: 22rem;
-    padding: var(--space);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: var(--ink);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-3);
+    padding: var(--as-space);
+    border: 1px solid var(--as-line);
+    border-radius: var(--as-radius);
+    color: var(--as-ink);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-3);
     opacity: 0;
     transition: opacity .15s, translate .15s, overlay .15s allow-discrete, display .15s allow-discrete;
     translate: 0 -.5rem;
@@ -1449,12 +1449,12 @@
 
     & :is(a, button) {
       justify-content: space-between;
-      gap: var(--space);
+      gap: var(--as-space);
       width: 100%;
-      padding: calc(var(--space) * .45) calc(var(--space) * .7);
-      border-radius: calc(var(--radius) - .35rem);
+      padding: calc(var(--as-space) * .45) calc(var(--as-space) * .7);
+      border-radius: calc(var(--as-radius) - .35rem);
       text-align: start;
-      color: var(--ink);
+      color: var(--as-ink);
       text-shadow: none;
       box-shadow: none;
       background: none;
@@ -1464,27 +1464,27 @@
       display: flex;
 
       &:is(.success, .warning, .danger, .info) {
-        color: var(--primary-ink);
+        color: var(--as-primary-ink);
       }
 
       &:is(:hover, :focus-visible) {
         filter: none;
-        background: var(--primary-soft);
+        background: var(--as-primary-soft);
       }
     }
   }
 
-  :where([role="note"], [role="status"], [role="alert"]) {
-    margin: 0 0 var(--space);
-    padding: calc(var(--space) * .8) var(--space) calc(var(--space) * .8) calc(var(--space) * 1.6 + 1.25em);
-    border: 1px solid var(--primary-line);
-    border-radius: var(--radius);
-    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
-    box-shadow: var(--raise-1);
+  .note {
+    margin: 0 0 var(--as-space);
+    padding: calc(var(--as-space) * .8) var(--as-space) calc(var(--as-space) * .8) calc(var(--as-space) * 1.6 + 1.25em);
+    border: 1px solid var(--as-primary-line);
+    border-radius: var(--as-radius);
+    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
+    box-shadow: var(--as-raise-1);
     position: relative;
 
     & strong {
-      color: var(--primary-ink);
+      color: var(--as-primary-ink);
     }
 
     & > :last-child {
@@ -1493,9 +1493,9 @@
 
     &:before {
       content: "";
-      top: calc(var(--space) * .8 + (1lh - 1.25em) / 2);
-      left: var(--space);
-      background: var(--primary-ink);
+      top: calc(var(--as-space) * .8 + (1lh - 1.25em) / 2);
+      left: var(--as-space);
+      background: var(--as-primary-ink);
       width: 1.25em;
       height: 1.25em;
       position: absolute;
@@ -1516,10 +1516,10 @@
   }
 
   .badge {
-    border: 1px solid var(--primary-line);
+    border: 1px solid var(--as-primary-line);
     white-space: nowrap;
-    color: var(--primary-ink);
-    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
+    color: var(--as-primary-ink);
+    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
     border-radius: 2em;
     align-items: center;
     gap: .35em;
@@ -1532,14 +1532,14 @@
   }
 
   .avatar {
-    width: var(--size, 2.5rem);
-    height: var(--size, 2.5rem);
+    width: var(--as-size, 2.5rem);
+    height: var(--as-size, 2.5rem);
     object-fit: cover;
-    font-size: calc(var(--size, 2.5rem) * .38);
-    color: var(--on-primary);
-    text-shadow: var(--on-primary-shadow);
-    background: var(--fill);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * .25)), var(--raise-1);
+    font-size: calc(var(--as-size, 2.5rem) * .38);
+    color: var(--as-on-primary);
+    text-shadow: var(--as-on-primary-shadow);
+    background: var(--as-fill);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
     border-radius: 50%;
     flex: none;
     place-content: center;
@@ -1553,10 +1553,10 @@
 
   progress, meter {
     appearance: none;
-    background: var(--well);
+    background: var(--as-well);
     width: 100%;
     height: .75rem;
-    box-shadow: var(--sink);
+    box-shadow: var(--as-sink);
     border: 0;
     border-radius: 1rem;
     display: block;
@@ -1568,18 +1568,18 @@
   }
 
   progress::-webkit-progress-value {
-    background: var(--fill);
+    background: var(--as-fill);
     border-radius: 1rem;
     transition: width .3s;
   }
 
   progress::-moz-progress-bar {
-    background: var(--fill);
+    background: var(--as-fill);
     border-radius: 1rem;
   }
 
   progress:not([value]) {
-    background: linear-gradient(90deg, transparent, var(--primary), transparent) 0 0 / 40% 100% no-repeat, var(--well);
+    background: linear-gradient(90deg, transparent, var(--as-primary), transparent) 0 0 / 40% 100% no-repeat, var(--as-well);
     animation: 2.4s ease-in-out infinite angelside-slide;
 
     &::-moz-progress-bar {
@@ -1588,7 +1588,7 @@
   }
 
   meter {
-    --primary: var(--success);
+    --as-primary: var(--as-success);
   }
 
   meter::-webkit-meter-inner-element {
@@ -1609,31 +1609,31 @@
   }
 
   meter::-webkit-meter-optimum-value {
-    background: var(--success);
+    background: var(--as-success);
     border-radius: 1rem;
   }
 
   meter::-webkit-meter-suboptimum-value {
-    background: var(--warning);
+    background: var(--as-warning);
     border-radius: 1rem;
   }
 
   meter::-webkit-meter-even-less-good-value {
-    background: var(--danger);
+    background: var(--as-danger);
     border-radius: 1rem;
   }
 
   meter::-moz-meter-bar {
-    background: var(--success);
+    background: var(--as-success);
     border-radius: 1rem;
   }
 
   meter:-moz-meter-sub-optimum::-moz-meter-bar {
-    background: var(--warning);
+    background: var(--as-warning);
   }
 
   meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-    background: var(--danger);
+    background: var(--as-danger);
   }
 
   [aria-busy="true"]:not(html, body):before {
@@ -1649,11 +1649,11 @@
     display: inline-block;
   }
 
-  [aria-busy="true"]:not(button, [role="button"], .button, :empty):before {
+  [aria-busy="true"]:not(button, .button, :empty):before {
     margin-inline-end: .5em;
   }
 
-  :is(button, [role="button"], .button)[aria-busy="true"] {
+  :is(button, .button)[aria-busy="true"] {
     pointer-events: none;
   }
 
@@ -1679,13 +1679,13 @@
     &:after {
       content: attr(data-tooltip);
       z-index: 20;
-      border-radius: calc(var(--radius) * .6);
+      border-radius: calc(var(--as-radius) * .6);
       width: max-content;
       max-width: 16rem;
-      font: 500 .8125rem/1.45 var(--font);
+      font: 500 .8125rem/1.45 var(--as-font);
       text-shadow: none;
       color: #f1f5f5;
-      box-shadow: inset 0 1px 0 #ffffff1f, var(--raise-2);
+      box-shadow: inset 0 1px 0 #ffffff1f, var(--as-raise-2);
       pointer-events: none;
       visibility: hidden;
       opacity: 0;
@@ -1705,12 +1705,12 @@
   }
 
   .phone {
-    --space: .7rem;
-    width: min(100%, var(--phone, 17rem));
+    --as-space: .7rem;
+    width: min(100%, var(--as-phone, 17rem));
     aspect-ratio: 9 / 19;
-    padding: 2.75rem var(--space) 1.5rem;
-    background: var(--paper);
-    box-shadow: 0 0 0 1px #59646a, var(--raise-3);
+    padding: 2.75rem var(--as-space) 1.5rem;
+    background: var(--as-paper);
+    box-shadow: 0 0 0 1px #59646a, var(--as-raise-3);
     border: .55rem solid #1b2023;
     border-radius: 2.75rem;
     margin-inline: auto;
@@ -1735,7 +1735,7 @@
     }
 
     &:after {
-      background: color-mix(in oklab, var(--ink) 55%, transparent);
+      background: color-mix(in oklab, var(--as-ink) 55%, transparent);
       width: 38%;
       height: .25rem;
       bottom: .45rem;
@@ -1743,12 +1743,12 @@
   }
 
   .browser {
-    --bar: 2.75rem;
-    padding: calc(var(--bar) + var(--space)) var(--space) var(--space);
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) * 1.25);
-    background: linear-gradient(var(--surface-lit), var(--surface)) 0 0 / 100% var(--bar) no-repeat, var(--paper);
-    box-shadow: var(--raise-3);
+    --as-bar: 2.75rem;
+    padding: calc(var(--as-bar) + var(--as-space)) var(--as-space) var(--as-space);
+    border: 1px solid var(--as-line);
+    border-radius: calc(var(--as-radius) * 1.25);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface)) 0 0 / 100% var(--as-bar) no-repeat, var(--as-paper);
+    box-shadow: var(--as-raise-3);
     position: relative;
     overflow: clip;
 
@@ -1756,13 +1756,13 @@
       content: attr(data-url);
       top: .5rem;
       height: 1.75rem;
-      font: .8125rem/1.75rem var(--font);
+      font: .8125rem/1.75rem var(--as-font);
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
-      color: var(--ink-muted);
-      background: var(--well);
-      box-shadow: var(--sink);
+      color: var(--as-ink-muted);
+      background: var(--as-well);
+      box-shadow: var(--as-sink);
       border-radius: 1rem;
       padding-inline: 1rem;
       position: absolute;
@@ -1773,9 +1773,9 @@
     &:after {
       content: "";
       top: 1rem;
-      background: radial-gradient(circle closest-side, var(--danger) 90%, transparent) 0 0 / 1rem 100% no-repeat,
-        radial-gradient(circle closest-side, var(--warning) 90%, transparent) 1rem 0 / 1rem 100% no-repeat,
-        radial-gradient(circle closest-side, var(--success) 90%, transparent) 2rem 0 / 1rem 100% no-repeat;
+      background: radial-gradient(circle closest-side, var(--as-danger) 90%, transparent) 0 0 / 1rem 100% no-repeat,
+        radial-gradient(circle closest-side, var(--as-warning) 90%, transparent) 1rem 0 / 1rem 100% no-repeat,
+        radial-gradient(circle closest-side, var(--as-success) 90%, transparent) 2rem 0 / 1rem 100% no-repeat;
       width: 3rem;
       height: .75rem;
       position: absolute;
@@ -1788,7 +1788,7 @@
   }
 
   .browser:has( > :is(img, video, iframe):only-child) {
-    padding: var(--bar) 0 0;
+    padding: var(--as-bar) 0 0;
   }
 
   :is(.phone, .browser) > :is(img, video, iframe):only-child {
@@ -1806,12 +1806,12 @@
   }
 
   figure:has( > blockquote) {
-    gap: calc(var(--space) * .75);
-    padding: calc(var(--space) * 1.5);
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) * 1.25);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    gap: calc(var(--as-space) * .75);
+    padding: calc(var(--as-space) * 1.5);
+    border: 1px solid var(--as-line);
+    border-radius: calc(var(--as-radius) * 1.25);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
     flex-direction: column;
     display: flex;
 
@@ -1835,18 +1835,18 @@
 
       & > :first-child:not(strong) {
         grid-area: 1 / 1 / span 2;
-        margin-inline-end: calc(var(--space) * .75);
+        margin-inline-end: calc(var(--as-space) * .75);
       }
 
       & > strong {
-        color: var(--ink);
+        color: var(--as-ink);
       }
     }
   }
 
   .stars {
     vertical-align: -.125em;
-    background: linear-gradient(90deg, var(--warning) calc(var(--stars, 5) * 20%), color-mix(in oklab, var(--ink) 20%, transparent) 0);
+    background: linear-gradient(90deg, var(--as-warning) calc(var(--as-stars, 5) * 20%), color-mix(in oklab, var(--as-ink) 20%, transparent) 0);
     width: 5em;
     height: 1em;
     font-size: 1.15rem;
@@ -1855,7 +1855,7 @@
   }
 
   .stats {
-    gap: calc(var(--space) * 1.5);
+    gap: calc(var(--as-space) * 1.5);
     text-align: center;
     flex-wrap: wrap;
     display: flex;
@@ -1867,14 +1867,14 @@
     }
 
     & dt {
-      color: var(--ink-muted);
+      color: var(--as-ink-muted);
       font-weight: 400;
     }
 
     & dd {
       letter-spacing: -.03em;
-      color: var(--primary-ink);
-      text-shadow: 0 1px 0 var(--shine);
+      color: var(--as-primary-ink);
+      text-shadow: 0 1px 0 var(--as-shine);
       margin: 0;
       font-size: 2.5rem;
       font-weight: 700;
@@ -1890,7 +1890,7 @@
       grid-auto-flow: column;
     }
 
-    gap: calc(var(--space) * 2) var(--space);
+    gap: calc(var(--as-space) * 2) var(--as-space);
     counter-reset: step;
     padding: 0;
     list-style: none;
@@ -1904,11 +1904,11 @@
         content: counter(step);
         width: 2.5rem;
         height: 2.5rem;
-        margin-bottom: var(--space);
-        color: var(--on-primary);
-        text-shadow: var(--on-primary-shadow);
-        background: var(--fill);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * .25)), var(--raise-1);
+        margin-bottom: var(--as-space);
+        color: var(--as-on-primary);
+        text-shadow: var(--as-on-primary-shadow);
+        background: var(--as-fill);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
         border-radius: 50%;
         place-content: center;
         font-weight: 700;
@@ -1918,7 +1918,7 @@
       &:after {
         content: "";
         top: calc(1.25rem - 1px);
-        background: linear-gradient(var(--line) 50%, var(--shine) 50%);
+        background: linear-gradient(var(--as-line) 50%, var(--as-shine) 50%);
         height: 2px;
         position: absolute;
         inset-inline: 3.25rem 0;
@@ -1927,15 +1927,15 @@
   }
 
   .icon {
-    width: var(--size, 3rem);
-    height: var(--size, 3rem);
-    margin-bottom: var(--space);
-    border: 1px solid var(--primary-line);
-    border-radius: var(--radius);
-    font-size: calc(var(--size, 3rem) * .5);
-    color: var(--primary-ink);
-    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
-    box-shadow: var(--raise-1);
+    width: var(--as-size, 3rem);
+    height: var(--as-size, 3rem);
+    margin-bottom: var(--as-space);
+    border: 1px solid var(--as-primary-line);
+    border-radius: var(--as-radius);
+    font-size: calc(var(--as-size, 3rem) * .5);
+    color: var(--as-primary-ink);
+    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
+    box-shadow: var(--as-raise-1);
     flex: none;
     place-content: center;
     line-height: 1;
@@ -1948,14 +1948,14 @@
   }
 
   .cta {
-    padding: clamp(2rem, 6vw, 4rem) calc(var(--space) * 1.5);
-    border: 1px solid var(--fill-line);
-    border-radius: calc(var(--radius) * 1.5);
+    padding: clamp(2rem, 6vw, 4rem) calc(var(--as-space) * 1.5);
+    border: 1px solid var(--as-fill-line);
+    border-radius: calc(var(--as-radius) * 1.5);
     text-align: center;
-    color: var(--on-primary);
-    text-shadow: var(--on-primary-shadow);
-    background: linear-gradient(var(--primary), color-mix(in oklab, var(--primary), #000 calc(var(--depth) * 9%)));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * .25)), var(--raise-2);
+    color: var(--as-on-primary);
+    text-shadow: var(--as-on-primary-shadow);
+    background: linear-gradient(var(--as-primary), color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 9%)));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-2);
 
     & :is(h1, h2, h3) {
       text-shadow: inherit;
@@ -1976,30 +1976,30 @@
     }
 
     & :focus-visible {
-      outline-color: var(--on-primary);
+      outline-color: var(--as-on-primary);
     }
   }
 
   @media screen and (prefers-reduced-motion: no-preference) {
     .reveal {
-      --shift: 0 2.5rem;
-      --grow: 1;
+      --as-shift: 0 2.5rem;
+      --as-grow: 1;
 
       &.left {
-        --shift: -4rem 0;
+        --as-shift: -4rem 0;
       }
 
       &.right {
-        --shift: 4rem 0;
+        --as-shift: 4rem 0;
       }
 
       &.zoom {
-        --shift: 0 0;
-        --grow: .85;
+        --as-shift: 0 0;
+        --as-grow: .85;
       }
 
       &.now {
-        animation: angelside-reveal .7s ease-out var(--delay, 0s) backwards;
+        animation: angelside-reveal .7s ease-out var(--as-delay, 0s) backwards;
       }
 
       @supports (animation-timeline: view()) {
@@ -2021,15 +2021,15 @@
   @keyframes angelside-reveal {
     from {
       opacity: 0;
-      translate: var(--shift);
-      scale: var(--grow);
+      translate: var(--as-shift);
+      scale: var(--as-grow);
     }
   }
 }
 
 @layer angelside.utilities {
   .muted {
-    color: var(--ink-muted);
+    color: var(--as-ink-muted);
   }
 
   .visually-hidden:not(:focus, :active) {

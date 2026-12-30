@@ -2,21 +2,21 @@
 @layer angelside.components {
   :where(article, .card) {
     display: block;
-    margin: 0 0 calc(var(--space) * 1.25);
-    padding: var(--pad);
-    border: 1px solid var(--line);
-    border-radius: calc(var(--radius) * 1.25);
-    color: var(--ink);
+    margin: 0 0 calc(var(--as-space) * 1.25);
+    padding: var(--as-pad);
+    border: 1px solid var(--as-line);
+    border-radius: calc(var(--as-radius) * 1.25);
+    color: var(--as-ink);
     text-decoration: none;
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
 
     & > :where(img, video):first-child {
       display: block;
-      width: calc(100% + var(--pad) * 2);
+      width: calc(100% + var(--as-pad) * 2);
       max-width: none;
-      margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad);
-      border-radius: calc(var(--radius) * 1.25 - 1px) calc(var(--radius) * 1.25 - 1px) 0 0;
+      margin: calc(var(--as-pad) * -1) calc(var(--as-pad) * -1) var(--as-pad);
+      border-radius: calc(var(--as-radius) * 1.25 - 1px) calc(var(--as-radius) * 1.25 - 1px) 0 0;
     }
     & > :last-child:not(footer, dialog, [popover]) { margin-bottom: 0; }
   }
@@ -26,14 +26,14 @@
     display: flex;
     flex-direction: column;
     & > footer { margin-top: auto; }
-    & > :nth-last-child(2) { margin-bottom: var(--pad); }
+    & > :nth-last-child(2) { margin-bottom: var(--as-pad); }
   }
 
   /* The one to pick, such as the recommended plan. */
-  :where(article, .card).featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--raise-3); }
+  :where(article, .card).featured { border-color: var(--as-primary); box-shadow: 0 0 0 1px var(--as-primary), var(--as-raise-3); }
 
   a.card {
     transition: translate 0.2s, box-shadow 0.2s;
-    &:hover { translate: 0 calc(var(--depth) * -3px); border-color: var(--primary-line); box-shadow: var(--raise-3); }
+    &:hover { translate: 0 calc(var(--as-depth) * -3px); border-color: var(--as-primary-line); box-shadow: var(--as-raise-3); }
   }
 }

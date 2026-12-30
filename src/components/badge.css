@@ -5,14 +5,14 @@
     align-items: center;
     gap: 0.35em;
     padding: 0.15em 0.7em;
-    border: 1px solid var(--primary-line);
+    border: 1px solid var(--as-primary-line);
     border-radius: 2em;
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.5;
     white-space: nowrap;
     text-decoration: none;
-    color: var(--primary-ink);
-    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
+    color: var(--as-primary-ink);
+    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
   }
 }

@@ -3,131 +3,131 @@
   *, ::before, ::after { box-sizing: border-box; }
 
   html {
-    scroll-padding-top: calc(var(--space) * 6);
+    scroll-padding-top: calc(var(--as-space) * 6);
     -webkit-text-size-adjust: 100%;
-    accent-color: var(--primary);
+    accent-color: var(--as-primary);
   }
 
   body {
     margin: 0;
     min-height: 100vh;
     min-height: 100dvh;
-    font: 1rem/1.6 var(--font);
-    color: var(--ink);
+    font: 1rem/1.6 var(--as-font);
+    color: var(--as-ink);
     /* Gentle waves: one white tile for both modes, under a veil of page colour that sets its strength.
-       An image can't read --depth or light-dark(), but the veil can. */
+       An image can't read --as-depth or light-dark(), but the veil can. */
     background:
-      linear-gradient(light-dark(color-mix(in oklab, var(--paper), transparent min(100%, var(--depth) * 70%)), color-mix(in oklab, var(--paper), transparent calc(var(--depth) * 5%))) 0 0),
+      linear-gradient(light-dark(color-mix(in oklab, var(--as-paper), transparent min(100%, var(--as-depth) * 70%)), color-mix(in oklab, var(--as-paper), transparent calc(var(--as-depth) * 5%))) 0 0),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 12C20 12 40 2 60 2S100 12 120 12V24H0Z'/%3E%3Cpath fill='url(%23g)' d='M0 26C20 26 40 36 60 36S100 26 120 26V48H0Z'/%3E%3C/svg%3E"),
-      var(--paper);
+      var(--as-paper);
   }
 
-  :where([data-theme]:not(:root)) { color: var(--ink); background-color: var(--paper); }
+  :where([data-theme]:not(:root)) { color: var(--as-ink); background-color: var(--as-paper); }
 
   :focus-visible {
-    outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent);
+    outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
     outline-offset: 2px;
   }
 
-  ::selection { background: color-mix(in oklab, var(--primary) 35%, transparent); }
+  ::selection { background: color-mix(in oklab, var(--as-primary) 35%, transparent); }
 
-  /* One rhythm: blocks push down by --space, the last one doesn't. */
-  :where(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address) { margin: 0 0 var(--space); }
+  /* One rhythm: blocks push down by --as-space, the last one doesn't. */
+  :where(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address) { margin: 0 0 var(--as-space); }
   :where(:not(body) > :last-child:is(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address, label)) { margin-bottom: 0; }
 
   h1, h2, h3, h4, h5, h6 {
-    margin: 0 0 calc(var(--space) * 0.6);
-    font-family: var(--font-heading);
+    margin: 0 0 calc(var(--as-space) * 0.6);
+    font-family: var(--as-font-heading);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.015em;
     text-wrap: balance;
-    text-shadow: 0 1px 0 var(--shine);
+    text-shadow: 0 1px 0 var(--as-shine);
   }
-  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: var(--space); }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: var(--as-space); }
   h2 { font-size: 1.75rem; letter-spacing: -0.022em; }
   h3 { font-size: 1.3rem; }
   h4 { font-size: 1.1rem; }
   h5, h6 { font-size: 1rem; }
-  :where(p, ul, ol, dl, pre, figure, table, blockquote, details) + :is(h2, h3, h4) { margin-top: calc(var(--space) * 2); }
+  :where(p, ul, ol, dl, pre, figure, table, blockquote, details) + :is(h2, h3, h4) { margin-top: calc(var(--as-space) * 2); }
 
-  hgroup > :not(h1, h2, h3, h4, h5, h6) { margin: 0; color: var(--ink-muted); font-size: 1.1em; text-wrap: pretty; }
+  hgroup > :not(h1, h2, h3, h4, h5, h6) { margin: 0; color: var(--as-ink-muted); font-size: 1.1em; text-wrap: pretty; }
 
-  a { color: var(--primary-ink); text-decoration-color: var(--primary-line); text-underline-offset: 0.2em; }
+  a { color: var(--as-primary-ink); text-decoration-color: var(--as-primary-line); text-underline-offset: 0.2em; }
   a:hover { text-decoration-color: currentColor; }
 
-  small { font-size: 0.875em; color: var(--ink-muted); }
+  small { font-size: 0.875em; color: var(--as-ink-muted); }
   strong, b, dt { font-weight: 650; }
-  dd { margin: 0 0 calc(var(--space) * 0.5); color: var(--ink-muted); }
+  dd { margin: 0 0 calc(var(--as-space) * 0.5); color: var(--as-ink-muted); }
   abbr[title] { cursor: help; }
   ul, ol { padding-inline-start: 1.4em; }
   .checks { list-style-type: "✓  "; }
-  :where(li + li, li > ul, li > ol) { margin-top: calc(var(--space) * 0.25); }
-  li::marker { color: var(--primary-ink); }
+  :where(li + li, li > ul, li > ol) { margin-top: calc(var(--as-space) * 0.25); }
+  li::marker { color: var(--as-primary-ink); }
 
   mark {
     padding: 0.05em 0.25em;
     border-radius: 0.25em;
     color: inherit;
-    background: light-dark(oklch(from var(--warning) 0.88 0.12 h), oklch(from var(--warning) 0.45 0.09 h));
+    background: light-dark(oklch(from var(--as-warning) 0.88 0.12 h), oklch(from var(--as-warning) 0.45 0.09 h));
   }
 
   /* Code is carved, keys are raised. */
-  code, samp, kbd { font-family: var(--font-mono); font-size: 0.875em; }
+  code, samp, kbd { font-family: var(--as-font-mono); font-size: 0.875em; }
   :not(pre) > code {
     padding: 0.15em 0.4em;
     border-radius: 0.4em;
-    background: color-mix(in oklab, var(--ink) 8%, transparent);
+    background: color-mix(in oklab, var(--as-ink) 8%, transparent);
     overflow-wrap: anywhere;
   }
   pre {
-    padding: var(--space) calc(var(--space) * 1.25);
+    padding: var(--as-space) calc(var(--as-space) * 1.25);
     overflow-x: auto;
     line-height: 1.6;
     tab-size: 2;
-    border-radius: var(--radius);
-    background: var(--well);
-    box-shadow: var(--sink);
+    border-radius: var(--as-radius);
+    background: var(--as-well);
+    box-shadow: var(--as-sink);
   }
   kbd {
     display: inline-block;
     padding: 0 0.5em;
-    border: 1px solid var(--line);
+    border: 1px solid var(--as-line);
     border-bottom-width: 2px;
     border-radius: 0.4em;
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-1);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-1);
   }
 
   blockquote {
-    padding-inline-start: calc(var(--space) * 1.25);
-    border-inline-start: 3px solid var(--primary-line);
+    padding-inline-start: calc(var(--as-space) * 1.25);
+    border-inline-start: 3px solid var(--as-primary-line);
     font-size: 1.1em;
   }
-  blockquote footer, blockquote cite { color: var(--ink-muted); font-size: 0.9rem; font-style: normal; }
+  blockquote footer, blockquote cite { color: var(--as-ink-muted); font-size: 0.9rem; font-style: normal; }
 
   /* An engraved groove: a dark line with a lit lower lip. */
-  hr, [role="separator"]:not(:empty)::before, [role="separator"]:not(:empty)::after {
+  hr, .divider::before, .divider::after {
     height: 2px;
     border: 0;
-    background: linear-gradient(var(--line) 50%, var(--shine) 50%);
+    background: linear-gradient(var(--as-line) 50%, var(--as-shine) 50%);
   }
-  hr, [role="separator"]:not(:empty) { margin: calc(var(--space) * 2) 0; }
+  hr, .divider { margin: calc(var(--as-space) * 2) 0; }
 
-  /* <hr> can't hold text, so a labelled divider is <div role="separator">or</div>. */
-  [role="separator"]:not(:empty) {
+  /* <hr> can't hold text, so a labelled divider is <div class="divider">or</div>. */
+  .divider {
     display: flex;
     align-items: center;
-    gap: var(--space);
+    gap: var(--as-space);
     font-size: 0.875rem;
-    color: var(--ink-muted);
+    color: var(--as-ink-muted);
     &::before, &::after { content: ""; flex: 1; }
   }
 
   img, svg, video, canvas, iframe { max-width: 100%; vertical-align: middle; }
   img, video { height: auto; }
-  figure > img { border-radius: var(--radius); box-shadow: var(--raise-2); }
-  figcaption { margin-top: calc(var(--space) * 0.5); font-size: 0.875rem; color: var(--ink-muted); }
+  figure > img { border-radius: var(--as-radius); box-shadow: var(--as-raise-2); }
+  figcaption { margin-top: calc(var(--as-space) * 0.5); font-size: 0.875rem; color: var(--as-ink-muted); }
 
   button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 

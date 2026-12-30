@@ -20,11 +20,11 @@ The effect follows the scroll position, so it also plays backwards.
 
 ## On load
 
-Things at the top of the page are in view from the start. Add `.now` to play the effect once when the page opens, and `--delay` to stagger it.
+Things at the top of the page are in view from the start. Add `.now` to play the effect once when the page opens, and `--as-delay` to stagger it.
 
 ```html
 <h1 class="reveal now">One budget for everyone</h1>
-<p class="reveal now" style="--delay: 0.15s">Before anyone has to ask.</p>
+<p class="reveal now" style="--as-delay: 0.15s">Before anyone has to ask.</p>
 ```
 
 ## When it stays still

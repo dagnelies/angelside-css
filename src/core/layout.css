@@ -2,9 +2,9 @@
 @layer angelside.base {
   /* Full-bleed bands whose content stays centred: no wrapper needed. */
   body > :where(header, main, section, footer) {
-    padding-inline: max(var(--space) * 1.25, (100% - var(--width)) / 2);
+    padding-inline: max(var(--as-space) * 1.25, (100% - var(--as-width)) / 2);
   }
-  body > :where(main, section) { padding-block: calc(var(--space) * 3); }
+  body > :where(main, section) { padding-block: calc(var(--as-space) * 3); }
 
   body > header {
     position: sticky;
@@ -13,11 +13,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--space) * 0.5) var(--space);
-    padding-block: calc(var(--space) * 0.6);
-    border-bottom: 1px solid var(--line);
-    background: linear-gradient(var(--surface-lit), color-mix(in oklab, var(--surface) 82%, transparent));
-    box-shadow: var(--raise-1);
+    gap: calc(var(--as-space) * 0.5) var(--as-space);
+    padding-block: calc(var(--as-space) * 0.6);
+    border-bottom: 1px solid var(--as-line);
+    background: linear-gradient(var(--as-surface-lit), color-mix(in oklab, var(--as-surface) 82%, transparent));
+    box-shadow: var(--as-raise-1);
     backdrop-filter: blur(14px);
 
     & > :first-child { margin-inline-end: auto; }
@@ -25,29 +25,29 @@
   }
 
   body > footer {
-    padding-block: calc(var(--space) * 2);
-    border-top: 1px solid var(--line);
-    color: var(--ink-muted);
+    padding-block: calc(var(--as-space) * 2);
+    border-top: 1px solid var(--as-line);
+    color: var(--as-ink-muted);
   }
 
-  main > section + section { margin-top: calc(var(--space) * 4); }
+  main > section + section { margin-top: calc(var(--as-space) * 4); }
 
   /* Equal columns on small, medium and large screens: .cols-1-2-3. The last number carries on to larger screens. */
   :is([class^="cols-"], [class*=" cols-"]) {
     display: grid;
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    gap: calc(var(--space) * 1.25);
-    --cols: 1;
+    grid-template-columns: repeat(var(--as-cols), minmax(0, 1fr));
+    gap: calc(var(--as-space) * 1.25);
+    --as-cols: 1;
   }
-  .cols-2, .cols-2-2-2, .cols-2-2-3, .cols-2-3, .cols-2-3-3 { --cols: 2; }
-  .cols-3, .cols-3-3-3 { --cols: 3; }
+  .cols-2, .cols-2-2-2, .cols-2-2-3, .cols-2-3, .cols-2-3-3 { --as-cols: 2; }
+  .cols-3, .cols-3-3-3 { --as-cols: 3; }
   @media (min-width: 48rem) {
-    .cols-1-2, .cols-1-2-2, .cols-1-2-3 { --cols: 2; }
-    .cols-1-3, .cols-1-3-3, .cols-2-3, .cols-2-3-3 { --cols: 3; }
+    .cols-1-2, .cols-1-2-2, .cols-1-2-3 { --as-cols: 2; }
+    .cols-1-3, .cols-1-3-3, .cols-2-3, .cols-2-3-3 { --as-cols: 3; }
   }
   @media (min-width: 64rem) {
-    .cols-1-1-2 { --cols: 2; }
-    .cols-1-1-3, .cols-1-2-3, .cols-2-2-3 { --cols: 3; }
+    .cols-1-1-2 { --as-cols: 2; }
+    .cols-1-1-3, .cols-1-2-3, .cols-2-2-3 { --as-cols: 3; }
   }
   /* Columns as wide as their content, wrapping when they no longer fit. */
   .cols-auto {
@@ -56,25 +56,25 @@
     & > * { flex: 1 1 auto; max-width: 100%; }
   }
 
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 0.75); }
-  :is([class^="cols-"], [class*=" cols-"], .row, .split):not(:last-child) { margin-bottom: calc(var(--space) * 1.25); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--as-space) * 0.75); }
+  :is([class^="cols-"], [class*=" cols-"], .row, .split):not(:last-child) { margin-bottom: calc(var(--as-space) * 1.25); }
 
   /* <aside> beside the content, stacked on small screens. */
   .sidebar {
     display: grid;
-    gap: calc(var(--space) * 2.5);
+    gap: calc(var(--as-space) * 2.5);
     & > * { min-width: 0; }
     @media (min-width: 56rem) {
-      grid-template-columns: var(--aside, 15rem) minmax(0, 1fr);
-      &:has(> aside:last-child) { grid-template-columns: minmax(0, 1fr) var(--aside, 15rem); }
-      & > aside { position: sticky; top: calc(var(--space) * 6); align-self: start; }
+      grid-template-columns: var(--as-aside, 15rem) minmax(0, 1fr);
+      &:has(> aside:last-child) { grid-template-columns: minmax(0, 1fr) var(--as-aside, 15rem); }
+      & > aside { position: sticky; top: calc(var(--as-space) * 6); align-self: start; }
     }
   }
 
   /* Two halves, such as text and a picture. Stacked on small screens. */
   .split {
     display: grid;
-    gap: calc(var(--space) * 3);
+    gap: calc(var(--as-space) * 3);
     align-items: center;
     & > * { min-width: 0; }
     @media (min-width: 48rem) { grid-template-columns: 1fr 1fr; }
@@ -85,8 +85,8 @@
     text-align: center;
     & h1 { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); }
     & > :where(p, hgroup) { max-width: 44rem; margin-inline: auto; }
-    & > p { font-size: 1.2rem; color: var(--ink-muted); text-wrap: balance; }
-    & > .row { justify-content: center; margin-top: calc(var(--space) * 2); }
+    & > p { font-size: 1.2rem; color: var(--as-ink-muted); text-wrap: balance; }
+    & > .row { justify-content: center; margin-top: calc(var(--as-space) * 2); }
   }
 }
 

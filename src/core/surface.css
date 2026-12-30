@@ -1,41 +1,41 @@
 /* The two materials, plus the header/footer anatomy shared by cards and dialogs. */
 @layer angelside.base {
-  .raised, .sunk { padding: var(--space); border-radius: var(--radius); }
+  .raised, .sunk { padding: var(--as-space); border-radius: var(--as-radius); }
   .raised {
-    border: 1px solid var(--line);
-    background: linear-gradient(var(--surface-lit), var(--surface));
-    box-shadow: var(--raise-2);
+    border: 1px solid var(--as-line);
+    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    box-shadow: var(--as-raise-2);
   }
-  .sunk { background: var(--well); box-shadow: var(--sink); }
+  .sunk { background: var(--as-well); box-shadow: var(--as-sink); }
 
   :where(article, .card, dialog) {
-    --pad: calc(var(--space) * 1.5);
+    --as-pad: calc(var(--as-space) * 1.5);
 
     & > :where(header, footer) {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: calc(var(--space) * 0.5) var(--space);
-      margin: 0 calc(var(--pad) * -1) var(--pad);
-      padding: calc(var(--pad) * 0.6) var(--pad);
-      border-bottom: 1px solid var(--line);
+      gap: calc(var(--as-space) * 0.5) var(--as-space);
+      margin: 0 calc(var(--as-pad) * -1) var(--as-pad);
+      padding: calc(var(--as-pad) * 0.6) var(--as-pad);
+      border-bottom: 1px solid var(--as-line);
     }
     & > header > * { margin: 0; }
-    & > :where(header):first-child { margin-top: calc(var(--pad) * -1); }
+    & > :where(header):first-child { margin-top: calc(var(--as-pad) * -1); }
     & > :where(footer) {
       justify-content: flex-end;
-      margin: var(--pad) calc(var(--pad) * -1) calc(var(--pad) * -1);
+      margin: var(--as-pad) calc(var(--as-pad) * -1) calc(var(--as-pad) * -1);
       border: 0;
-      border-top: 1px solid var(--line);
-      border-radius: 0 0 calc(var(--radius) * 1.25) calc(var(--radius) * 1.25);
-      background: color-mix(in oklab, var(--well) 45%, transparent);
+      border-top: 1px solid var(--as-line);
+      border-radius: 0 0 calc(var(--as-radius) * 1.25) calc(var(--as-radius) * 1.25);
+      background: color-mix(in oklab, var(--as-well) 45%, transparent);
     }
   }
 }
 
 @layer angelside.utilities {
-  .muted { color: var(--ink-muted); }
+  .muted { color: var(--as-ink-muted); }
   .visually-hidden:not(:focus, :active) {
     position: absolute;
     width: 1px;
