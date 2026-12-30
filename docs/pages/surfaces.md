@@ -20,6 +20,14 @@ They nest well:
 </div>
 ```
 
+## Page background
+
+The page has a repeating pattern of gentle waves. It fades with `--depth`. For a plain page, set your own background:
+
+```css
+body { background: var(--paper); }
+```
+
 ## In your own CSS
 
 ```css
