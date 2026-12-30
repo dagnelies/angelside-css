@@ -30,7 +30,7 @@
     font-weight: 600;
     cursor: pointer;
     &::-webkit-details-marker { display: none; }
-    &:hover { color: var(--accent-ink); }
+    &:hover { color: var(--primary-ink); }
     &::after {
       content: "";
       flex: none;

@@ -23,7 +23,7 @@
       &:hover { color: var(--ink); }
 
       /* The raised tile behind the selected label. */
-      &:has(:checked) { color: var(--accent-ink); }
+      &:has(:checked) { color: var(--primary-ink); }
       &:has(:checked)::before {
         content: "";
         position: absolute;
@@ -34,7 +34,7 @@
         background: linear-gradient(var(--surface-lit), var(--surface));
         box-shadow: var(--raise-1);
       }
-      &:has(:focus-visible)::before { outline: 3px solid color-mix(in oklab, var(--accent-ink) 60%, transparent); }
+      &:has(:focus-visible)::before { outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent); }
       & > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
     }
 

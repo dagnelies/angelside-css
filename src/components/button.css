@@ -11,8 +11,8 @@
     font-weight: 600;
     line-height: 1.5;
     text-decoration: none;
-    color: var(--on-accent);
-    text-shadow: var(--on-accent-shadow);
+    color: var(--on-primary);
+    text-shadow: var(--on-primary-shadow);
     background: var(--fill);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.25)), var(--raise-1);
     cursor: pointer;
@@ -40,7 +40,7 @@
   /* Secondary: same shape in the surface material. Reset buttons get it for free. */
   :where(.soft, [type="reset"]):where(button, input, [role="button"], .button) {
     border-color: var(--line);
-    color: var(--accent-ink);
+    color: var(--primary-ink);
     text-shadow: none;
     background: linear-gradient(var(--surface-lit), var(--surface));
     box-shadow: inset 0 1px 0 var(--shine), var(--raise-1);
@@ -50,11 +50,11 @@
   /* Tertiary: no material until hovered. */
   :where(.ghost):where(button, input, [role="button"], .button) {
     border-color: transparent;
-    color: var(--accent-ink);
+    color: var(--primary-ink);
     text-shadow: none;
     background: none;
     box-shadow: none;
-    &:hover { background: color-mix(in oklab, var(--accent-ink) 11%, transparent); }
+    &:hover { background: color-mix(in oklab, var(--primary-ink) 11%, transparent); }
     &:active, &[aria-pressed="true"] { background: var(--well); box-shadow: var(--sink); }
   }
 

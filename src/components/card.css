@@ -31,6 +31,6 @@
 
   a.card {
     transition: translate 0.2s, box-shadow 0.2s;
-    &:hover { translate: 0 calc(var(--depth) * -3px); border-color: var(--accent-line); box-shadow: var(--raise-3); }
+    &:hover { translate: 0 calc(var(--depth) * -3px); border-color: var(--primary-line); box-shadow: var(--raise-3); }
   }
 }

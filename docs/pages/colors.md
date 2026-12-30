@@ -1,6 +1,6 @@
 # Colours
 
-Five classes change the accent for an element and everything in it. They work the same on every component.
+Five classes change the primary colour for an element and everything in it. They work the same on every component.
 
 ## Colour classes
 
@@ -38,10 +38,10 @@ Five classes change the accent for an element and everything in it. They work th
 
 ## Add your own
 
-A colour class only sets `--accent`. Add `data-theme` where you use it, so that the derived shades are recomputed:
+A colour class only sets `--primary`. Add `data-theme` where you use it, so that the derived shades are recomputed:
 
 ```css
-.plum { --accent: #8b3a8f; }
+.plum { --primary: #8b3a8f; }
 ```
 
 ```html

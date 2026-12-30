@@ -15,13 +15,13 @@
   progress::-webkit-progress-value { border-radius: 1rem; background: var(--fill); transition: width 0.3s; }
   progress::-moz-progress-bar { border-radius: 1rem; background: var(--fill); }
   progress:not([value]) {
-    background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 40% 100% no-repeat, var(--well);
+    background: linear-gradient(90deg, transparent, var(--primary), transparent) 0 0 / 40% 100% no-repeat, var(--well);
     animation: angelside-slide 1.4s ease-in-out infinite alternate;
     &::-moz-progress-bar { background: none; }
   }
 
   /* Browsers report good / middling / bad through separate pseudo-elements. */
-  meter { --accent: var(--success); }
+  meter { --primary: var(--success); }
   meter::-webkit-meter-inner-element { display: block; height: 100%; }
   meter::-webkit-meter-bar { top: 0; height: 100%; border: 0; border-radius: 1rem; background: none; }
   meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { height: 100%; }

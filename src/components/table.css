@@ -22,7 +22,7 @@
   :where(tbody, tfoot) > tr:not(:first-child) > *, :where(thead + tbody, tbody + tfoot) > tr > * { border-top: 1px solid var(--line); }
   tfoot { font-weight: 600; }
 
-  tbody tr:hover { background: color-mix(in oklab, var(--accent) 6%, transparent); }
+  tbody tr:hover { background: color-mix(in oklab, var(--primary) 6%, transparent); }
   .striped tbody tr:nth-child(even) { background: color-mix(in oklab, var(--well) 50%, transparent); }
-  tbody tr[aria-selected="true"] { background: var(--accent-soft); }
+  tbody tr[aria-selected="true"] { background: var(--primary-soft); }
 }

@@ -24,7 +24,7 @@ Create `src/components/rating.css`:
   .rating {
     padding: calc(var(--space) * 0.5);
     border-radius: var(--radius);
-    color: var(--on-accent);
+    color: var(--on-primary);
     background: var(--fill);
     box-shadow: var(--raise-1);
   }

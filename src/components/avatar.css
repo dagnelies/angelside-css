@@ -10,8 +10,8 @@
     object-fit: cover;
     font-size: calc(var(--size, 2.5rem) * 0.38);
     font-weight: 650;
-    color: var(--on-accent);
-    text-shadow: var(--on-accent-shadow);
+    color: var(--on-primary);
+    text-shadow: var(--on-primary-shadow);
     background: var(--fill);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.25)), var(--raise-1);
 

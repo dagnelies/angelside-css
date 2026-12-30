@@ -1,13 +1,13 @@
 @layer angelside.tokens {
   :root {
-    --accent: #087cbc;
+    --primary: #087cbc;
     --success: #2c7a3d;
     --warning: #dc960f;
     --danger: #c2352f;
     --info: #2a69b5;
-    --radius: .75rem;
-    --space: 1rem;
-    --depth: 1;
+    --radius: .65rem;
+    --space: .9rem;
+    --depth: .8;
     --width: 72rem;
     --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     --font-heading: var(--font);
@@ -16,23 +16,23 @@
   }
 
   :where(.success) {
-    --accent: var(--success);
+    --primary: var(--success);
   }
 
   :where(.warning) {
-    --accent: var(--warning);
+    --primary: var(--warning);
   }
 
   :where(.danger) {
-    --accent: var(--danger);
+    --primary: var(--danger);
   }
 
   :where(.info) {
-    --accent: var(--info);
+    --primary: var(--info);
   }
 
   :where(.neutral) {
-    --accent: light-dark(#555, #696969);
+    --primary: light-dark(#555, #696969);
   }
 
   [data-theme="light"], :root:has([name="theme"][value="light"]:checked) {
@@ -43,28 +43,28 @@
     color-scheme: dark;
   }
 
-  :where(:root, [data-theme], [style*="--accent"]) {
-    --paper: light-dark(color-mix(in oklab, var(--accent) 3.5%, #f1f3f3), color-mix(in oklab, var(--accent) 5%, #101314));
-    --surface: light-dark(color-mix(in oklab, var(--accent) 2%, #fafbfb), color-mix(in oklab, var(--accent) 8%, #191d1f));
+  :where(:root, [data-theme], [style*="--primary"]) {
+    --paper: light-dark(color-mix(in oklab, var(--primary) 3.5%, #f1f3f3), color-mix(in oklab, var(--primary) 5%, #101314));
+    --surface: light-dark(color-mix(in oklab, var(--primary) 2%, #fafbfb), color-mix(in oklab, var(--primary) 8%, #191d1f));
     --surface-lit: light-dark(#fff, color-mix(in oklab, var(--surface), #fff calc(var(--depth) * 5%)));
-    --well: light-dark(color-mix(in oklab, var(--accent) 7%, #e9eded), color-mix(in oklab, var(--accent) 5%, #0b0d0e));
-    --ink: light-dark(color-mix(in oklab, var(--accent) 12%, #13181a), color-mix(in oklab, var(--accent) 6%, #e8eced));
+    --well: light-dark(color-mix(in oklab, var(--primary) 7%, #e9eded), color-mix(in oklab, var(--primary) 5%, #0b0d0e));
+    --ink: light-dark(color-mix(in oklab, var(--primary) 12%, #13181a), color-mix(in oklab, var(--primary) 6%, #e8eced));
     --ink-muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
     --line: color-mix(in oklab, var(--ink) 14%, transparent);
   }
 
   :where(:root, [data-theme], [style*="--"], .success, .warning, .danger, .info, .neutral) {
-    --accent-2: oklch(from var(--accent) l c calc(h - 14));
-    --accent-ink: light-dark(oklch(from var(--accent) min(l, .46) c h), oklch(from var(--accent) .8 c h));
-    --accent-soft: light-dark(color-mix(in oklab, var(--accent) 11%, #fff), color-mix(in oklab, var(--accent) 24%, #111516));
-    --accent-line: color-mix(in oklab, var(--accent-ink) 32%, transparent);
-    --on-accent: oklch(from var(--accent) clamp(.16, (.7 - l) * 1000, 1) 0 h);
-    --on-accent-shade: oklch(from var(--accent) 0 0 0 / clamp(0, (.7 - l) * 1000, 1));
-    --on-accent-shadow: 0 1px 2px color-mix(in srgb, var(--on-accent-shade) 80%, transparent),
-      0 0 4px color-mix(in srgb, var(--on-accent-shade) 50%, transparent);
-    --fill: linear-gradient(color-mix(in oklab, var(--accent-2), #fff calc(var(--depth) * 7%)),
-      color-mix(in oklab, var(--accent), #000 calc(var(--depth) * 9%)));
-    --fill-line: color-mix(in oklab, var(--accent), #000 calc(var(--depth) * 22%));
+    --primary-2: oklch(from var(--primary) l c calc(h - 14));
+    --primary-ink: light-dark(oklch(from var(--primary) min(l, .46) c h), oklch(from var(--primary) .8 c h));
+    --primary-soft: light-dark(color-mix(in oklab, var(--primary) 11%, #fff), color-mix(in oklab, var(--primary) 24%, #111516));
+    --primary-line: color-mix(in oklab, var(--primary-ink) 32%, transparent);
+    --on-primary: oklch(from var(--primary) clamp(.16, (.7 - l) * 1000, 1) 0 h);
+    --on-primary-shade: oklch(from var(--primary) 0 0 0 / clamp(0, (.7 - l) * 1000, 1));
+    --on-primary-shadow: 0 1px 2px color-mix(in srgb, var(--on-primary-shade) 80%, transparent),
+      0 0 4px color-mix(in srgb, var(--on-primary-shade) 50%, transparent);
+    --fill: linear-gradient(color-mix(in oklab, var(--primary-2), #fff calc(var(--depth) * 7%)),
+      color-mix(in oklab, var(--primary), #000 calc(var(--depth) * 9%)));
+    --fill-line: color-mix(in oklab, var(--primary), #000 calc(var(--depth) * 22%));
     --shine: light-dark(rgb(255 255 255 / calc(var(--depth) * .85)), rgb(255 255 255 / calc(var(--depth) * .09)));
     --shade: light-dark(rgb(8 32 34 / calc(var(--depth) * .1)), rgb(0 0 0 / calc(var(--depth) * .38)));
     --raise-1: 0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
@@ -83,9 +83,9 @@
   }
 
   :where(.warning) {
-    --accent-2: oklch(from var(--accent) l c calc(h + 8));
-    --on-accent: #fff;
-    --on-accent-shade: #000;
+    --primary-2: oklch(from var(--primary) l c calc(h + 8));
+    --on-primary: #fff;
+    --on-primary-shade: #000;
   }
 }
 
@@ -97,14 +97,14 @@
   html {
     scroll-padding-top: calc(var(--space) * 6);
     -webkit-text-size-adjust: 100%;
-    accent-color: var(--accent);
+    accent-color: var(--primary);
   }
 
   body {
     min-height: 100dvh;
     font: 1rem/1.6 var(--font);
     color: var(--ink);
-    background: radial-gradient(70rem 32rem at 50% -14rem, color-mix(in oklab, var(--accent-2) calc(var(--depth) * 14%), transparent), transparent) no-repeat,
+    background: radial-gradient(70rem 32rem at 50% -14rem, color-mix(in oklab, var(--primary-2) calc(var(--depth) * 14%), transparent), transparent) no-repeat,
       var(--paper);
     margin: 0;
   }
@@ -115,12 +115,12 @@
   }
 
   :focus-visible {
-    outline: 3px solid color-mix(in oklab, var(--accent-ink) 60%, transparent);
+    outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--accent) 35%, transparent);
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
   }
 
   :where(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address) {
@@ -177,8 +177,8 @@
   }
 
   a {
-    color: var(--accent-ink);
-    text-decoration-color: var(--accent-line);
+    color: var(--primary-ink);
+    text-decoration-color: var(--primary-line);
     text-underline-offset: .2em;
   }
 
@@ -213,7 +213,7 @@
   }
 
   li::marker {
-    color: var(--accent-ink);
+    color: var(--primary-ink);
   }
 
   mark {
@@ -256,7 +256,7 @@
   }
 
   blockquote {
-    border-inline-start: 3px solid var(--accent-line);
+    border-inline-start: 3px solid var(--primary-line);
     padding-inline-start: calc(var(--space) * 1.25);
     font-size: 1.1em;
   }
@@ -475,8 +475,8 @@
     padding: calc(var(--space) * .55) calc(var(--space) * 1.1);
     border: 1px solid var(--fill-line);
     border-radius: var(--radius);
-    color: var(--on-accent);
-    text-shadow: var(--on-accent-shadow);
+    color: var(--on-primary);
+    text-shadow: var(--on-primary-shadow);
     background: var(--fill);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * .25)), var(--raise-1);
     cursor: pointer;
@@ -517,7 +517,7 @@
 
   :where(.soft, [type="reset"]):where(button, input, [role="button"], .button) {
     border-color: var(--line);
-    color: var(--accent-ink);
+    color: var(--primary-ink);
     text-shadow: none;
     background: linear-gradient(var(--surface-lit), var(--surface));
     box-shadow: inset 0 1px 0 var(--shine), var(--raise-1);
@@ -529,14 +529,14 @@
   }
 
   :where(.ghost):where(button, input, [role="button"], .button) {
-    color: var(--accent-ink);
+    color: var(--primary-ink);
     text-shadow: none;
     box-shadow: none;
     background: none;
     border-color: #0000;
 
     &:hover {
-      background: color-mix(in oklab, var(--accent-ink) 11%, transparent);
+      background: color-mix(in oklab, var(--primary-ink) 11%, transparent);
     }
 
     &:active, &[aria-pressed="true"] {
@@ -623,7 +623,7 @@
     }
 
     &:focus-visible {
-      border-color: var(--accent-ink);
+      border-color: var(--primary-ink);
       outline-offset: 0;
     }
 
@@ -701,7 +701,7 @@
     border-radius: min(var(--radius), .4em);
     width: 1.3em;
     height: 1.3em;
-    color: var(--on-accent);
+    color: var(--on-primary);
     background: light-dark(#fff, var(--well));
     box-shadow: var(--sink);
     cursor: pointer;
@@ -864,7 +864,7 @@
       border: 1px solid var(--line);
       border-radius: calc(var(--radius) * .7);
       font: inherit;
-      color: var(--accent-ink);
+      color: var(--primary-ink);
       background: linear-gradient(var(--surface-lit), var(--surface));
       box-shadow: var(--raise-1);
       cursor: pointer;
@@ -947,7 +947,7 @@
 
     &:hover {
       translate: 0 calc(var(--depth) * -3px);
-      border-color: var(--accent-line);
+      border-color: var(--primary-line);
       box-shadow: var(--raise-3);
     }
   }
@@ -1021,7 +1021,7 @@
   }
 
   tbody tr:hover {
-    background: color-mix(in oklab, var(--accent) 6%, transparent);
+    background: color-mix(in oklab, var(--primary) 6%, transparent);
   }
 
   .striped tbody tr:nth-child(2n) {
@@ -1029,7 +1029,7 @@
   }
 
   tbody tr[aria-selected="true"] {
-    background: var(--accent-soft);
+    background: var(--primary-soft);
   }
 
   :where(nav) :where(ul, ol) {
@@ -1061,7 +1061,7 @@
     }
 
     &[aria-current] {
-      color: var(--accent-ink);
+      color: var(--primary-ink);
       background-color: var(--well);
       box-shadow: var(--sink);
     }
@@ -1095,7 +1095,7 @@
       text-decoration: none;
 
       &:hover {
-        color: var(--accent-ink);
+        color: var(--primary-ink);
       }
     }
 
@@ -1114,8 +1114,8 @@
 
     &[aria-current] {
       border-color: var(--fill-line);
-      color: var(--on-accent);
-      text-shadow: var(--on-accent-shadow);
+      color: var(--on-primary);
+      text-shadow: var(--on-primary-shadow);
       background: var(--fill);
       box-shadow: var(--raise-1);
     }
@@ -1154,7 +1154,7 @@
       }
 
       &:has(:checked) {
-        color: var(--accent-ink);
+        color: var(--primary-ink);
       }
 
       &:has(:checked):before {
@@ -1169,7 +1169,7 @@
       }
 
       &:has(:focus-visible):before {
-        outline: 3px solid color-mix(in oklab, var(--accent-ink) 60%, transparent);
+        outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent);
       }
 
       & > input {
@@ -1243,7 +1243,7 @@
     }
 
     &:hover {
-      color: var(--accent-ink);
+      color: var(--primary-ink);
     }
 
     &:after {
@@ -1381,12 +1381,12 @@
       display: flex;
 
       &:is(.success, .warning, .danger, .info) {
-        color: var(--accent-ink);
+        color: var(--primary-ink);
       }
 
       &:is(:hover, :focus-visible) {
         filter: none;
-        background: var(--accent-soft);
+        background: var(--primary-soft);
       }
     }
   }
@@ -1394,14 +1394,14 @@
   :where([role="note"], [role="status"], [role="alert"]) {
     margin: 0 0 var(--space);
     padding: calc(var(--space) * .8) var(--space) calc(var(--space) * .8) calc(var(--space) * 2.4);
-    border: 1px solid var(--accent-line);
+    border: 1px solid var(--primary-line);
     border-radius: var(--radius);
-    background: linear-gradient(color-mix(in oklab, var(--accent-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--accent-soft));
+    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
     box-shadow: var(--raise-1);
     position: relative;
 
     & strong {
-      color: var(--accent-ink);
+      color: var(--primary-ink);
     }
 
     & > :last-child {
@@ -1412,7 +1412,7 @@
       content: "";
       top: calc(var(--space) * .8 + .45em);
       left: var(--space);
-      background: radial-gradient(circle at 35% 25%, color-mix(in oklab, var(--accent-2), #fff calc(var(--depth) * 45%)), var(--accent) 70%);
+      background: radial-gradient(circle at 35% 25%, color-mix(in oklab, var(--primary-2), #fff calc(var(--depth) * 45%)), var(--primary) 70%);
       width: .7em;
       height: .7em;
       box-shadow: var(--raise-1);
@@ -1422,10 +1422,10 @@
   }
 
   .badge {
-    border: 1px solid var(--accent-line);
+    border: 1px solid var(--primary-line);
     white-space: nowrap;
-    color: var(--accent-ink);
-    background: linear-gradient(color-mix(in oklab, var(--accent-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--accent-soft));
+    color: var(--primary-ink);
+    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
     border-radius: 2em;
     align-items: center;
     gap: .35em;
@@ -1442,8 +1442,8 @@
     height: var(--size, 2.5rem);
     object-fit: cover;
     font-size: calc(var(--size, 2.5rem) * .38);
-    color: var(--on-accent);
-    text-shadow: var(--on-accent-shadow);
+    color: var(--on-primary);
+    text-shadow: var(--on-primary-shadow);
     background: var(--fill);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * .25)), var(--raise-1);
     border-radius: 50%;
@@ -1485,7 +1485,7 @@
   }
 
   progress:not([value]) {
-    background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 40% 100% no-repeat, var(--well);
+    background: linear-gradient(90deg, transparent, var(--primary), transparent) 0 0 / 40% 100% no-repeat, var(--well);
     animation: 1.4s ease-in-out infinite alternate angelside-slide;
 
     &::-moz-progress-bar {
@@ -1494,7 +1494,7 @@
   }
 
   meter {
-    --accent: var(--success);
+    --primary: var(--success);
   }
 
   meter::-webkit-meter-inner-element {

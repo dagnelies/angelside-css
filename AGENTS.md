@@ -33,7 +33,7 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 
 ## Pitfalls
 
-- A custom property resolves `var()` where it is declared. Tokens derived from `--accent` or `--depth` are therefore declared again on the selector lists in `tokens.css`. Add new derived tokens there, not on `:root` alone.
+- A custom property resolves `var()` where it is declared. Tokens derived from `--primary` or `--depth` are therefore declared again on the selector lists in `tokens.css`. Add new derived tokens there, not on `:root` alone.
 - `:where()` has zero specificity, so within one layer it loses to a plain element selector such as `h3`, whatever the order.
 - Resetting margins on children breaks `<dialog>` and `[popover]`, which use `margin: auto` to centre. Exclude them, as `.grid` and `.row` do.
 - Vendor pseudo-elements (`::-webkit-*`, `::-moz-*`) can't share a selector list.
@@ -51,7 +51,7 @@ In the docs, a code block marked `html demo` is rendered above its source. Its i
 There is no automated test suite. Look at the affected docs page and the demos in a browser:
 
 - light and dark mode, and about 380px wide without sideways scrolling
-- `--depth` at 0 and 2, and a light accent such as `#ffd43b` (the playground on the Customize page sets these)
+- `--depth` at 0 and 2, and a light primary colour such as `#ffd43b` (the playground on the Customize page sets these)
 - keyboard focus, and text contrast of about 4.5:1, including on gradients
 
 So far only Edge has been tested, not Firefox or Safari.

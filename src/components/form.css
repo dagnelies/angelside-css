@@ -20,7 +20,7 @@
     transition: border-color 0.15s, outline-color 0.15s;
 
     &:hover { border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
-    &:focus-visible { border-color: var(--accent-ink); outline-offset: 0; }
+    &:focus-visible { border-color: var(--primary-ink); outline-offset: 0; }
     &:disabled { opacity: 0.55; cursor: not-allowed; }
     &::placeholder { color: var(--ink-muted); opacity: 0.85; }
     label > & { margin-top: calc(var(--space) * 0.35); }
@@ -66,7 +66,7 @@
     vertical-align: -0.25em;
     border: 1px solid color-mix(in oklab, var(--ink) 38%, transparent);
     border-radius: min(var(--radius), 0.4em);
-    color: var(--on-accent);
+    color: var(--on-primary);
     background: light-dark(#fff, var(--well));
     box-shadow: var(--sink);
     cursor: pointer;
@@ -133,7 +133,7 @@
       border-radius: calc(var(--radius) * 0.7);
       font: inherit;
       font-weight: 600;
-      color: var(--accent-ink);
+      color: var(--primary-ink);
       background: linear-gradient(var(--surface-lit), var(--surface));
       box-shadow: var(--raise-1);
       cursor: pointer;

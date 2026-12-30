@@ -5,7 +5,7 @@
   html {
     scroll-padding-top: calc(var(--space) * 6);
     -webkit-text-size-adjust: 100%;
-    accent-color: var(--accent);
+    accent-color: var(--primary);
   }
 
   body {
@@ -15,18 +15,18 @@
     font: 1rem/1.6 var(--font);
     color: var(--ink);
     background:
-      radial-gradient(70rem 32rem at 50% -14rem, color-mix(in oklab, var(--accent-2) calc(var(--depth) * 14%), transparent), transparent) no-repeat,
+      radial-gradient(70rem 32rem at 50% -14rem, color-mix(in oklab, var(--primary-2) calc(var(--depth) * 14%), transparent), transparent) no-repeat,
       var(--paper);
   }
 
   :where([data-theme]:not(:root)) { color: var(--ink); background-color: var(--paper); }
 
   :focus-visible {
-    outline: 3px solid color-mix(in oklab, var(--accent-ink) 60%, transparent);
+    outline: 3px solid color-mix(in oklab, var(--primary-ink) 60%, transparent);
     outline-offset: 2px;
   }
 
-  ::selection { background: color-mix(in oklab, var(--accent) 35%, transparent); }
+  ::selection { background: color-mix(in oklab, var(--primary) 35%, transparent); }
 
   /* One rhythm: blocks push down by --space, the last one doesn't. */
   :where(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address) { margin: 0 0 var(--space); }
@@ -50,7 +50,7 @@
 
   hgroup > :not(h1, h2, h3, h4, h5, h6) { margin: 0; color: var(--ink-muted); font-size: 1.1em; text-wrap: pretty; }
 
-  a { color: var(--accent-ink); text-decoration-color: var(--accent-line); text-underline-offset: 0.2em; }
+  a { color: var(--primary-ink); text-decoration-color: var(--primary-line); text-underline-offset: 0.2em; }
   a:hover { text-decoration-color: currentColor; }
 
   small { font-size: 0.875em; color: var(--ink-muted); }
@@ -59,7 +59,7 @@
   abbr[title] { cursor: help; }
   ul, ol { padding-inline-start: 1.4em; }
   :where(li + li, li > ul, li > ol) { margin-top: calc(var(--space) * 0.25); }
-  li::marker { color: var(--accent-ink); }
+  li::marker { color: var(--primary-ink); }
 
   mark {
     padding: 0.05em 0.25em;
@@ -97,7 +97,7 @@
 
   blockquote {
     padding-inline-start: calc(var(--space) * 1.25);
-    border-inline-start: 3px solid var(--accent-line);
+    border-inline-start: 3px solid var(--primary-line);
     font-size: 1.1em;
   }
   blockquote footer, blockquote cite { color: var(--ink-muted); font-size: 0.9rem; font-style: normal; }

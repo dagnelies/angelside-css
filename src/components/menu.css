@@ -45,8 +45,8 @@
       text-shadow: none;
       background: none;
       box-shadow: none;
-      &:is(.success, .warning, .danger, .info) { color: var(--accent-ink); }
-      &:is(:hover, :focus-visible) { filter: none; background: var(--accent-soft); }
+      &:is(.success, .warning, .danger, .info) { color: var(--primary-ink); }
+      &:is(:hover, :focus-visible) { filter: none; background: var(--primary-soft); }
     }
   }
 }

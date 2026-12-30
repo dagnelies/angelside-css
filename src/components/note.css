@@ -4,12 +4,12 @@
     position: relative;
     margin: 0 0 var(--space);
     padding: calc(var(--space) * 0.8) var(--space) calc(var(--space) * 0.8) calc(var(--space) * 2.4);
-    border: 1px solid var(--accent-line);
+    border: 1px solid var(--primary-line);
     border-radius: var(--radius);
-    background: linear-gradient(color-mix(in oklab, var(--accent-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--accent-soft));
+    background: linear-gradient(color-mix(in oklab, var(--primary-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--primary-soft));
     box-shadow: var(--raise-1);
 
-    & strong { color: var(--accent-ink); }
+    & strong { color: var(--primary-ink); }
     & > :last-child { margin-bottom: 0; }
 
     /* A small lit bead in the message colour. */
@@ -21,7 +21,7 @@
       width: 0.7em;
       height: 0.7em;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 25%, color-mix(in oklab, var(--accent-2), #fff calc(var(--depth) * 45%)), var(--accent) 70%);
+      background: radial-gradient(circle at 35% 25%, color-mix(in oklab, var(--primary-2), #fff calc(var(--depth) * 45%)), var(--primary) 70%);
       box-shadow: var(--raise-1);
     }
   }
