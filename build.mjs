@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { gzipSync } from "node:zlib";
 import { bundle } from "lightningcss";
 import MarkdownIt from "markdown-it";
+import ICONS from "./docs/icons.mjs";
 import { createCssVariablesTheme, createHighlighter } from "shiki";
 
 process.chdir(import.meta.dirname);
@@ -91,13 +92,14 @@ const pages = Object.values(NAV).flat().map((slug) => {
 });
 const bySlug = Object.fromEntries(pages.map((page) => [page.slug, page]));
 
-const navigation = (current) =>
-  `<nav aria-label="Documentation">${Object.entries(NAV).map(([group, slugs]) =>
-    `<h2>${group}</h2><ul>${slugs.map((slug) =>
-      `<li><a href="${slug}.html"${slug === current ? ' aria-current="page"' : ""}>${bySlug[slug].title}</a></li>`).join("")}</ul>`).join("")}</nav>`;
+// Rendered twice per page, in the sidebar and the phone menu, so each needs its own accordion name.
+const navigation = (current, name) =>
+  `<nav aria-label="Documentation">${Object.entries(NAV).map(([group, slugs], i) =>
+    `<details name="${name}"${slugs.includes(current) || (i === 0 && !bySlug[current]) ? " open" : ""}><summary>${group}</summary><ul>${slugs.map((slug) =>
+      `<li><a href="${slug}.html"${slug === current ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[slug] ?? ""}"/></svg>${bySlug[slug].title}</a></li>`).join("")}</ul></details>`).join("")}</nav>`;
 
 function write(slug, title, content) {
-  const html = fill(template, { ...shared, title, content, navigation: navigation(slug) });
+  const html = fill(template, { ...shared, title, content, navigation: navigation(slug, "menu") });
   // Headings and demos share one page, so their ids can clash and silently break a demo.
   const ids = [...html.matchAll(/<[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
   const clash = ids.find((id, i) => ids.indexOf(id) !== i);
@@ -109,7 +111,7 @@ pages.forEach(({ slug, source, parts, title }, i) => {
   const toc = parts.filter((s) => s.level === "h2");
   const link = (page, label) => page ? `<a class="card" href="${page.slug}.html"><small>${label}</small><br><strong>${page.title}</strong></a>` : "";
   write(slug, `${title} · Angelside`, `<main class="sidebar">
-<aside class="site-nav">${navigation(slug)}</aside>
+<aside class="site-nav">${navigation(slug, "sidebar")}</aside>
 <div class="doc">
 <div>${fill(md.render(source), shared)}
 <nav class="cols-1-2-2 pager" aria-label="Next and previous page">${link(pages[i - 1], "Previous")}${link(pages[i + 1], "Next")}</nav></div>

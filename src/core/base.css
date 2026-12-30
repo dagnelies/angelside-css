@@ -107,11 +107,21 @@
   blockquote footer, blockquote cite { color: var(--ink-muted); font-size: 0.9rem; font-style: normal; }
 
   /* An engraved groove: a dark line with a lit lower lip. */
-  hr {
+  hr, [role="separator"]:not(:empty)::before, [role="separator"]:not(:empty)::after {
     height: 2px;
-    margin: calc(var(--space) * 2) 0;
     border: 0;
     background: linear-gradient(var(--line) 50%, var(--shine) 50%);
+  }
+  hr, [role="separator"]:not(:empty) { margin: calc(var(--space) * 2) 0; }
+
+  /* <hr> can't hold text, so a labelled divider is <div role="separator">or</div>. */
+  [role="separator"]:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    &::before, &::after { content: ""; flex: 1; }
   }
 
   img, svg, video, canvas, iframe { max-width: 100%; vertical-align: middle; }

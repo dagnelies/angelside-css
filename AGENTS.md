@@ -41,7 +41,7 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 ## Adding or changing a component
 
 1. Edit `src/components/<name>.css`. If it is new, import it in `src/angelside.css`.
-2. Update `docs/pages/<name>.md`. If it is new, add its slug to `NAV` in `build.mjs`.
+2. Update `docs/pages/<name>.md`. If it is new, add its slug to `NAV` in `build.mjs` and an icon to `docs/icons.mjs`.
 3. Run `npm run build`.
 
 In the docs, a code block marked `html demo` is rendered above its source. Its ids share the page with heading ids, and the build fails on duplicates. Docs use British spelling and short, plain sentences.

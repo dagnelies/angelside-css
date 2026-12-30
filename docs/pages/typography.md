@@ -82,3 +82,11 @@ Add `.checks` to a list to tick off what is included:
 <hr>
 <p>Below the groove.</p>
 ```
+
+An `<hr>` can't hold text. For a divider with a label, use `role="separator"`:
+
+```html demo
+<button>Sign in</button>
+<div role="separator">or</div>
+<button class="soft">Create an account</button>
+```

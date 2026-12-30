@@ -31,7 +31,7 @@ Create `src/components/rating.css`:
 }
 ```
 
-Then import it in `src/angelside.css`, document it in `docs/pages/rating.md`, and add `rating` to the `NAV` list in `build.mjs`. Code blocks marked `html demo` show the result above the source.
+Then import it in `src/angelside.css`, document it in `docs/pages/rating.md`, and add `rating` to the `NAV` list in `build.mjs`, with an icon in `docs/icons.mjs`. Code blocks marked `html demo` show the result above the source.
 
 ## House rules
 
