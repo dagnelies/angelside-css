@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Fern &amp; Loam</title>
+<link rel="stylesheet" href="../dist/angelside.css">
+<style>:root { --accent: #3f6b2a; --width: 64rem; --radius: 0.5rem }</style>
+</head>
+<body>
+<header>
+  <a href="#">Fern &amp; Loam</a>
+  <nav aria-label="Checkout steps">
+    <ol>
+      <li><a href="#">Basket</a></li>
+      <li aria-current="page">Details</li>
+      <li>Done</li>
+    </ol>
+  </nav>
+</header>
+<main class="sidebar" style="--aside: 20rem">
+  <form>
+    <h1>Checkout</h1>
+    <article>
+      <header><h3>Delivery address</h3></header>
+      <label>Full name <input type="text" autocomplete="name" required></label>
+      <label>Email <input type="email" autocomplete="email" required> <small>For the receipt and the tracking link.</small></label>
+      <label>Street and number <input type="text" autocomplete="street-address" required></label>
+      <div class="grid" style="--min: 10rem">
+        <label>Postcode <input type="text" autocomplete="postal-code" required></label>
+        <label>City <input type="text" autocomplete="address-level2" required></label>
+        <label>Country <select autocomplete="country-name"><option>Belgium</option><option>France</option><option>Netherlands</option></select></label>
+      </div>
+    </article>
+    <article>
+      <header><h3>Shipping</h3></header>
+      <label><input type="radio" name="shipping" checked> Standard, free <small>Arrives in 3 to 5 days.</small></label>
+      <label><input type="radio" name="shipping"> Express, € 9 <small>Arrives tomorrow if you order before 15:00.</small></label>
+      <label><input type="checkbox" role="switch"> This is a gift</label>
+    </article>
+    <article>
+      <header><h3>Payment</h3></header>
+      <fieldset class="tabs" aria-label="Payment method">
+        <label><input type="radio" name="payment" checked> Card</label>
+        <label><input type="radio" name="payment"> Bank transfer</label>
+        <label><input type="radio" name="payment"> Invoice</label>
+      </fieldset>
+      <label><input type="checkbox" required> I accept the terms of sale</label>
+      <footer>
+        <button type="reset">Clear form</button>
+        <button>Place order</button>
+      </footer>
+    </article>
+  </form>
+
+  <aside>
+    <article>
+      <header><h3>Your basket</h3> <span class="badge">3 items</span></header>
+      <table>
+        <tbody>
+          <tr><td>Boston fern</td><td>€ 24</td></tr>
+          <tr><td>Clay pot, 2</td><td>€ 18</td></tr>
+          <tr><td>Shipping</td><td>Free</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>€ 42</td></tr></tfoot>
+      </table>
+      <div role="group">
+        <input type="text" placeholder="Voucher" aria-label="Voucher code">
+        <button type="button" class="soft">Apply</button>
+      </div>
+    </article>
+    <p role="note" class="success">Plants travel in recycled packaging.</p>
+  </aside>
+</main>
+<footer><small>Fern &amp; Loam is a fictional shop and a demo page for <a href="../index.html">Angelside</a>. Nothing is sent.</small></footer>
+</body>
+</html>

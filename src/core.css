@@ -1,0 +1,5 @@
+/* Required foundation: every component relies on it and on nothing else. */
+@import "core/tokens.css";
+@import "core/base.css";
+@import "core/surface.css";
+@import "core/layout.css";

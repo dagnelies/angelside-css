@@ -1,0 +1,28 @@
+/* Messages: role="note" for static asides, role="status" or "alert" for live ones. */
+@layer angelside.components {
+  :where([role="note"], [role="status"], [role="alert"]) {
+    position: relative;
+    margin: 0 0 var(--space);
+    padding: calc(var(--space) * 0.8) var(--space) calc(var(--space) * 0.8) calc(var(--space) * 2.4);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius);
+    background: linear-gradient(color-mix(in oklab, var(--accent-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--accent-soft));
+    box-shadow: var(--raise-1);
+
+    & strong { color: var(--accent-ink); }
+    & > :last-child { margin-bottom: 0; }
+
+    /* A small lit bead in the message colour. */
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--space) * 0.8 + 0.45em);
+      left: var(--space);
+      width: 0.7em;
+      height: 0.7em;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, color-mix(in oklab, var(--accent-2), #fff calc(var(--depth) * 45%)), var(--accent) 70%);
+      box-shadow: var(--raise-1);
+    }
+  }
+}

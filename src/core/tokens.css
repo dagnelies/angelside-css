@@ -1,0 +1,95 @@
+@layer angelside.tokens, angelside.base, angelside.components, angelside.utilities;
+
+@layer angelside.tokens {
+  /* 1. The knobs. This is the public API: override any of them. */
+  :root {
+    --accent: #4cb8f5;
+    --success: #2c7a3d;
+    --warning: #dc960f;
+    --danger: #c2352f;
+    --info: #2a69b5;
+
+    --radius: 0.75rem;
+    --space: 1rem;
+    --depth: 1; /* 0 = flat, 1 = default, 2 = dramatic */
+    --width: 72rem;
+
+    --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-heading: var(--font);
+    --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+    color-scheme: light dark;
+  }
+
+  /* 2. Colour classes only re-point --accent, for the element and its content. */
+  :where(.success) { --accent: var(--success); }
+  :where(.warning) { --accent: var(--warning); }
+  :where(.danger) { --accent: var(--danger); }
+  :where(.info) { --accent: var(--info); }
+  :where(.neutral) { --accent: light-dark(#4d5759, #606b6e); }
+
+  /* 3. Light / dark. Follows the OS unless told otherwise. */
+  [data-theme="light"], :root:has([name="theme"][value="light"]:checked) { color-scheme: light; }
+  [data-theme="dark"], :root:has([name="theme"][value="dark"]:checked) { color-scheme: dark; }
+
+  /* 4. Neutrals, slightly tinted by the accent. */
+  :where(:root, [data-theme], [style*="--accent"]) {
+    --paper: light-dark(color-mix(in oklab, var(--accent) 3.5%, #f1f3f3), color-mix(in oklab, var(--accent) 5%, #101314));
+    --surface: light-dark(color-mix(in oklab, var(--accent) 2%, #fafbfb), color-mix(in oklab, var(--accent) 8%, #191d1f));
+    --surface-lit: light-dark(#fff, color-mix(in oklab, var(--surface), #fff calc(var(--depth) * 5%)));
+    --well: light-dark(color-mix(in oklab, var(--accent) 7%, #e9eded), color-mix(in oklab, var(--accent) 5%, #0b0d0e));
+    --ink: light-dark(color-mix(in oklab, var(--accent) 12%, #13181a), color-mix(in oklab, var(--accent) 6%, #e8eced));
+    --ink-muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
+    --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  }
+
+  /* 5. Everything derived from --accent and --depth. Re-derived wherever those can change. */
+  :where(:root, [data-theme], [style*="--"], .success, .warning, .danger, .info, .neutral) {
+    --accent-2: oklch(from var(--accent) l c calc(h - 14)); /* the lit end of gradients */
+    /* Accent as text: lightness is capped so that any accent stays readable. */
+    --accent-ink: light-dark(oklch(from var(--accent) min(l, 0.46) c h), oklch(from var(--accent) 0.8 c h));
+    --accent-soft: light-dark(color-mix(in oklab, var(--accent) 11%, #fff), color-mix(in oklab, var(--accent) 24%, #111516));
+    --accent-line: color-mix(in oklab, var(--accent-ink) 32%, transparent);
+    --on-accent: oklch(from var(--accent) clamp(0.16, (0.7 - l) * 1000, 1) 0 h); /* black or white, whichever reads */
+    --on-accent-shade: oklch(from var(--accent) 0 0 0 / clamp(0, (0.7 - l) * 1000, 1)); /* only behind white text */
+    --on-accent-shadow:
+      0 1px 2px color-mix(in srgb, var(--on-accent-shade) 80%, transparent),
+      0 0 4px color-mix(in srgb, var(--on-accent-shade) 50%, transparent);
+
+    --fill: linear-gradient(
+      color-mix(in oklab, var(--accent-2), #fff calc(var(--depth) * 7%)),
+      color-mix(in oklab, var(--accent), #000 calc(var(--depth) * 9%))
+    );
+    --fill-line: color-mix(in oklab, var(--accent), #000 calc(var(--depth) * 22%));
+
+    --shine: light-dark(rgb(255 255 255 / calc(var(--depth) * 0.85)), rgb(255 255 255 / calc(var(--depth) * 0.09)));
+    --shade: light-dark(rgb(8 32 34 / calc(var(--depth) * 0.1)), rgb(0 0 0 / calc(var(--depth) * 0.38)));
+
+    /* Light comes from above: raised things catch it on top, carved things on the bottom. */
+    --raise-1:
+      0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
+      0 calc(var(--depth) * 2px) calc(var(--depth) * 5px) var(--shade);
+    --raise-2:
+      inset 0 1px 0 var(--shine),
+      0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
+      0 calc(var(--depth) * 8px) calc(var(--depth) * 20px) calc(var(--depth) * -6px) var(--shade),
+      0 calc(var(--depth) * 16px) calc(var(--depth) * 32px) calc(var(--depth) * -12px) var(--shade);
+    --raise-3:
+      inset 0 1px 0 var(--shine),
+      0 calc(var(--depth) * 4px) calc(var(--depth) * 10px) var(--shade),
+      0 calc(var(--depth) * 24px) calc(var(--depth) * 64px) calc(var(--depth) * -8px) var(--shade),
+      0 calc(var(--depth) * 40px) calc(var(--depth) * 90px) calc(var(--depth) * -12px) var(--shade);
+    --sink:
+      inset 0 calc(var(--depth) * 1px) calc(var(--depth) * 2px) var(--shade),
+      inset 0 calc(var(--depth) * 2px) calc(var(--depth) * 6px) var(--shade),
+      0 1px 0 var(--shine);
+  }
+
+  /* Amber is too light for white text on its own, so it relies on the text shadow.
+     Its lit end shifts towards yellow, because the usual direction turns it orange. */
+  :where(.warning) {
+    --accent-2: oklch(from var(--accent) l c calc(h + 8));
+    --on-accent: #fff;
+    --on-accent-shade: #000;
+  }
+}

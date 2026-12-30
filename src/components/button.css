@@ -1,0 +1,66 @@
+/* <button>, submit inputs, [role=button] and .button. Variants: .soft .ghost .small .large */
+@layer angelside.components {
+  :where(button, [type="submit"], [type="reset"], [type="button"], [role="button"], .button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: calc(var(--space) * 0.55) calc(var(--space) * 1.1);
+    border: 1px solid var(--fill-line);
+    border-radius: var(--radius);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    color: var(--on-accent);
+    text-shadow: var(--on-accent-shadow);
+    background: var(--fill);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--depth) * 0.25)), var(--raise-1);
+    cursor: pointer;
+    user-select: none;
+    transition: filter 0.15s, box-shadow 0.15s, translate 0.15s;
+
+    &:hover { filter: brightness(1.08); }
+    &:active, &[aria-pressed="true"] {
+      translate: 0 calc(var(--depth) * 1px);
+      box-shadow: inset 0 calc(var(--depth) * 2px) calc(var(--depth) * 5px) rgb(0 0 0 / 0.28);
+    }
+    &:disabled, &[aria-disabled="true"] { opacity: 0.5; filter: saturate(0.4); pointer-events: none; }
+  }
+
+  /* Secondary: same shape in the surface material. Reset buttons get it for free. */
+  :where(.soft, [type="reset"]):where(button, input, [role="button"], .button) {
+    border-color: var(--line);
+    color: var(--accent-ink);
+    text-shadow: none;
+    background: linear-gradient(var(--surface-lit), var(--surface));
+    box-shadow: inset 0 1px 0 var(--shine), var(--raise-1);
+    &:active, &[aria-pressed="true"] { background: var(--well); box-shadow: var(--sink); }
+  }
+
+  /* Tertiary: no material until hovered. */
+  :where(.ghost):where(button, input, [role="button"], .button) {
+    border-color: transparent;
+    color: var(--accent-ink);
+    text-shadow: none;
+    background: none;
+    box-shadow: none;
+    &:hover { background: color-mix(in oklab, var(--accent-ink) 11%, transparent); }
+    &:active, &[aria-pressed="true"] { background: var(--well); box-shadow: var(--sink); }
+  }
+
+  :where(.small):where(button, input, [role="button"], .button) { padding: calc(var(--space) * 0.25) calc(var(--space) * 0.7); font-size: 0.875rem; border-radius: calc(var(--radius) * 0.75); }
+  :where(.large):where(button, input, [role="button"], .button) { padding: calc(var(--space) * 0.8) calc(var(--space) * 1.6); font-size: 1.125rem; }
+
+  /* <div role="group">: joined buttons and inputs. */
+  :where([role="group"]) {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+
+    & > * { margin: 0; border-radius: 0; }
+    & > :not(:first-child) { margin-inline-start: -1px; }
+    & > :first-child { border-start-start-radius: var(--radius); border-end-start-radius: var(--radius); }
+    & > :last-child { border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); }
+    & > :focus-visible { z-index: 1; }
+  }
+}

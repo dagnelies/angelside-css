@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool · Shared budgets for small teams</title>
+<link rel="stylesheet" href="../dist/angelside.css">
+<style>:root { --accent: #1f5fbf; --radius: 1rem; --depth: 1.2 }</style>
+</head>
+<body>
+<header>
+  <a href="#">Tidepool</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+  </nav>
+  <a class="button small" href="#pricing">Start free</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>One budget the whole team can see</h1>
+    <p>Tidepool collects spending from every card and shows what is left, before anyone has to ask.</p>
+    <div class="row">
+      <a class="button large" href="#pricing">Start free</a>
+      <a class="button soft large" href="#features">How it works</a>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Example budget">
+    <article>
+      <header><strong>Travel</strong> <span class="badge success">On track</span></header>
+      <h2>€ 2,140 left</h2>
+      <meter max="100" low="60" high="85" optimum="20" value="46" aria-label="Travel budget used"></meter>
+    </article>
+    <article>
+      <header><strong>Software</strong> <span class="badge warning">Watch</span></header>
+      <h2>€ 310 left</h2>
+      <meter max="100" low="60" high="85" optimum="20" value="78" aria-label="Software budget used"></meter>
+    </article>
+    <article>
+      <header><strong>Events</strong> <span class="badge danger">Over soon</span></header>
+      <h2>€ 45 left</h2>
+      <meter max="100" low="60" high="85" optimum="20" value="96" aria-label="Events budget used"></meter>
+    </article>
+  </section>
+
+  <section id="features">
+    <h2>Made for the end of the month</h2>
+    <div class="tabs">
+      <label><input type="radio" name="feature" checked> Collect</label>
+      <label><input type="radio" name="feature"> Approve</label>
+      <label><input type="radio" name="feature"> Export</label>
+      <section>
+        <article>
+          <h3>Receipts file themselves</h3>
+          <p>Forward a receipt or take a photo. Tidepool matches it to the card payment and asks only when it is unsure.</p>
+        </article>
+      </section>
+      <section>
+        <article>
+          <h3>Decisions in one tap</h3>
+          <p>Requests arrive with the remaining budget next to them, so the answer is usually obvious.</p>
+        </article>
+      </section>
+      <section>
+        <article>
+          <h3>Your accountant's favourite file</h3>
+          <p>Export a clean CSV with every receipt attached, grouped by category and month.</p>
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="grid">
+      <article>
+        <header><h3>Solo</h3></header>
+        <h2>Free</h2>
+        <ul><li>One budget</li><li>Two cards</li></ul>
+        <footer><button class="soft">Choose Solo</button></footer>
+      </article>
+      <article>
+        <header><h3>Team</h3> <span class="badge">Most teams</span></header>
+        <h2>€ 6 <small>per person, monthly</small></h2>
+        <ul><li>Unlimited budgets</li><li>Approvals</li><li>CSV export</li></ul>
+        <footer><button>Choose Team</button></footer>
+      </article>
+      <article>
+        <header><h3>Company</h3></header>
+        <h2>€ 11 <small>per person, monthly</small></h2>
+        <ul><li>Everything in Team</li><li>Single sign-on</li></ul>
+        <footer><button class="soft">Choose Company</button></footer>
+      </article>
+    </div>
+  </section>
+
+  <section id="questions">
+    <h2>Questions</h2>
+    <details name="faq" open>
+      <summary>Do we need new cards?</summary>
+      <p>No. Connect the ones you already have.</p>
+    </details>
+    <details name="faq">
+      <summary>What happens when a budget runs out?</summary>
+      <p>Nothing is blocked. The budget owner is told, and can add to it or not.</p>
+    </details>
+    <details name="faq">
+      <summary>Can we leave with our data?</summary>
+      <p>Yes. The export contains everything, including receipts.</p>
+    </details>
+  </section>
+</main>
+<footer><small>Tidepool is a fictional product and a demo page for <a href="../index.html">Angelside</a>.</small></footer>
+</body>
+</html>

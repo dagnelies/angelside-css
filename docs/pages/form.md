@@ -1,0 +1,78 @@
+# Form
+
+Put the control inside its `<label>`. That is all the structure a field needs.
+
+## Fields
+
+Add help text with `<small>`.
+
+```html demo
+<form>
+  <label>Name <input type="text" placeholder="Ada Lovelace"></label>
+  <label>Email <input type="email"> <small>We only write about your order.</small></label>
+  <label>Country
+    <select>
+      <option>Belgium</option>
+      <option>Germany</option>
+      <option>Luxembourg</option>
+    </select>
+  </label>
+  <label>Message <textarea></textarea></label>
+</form>
+```
+
+## Side by side
+
+```html demo
+<div class="grid" style="--min: 10rem">
+  <label>City <input type="text"></label>
+  <label>Postcode <input type="text"></label>
+</div>
+```
+
+## Checkbox, radio and switch
+
+```html demo
+<div class="grid" style="--min: 11rem">
+  <div>
+    <label><input type="checkbox" checked> Newsletter</label>
+    <label><input type="checkbox"> Product updates</label>
+    <label><input type="checkbox" disabled> Unavailable</label>
+  </div>
+  <div>
+    <label><input type="radio" name="plan" checked> Monthly</label>
+    <label><input type="radio" name="plan"> Yearly</label>
+  </div>
+  <div>
+    <label><input type="checkbox" role="switch" checked> Wi-Fi</label>
+    <label><input type="checkbox" role="switch"> Bluetooth</label>
+  </div>
+</div>
+```
+
+## Range, colour and file
+
+```html demo
+<label>Volume <input type="range" value="60"></label>
+<label>Colour <input type="color" value="#4cb8f5"></label>
+<label>Attachment <input type="file"></label>
+```
+
+## Validation
+
+Native validation shows up once someone has used the field. Set `aria-invalid` when your server decides.
+
+```html demo
+<label>Email <input type="email" value="ada@" aria-invalid="true"> <small>Enter a complete email address.</small></label>
+<label>Username <input type="text" value="ada" aria-invalid="false"></label>
+```
+
+## Fieldset
+
+```html demo
+<fieldset>
+  <legend>Delivery</legend>
+  <label><input type="radio" name="delivery" checked> Standard <small>3 to 5 days</small></label>
+  <label><input type="radio" name="delivery"> Express <small>Tomorrow</small></label>
+</fieldset>
+```

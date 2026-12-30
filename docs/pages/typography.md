@@ -1,0 +1,75 @@
+# Typography
+
+Text elements are styled directly, with one consistent vertical rhythm.
+
+## Headings
+
+```html demo
+<h1>Heading one</h1>
+<h2>Heading two</h2>
+<h3>Heading three</h3>
+<h4>Heading four</h4>
+```
+
+Add a subtitle with `<hgroup>`:
+
+```html demo
+<hgroup>
+  <h2>Field notes</h2>
+  <p>What we learned on the north slope</p>
+</hgroup>
+```
+
+## Inline text
+
+```html demo
+<p>
+  A <a href="#">link</a>, <strong>strong</strong> and <em>emphasised</em> text,
+  <mark>a highlight</mark>, <code>inline code</code>, <small>small print</small>
+  and a shortcut: <kbd>Ctrl</kbd> + <kbd>K</kbd>.
+</p>
+```
+
+Use `.muted` for secondary text, and `.visually-hidden` for text meant only for screen readers.
+
+## Quote
+
+```html demo
+<blockquote>
+  <p>The shadow does half of the work.</p>
+  <footer>A stone carver, probably</footer>
+</blockquote>
+```
+
+## Lists
+
+```html demo
+<div class="grid">
+  <ul>
+    <li>Raised</li>
+    <li>Carved</li>
+  </ul>
+  <ol>
+    <li>Sketch</li>
+    <li>Model</li>
+  </ol>
+  <dl>
+    <dt>Feather</dt>
+    <dd>Light, strong and shaped by air.</dd>
+  </dl>
+</div>
+```
+
+## Code block
+
+```html demo
+<pre><code>npm run build</code></pre>
+```
+
+## Divider
+
+```html demo
+<p>Above the groove.</p>
+<hr>
+<p>Below the groove.</p>
+```

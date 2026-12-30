@@ -1,0 +1,18 @@
+/* .badge, coloured by the usual colour classes. */
+@layer angelside.components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.15em 0.7em;
+    border: 1px solid var(--accent-line);
+    border-radius: 2em;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--accent-ink);
+    background: linear-gradient(color-mix(in oklab, var(--accent-soft), var(--surface-lit) calc(var(--depth) * 45%)), var(--accent-soft));
+  }
+}

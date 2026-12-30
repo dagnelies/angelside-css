@@ -1,0 +1,24 @@
+{
+  "name": "angelside-css",
+  "version": "0.1.0",
+  "description": "Featherlight simplicity: a small, classless-first CSS framework.",
+  "type": "module",
+  "style": "dist/angelside.css",
+  "exports": {
+    ".": "./dist/angelside.css",
+    "./min": "./dist/angelside.min.css",
+    "./core.css": "./src/core.css",
+    "./components/*": "./src/components/*"
+  },
+  "files": ["dist", "src"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --watch-path=src --watch-path=docs --watch-path=demos build.mjs"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.33.0",
+    "markdown-it": "^15.2.2",
+    "shiki": "^4.8.2"
+  }
+}

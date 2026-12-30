@@ -1,0 +1,36 @@
+/* <article> is a card. .card does the same for any other element, such as a link. */
+@layer angelside.components {
+  :where(article, .card) {
+    display: block;
+    margin: 0 0 calc(var(--space) * 1.25);
+    padding: var(--pad);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) * 1.25);
+    color: var(--ink);
+    text-decoration: none;
+    background: linear-gradient(var(--surface-lit), var(--surface));
+    box-shadow: var(--raise-2);
+
+    & > :where(img, video):first-child {
+      display: block;
+      width: calc(100% + var(--pad) * 2);
+      max-width: none;
+      margin: calc(var(--pad) * -1) calc(var(--pad) * -1) var(--pad);
+      border-radius: calc(var(--radius) * 1.25 - 1px) calc(var(--radius) * 1.25 - 1px) 0 0;
+    }
+    & > :last-child:not(footer, dialog, [popover]) { margin-bottom: 0; }
+  }
+
+  /* In a grid, footers line up along the bottom edge. */
+  .grid > :where(article, .card):has(> footer) {
+    display: flex;
+    flex-direction: column;
+    & > footer { margin-top: auto; }
+    & > :nth-last-child(2) { margin-bottom: var(--pad); }
+  }
+
+  a.card {
+    transition: translate 0.2s, box-shadow 0.2s;
+    &:hover { translate: 0 calc(var(--depth) * -3px); border-color: var(--accent-line); box-shadow: var(--raise-3); }
+  }
+}

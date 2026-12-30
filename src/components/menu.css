@@ -1,0 +1,52 @@
+/* Any [popover] is a floating panel; <menu popover> is a dropdown. Opened by popovertarget="id". */
+@layer angelside.components {
+  [popover]:where(:not(dialog)) {
+    max-width: 22rem;
+    padding: var(--space);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: linear-gradient(var(--surface-lit), var(--surface));
+    box-shadow: var(--raise-3);
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition: opacity 0.15s, translate 0.15s, overlay 0.15s allow-discrete, display 0.15s allow-discrete;
+
+    &:popover-open { opacity: 1; translate: 0 0; }
+    @starting-style { &:popover-open { opacity: 0; translate: 0 -0.5rem; } }
+
+    /* Sits under its button. Browsers without anchor positioning centre it instead. */
+    @supports (position-area: block-end) {
+      inset: auto;
+      margin: 0.4rem 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  menu[popover] {
+    min-width: 12rem;
+    padding: 0.35rem;
+    list-style: none;
+    & > li { margin: 0; }
+    & hr { margin: 0.35rem 0; }
+    & :is(a, button) {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space);
+      width: 100%;
+      padding: calc(var(--space) * 0.45) calc(var(--space) * 0.7);
+      border: 0;
+      border-radius: calc(var(--radius) - 0.35rem);
+      font-weight: 500;
+      text-align: start;
+      text-decoration: none;
+      color: var(--ink);
+      text-shadow: none;
+      background: none;
+      box-shadow: none;
+      &:is(.success, .warning, .danger, .info) { color: var(--accent-ink); }
+      &:is(:hover, :focus-visible) { filter: none; background: var(--accent-soft); }
+    }
+  }
+}

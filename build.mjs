@@ -1,0 +1,127 @@
+// Builds dist/ (the framework) and site/ (docs + demos). Run: npm run build
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { bundle } from "lightningcss";
+import MarkdownIt from "markdown-it";
+import { createCssVariablesTheme, createHighlighter } from "shiki";
+
+process.chdir(import.meta.dirname);
+
+// Docs navigation. Each slug is docs/pages/<slug>.md; its title is the page's H1.
+const NAV = {
+  Start: ["getting-started", "customize", "color-modes"],
+  Foundation: ["layout", "typography", "surfaces", "colors"],
+  Components: ["button", "form", "card", "table", "nav", "tabs", "details", "dialog", "menu", "note", "badge", "avatar", "progress", "tooltip"],
+  Project: ["extending"],
+};
+
+const read = (path) => readFileSync(path, "utf8");
+const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const slugify = (text) => text.toLowerCase().replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
+
+/* ---------- dist/ ---------- */
+
+mkdirSync("dist", { recursive: true });
+const css = (minify) => bundle({ filename: "src/angelside.css", minify }).code;
+writeFileSync("dist/angelside.css", css(false));
+writeFileSync("dist/angelside.min.css", css(true));
+const size = `${(gzipSync(read("dist/angelside.min.css")).length / 1024).toFixed(1)} kB`;
+
+/* ---------- Markdown ---------- */
+
+const theme = createCssVariablesTheme({ name: "angelside", variablePrefix: "--code-", fontStyle: false });
+const shiki = await createHighlighter({ themes: [theme], langs: ["html", "css", "js", "shell"] });
+const highlight = (code, lang) => shiki.codeToHtml(code.trim(), { lang: lang || "text", theme: "angelside" });
+
+const md = new MarkdownIt({ html: true, typographer: true });
+
+// ```html demo   renders the snippet above its source
+md.renderer.rules.fence = (tokens, i) => {
+  const [lang, flag] = tokens[i].info.trim().split(/\s+/);
+  const code = tokens[i].content;
+  const source = `<div class="code" data-theme="dark">${highlight(code, lang)}</div>`;
+  return flag === "demo" ? `<div class="demo"><div class="preview">${code}</div>${source}</div>` : source;
+};
+
+md.renderer.rules.heading_open = (tokens, i) => {
+  const { tag } = tokens[i];
+  return tag === "h1" ? "<h1>" : `<${tag} id="${slugify(tokens[i + 1].content)}">`;
+};
+md.renderer.rules.heading_close = (tokens, i) => {
+  const { tag } = tokens[i];
+  const text = tokens[i - 1].content;
+  return tag === "h1" ? "</h1>" : ` <a class="anchor" href="#${slugify(text)}" aria-label="Link to ${escape(text.replaceAll("`", ""))}">#</a></${tag}>\n`;
+};
+
+md.renderer.rules.table_open = () => "<figure><table>";
+md.renderer.rules.table_close = () => "</table></figure>";
+
+// Splits a page into sections, one search entry per heading.
+function sections(tokens, slug) {
+  const found = [];
+  tokens.forEach((token, i) => {
+    if (token.type === "heading_open") {
+      const title = tokens[i + 1].content.replaceAll("`", "");
+      const h1 = token.tag === "h1";
+      found.push({ title, level: token.tag, page: found[0]?.title ?? title, url: `${slug}.html${h1 ? "" : `#${slugify(title)}`}`, text: "" });
+    } else if (["inline", "fence", "html_block"].includes(token.type) && tokens[i - 1]?.type !== "heading_open") {
+      found.at(-1).text += ` ${token.content.replaceAll("`", "")}`;
+    }
+  });
+  return found.map((s) => ({ ...s, text: s.text.replace(/\s+/g, " ").trim() }));
+}
+
+/* ---------- site/ ---------- */
+
+rmSync("site", { recursive: true, force: true });
+mkdirSync("site/assets", { recursive: true });
+cpSync("demos", "site/demos", { recursive: true });
+cpSync("dist", "site/dist", { recursive: true });
+cpSync("docs/assets", "site/assets", { recursive: true });
+
+const template = read("docs/template.html");
+const fill = (html, values) => html.replace(/\{\{(\w+)\}\}/g, (all, key) => values[key] ?? all);
+const shared = { size, playground: read("docs/playground.html") };
+
+const pages = Object.values(NAV).flat().map((slug) => {
+  const source = read(`docs/pages/${slug}.md`);
+  const parts = sections(md.parse(source, {}), slug);
+  return { slug, source, parts, title: parts[0].title };
+});
+const bySlug = Object.fromEntries(pages.map((page) => [page.slug, page]));
+
+const navigation = (current) =>
+  `<nav aria-label="Documentation">${Object.entries(NAV).map(([group, slugs]) =>
+    `<h2>${group}</h2><ul>${slugs.map((slug) =>
+      `<li><a href="${slug}.html"${slug === current ? ' aria-current="page"' : ""}>${bySlug[slug].title}</a></li>`).join("")}</ul>`).join("")}</nav>`;
+
+function write(slug, title, content) {
+  const html = fill(template, { ...shared, title, content, navigation: navigation(slug) });
+  // Headings and demos share one page, so their ids can clash and silently break a demo.
+  const ids = [...html.matchAll(/<[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
+  const clash = ids.find((id, i) => ids.indexOf(id) !== i);
+  if (clash) throw new Error(`${slug}: duplicate id "${clash}"`);
+  writeFileSync(`site/${slug}.html`, html);
+}
+
+pages.forEach(({ slug, source, parts, title }, i) => {
+  const toc = parts.filter((s) => s.level === "h2");
+  const link = (page, label) => page ? `<a class="card" href="${page.slug}.html"><small>${label}</small><br><strong>${page.title}</strong></a>` : "";
+  write(slug, `${title} · Angelside`, `<main class="sidebar">
+<aside class="site-nav">${navigation(slug)}</aside>
+<div class="doc">
+<div>${fill(md.render(source), shared)}
+<nav class="grid pager" aria-label="Next and previous page">${link(pages[i - 1], "Previous")}${link(pages[i + 1], "Next")}</nav></div>
+<aside class="toc">${toc.length > 1 ? `<nav aria-label="On this page"><h2>On this page</h2><ul>${toc.map((s) => `<li><a href="${s.url}">${escape(s.title)}</a></li>`).join("")}</ul></nav>` : ""}</aside>
+</div></main>`);
+});
+
+// The home page marks its code samples with <script type="text/html">…</script>.
+const home = read("docs/home.html").replace(/<script type="text\/(\w+)">([^]*?)<\/script>/g, (_, lang, code) => `<div class="code" data-theme="dark">${highlight(code, lang)}</div>`);
+write("index", "Angelside CSS · Featherlight simplicity", fill(home, shared));
+
+// A script rather than JSON, so search also works from file://
+const index = pages.flatMap((page) => page.parts.map(({ level, ...entry }) => entry));
+writeFileSync("site/assets/search-index.js", `window.searchIndex = ${JSON.stringify(index)};`);
+
+console.log(`Built ${pages.length + 1} pages. angelside.min.css is ${size} gzipped.`);

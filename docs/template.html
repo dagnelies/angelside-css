@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="Featherlight simplicity: Angelside is a small, classless-first CSS framework.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="dist/angelside.css">
+<link rel="stylesheet" href="assets/docs.css">
+<script src="assets/search-index.js" defer></script>
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="assets/logo.svg" alt="" width="28" height="28"> Angelside</a>
+  <button class="soft small search-button" command="show-modal" commandfor="site-search">Search <kbd>/</kbd></button>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="getting-started.html">Docs</a></li>
+      <li><a href="button.html">Components</a></li>
+      <li><a href="index.html#demos">Demos</a></li>
+    </ul>
+  </nav>
+  <div class="tabs theme" role="radiogroup" aria-label="Colour mode">
+    <label title="Follow system"><input type="radio" name="theme" value="auto" aria-label="Follow system" checked>Auto</label>
+    <label title="Light"><input type="radio" name="theme" value="light" aria-label="Light">Light</label>
+    <label title="Dark"><input type="radio" name="theme" value="dark" aria-label="Dark">Dark</label>
+  </div>
+  <button class="ghost small menu-button" command="show-modal" commandfor="site-menu">Menu</button>
+</header>
+<script>
+  // Before first paint, so a remembered mode doesn't flash.
+  try { document.querySelector(`[name=theme][value=${localStorage.theme}]`).checked = true } catch {}
+</script>
+
+{{content}}
+
+<footer>
+  <div class="row">
+    <span>Angelside is {{size}} of CSS, gzipped. These docs are built with it.</span>
+  </div>
+</footer>
+
+<dialog id="site-menu" class="drawer" closedby="any" aria-label="Menu">
+  <form method="dialog"><button class="soft small">Close</button></form>
+  {{navigation}}
+</dialog>
+
+<dialog id="site-search" closedby="any" aria-label="Search the docs">
+  <input type="search" placeholder="Search the docs" aria-label="Search the docs" aria-controls="results" autocomplete="off" autofocus>
+  <nav aria-label="Search results"><ul id="results"></ul></nav>
+  <p class="muted" id="search-hint" aria-live="polite"></p>
+</dialog>
+</body>
+</html>

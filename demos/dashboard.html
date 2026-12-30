@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · Kiln</title>
+<link rel="stylesheet" href="../dist/angelside.css">
+<style>:root { --width: 84rem; --space: 0.9rem }</style>
+</head>
+<body>
+<header>
+  <a href="#">Kiln</a>
+  <input type="search" placeholder="Search orders" aria-label="Search orders" style="width: 14rem">
+  <fieldset class="tabs" style="margin: 0" aria-label="Colour mode">
+    <label><input type="radio" name="theme" value="light"> Light</label>
+    <label><input type="radio" name="theme" value="dark" checked> Dark</label>
+  </fieldset>
+  <button class="ghost" popovertarget="account" aria-label="Account"><span class="avatar" style="--size: 2rem">MV</span></button>
+  <menu popover id="account">
+    <li><a href="#">Profile</a></li>
+    <li><a href="#">Shop settings</a></li>
+    <li><hr></li>
+    <li><button class="danger">Sign out</button></li>
+  </menu>
+</header>
+
+<main class="sidebar" style="--aside: 13rem">
+  <aside>
+    <nav aria-label="Shop">
+      <ul>
+        <li><a href="#">Overview</a></li>
+        <li><a href="#" aria-current="page">Orders</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Customers</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div>
+    <div class="row">
+      <h1>Orders</h1>
+      <span style="flex: 1"></span>
+      <button class="soft">Export</button>
+      <button command="show-modal" commandfor="new-order">New order</button>
+    </div>
+
+    <p role="status" class="warning"><strong>Two glazes are running low.</strong> Celadon and iron red need a refill this week.</p>
+
+    <div class="grid" style="--min: 12rem">
+      <article><small>Revenue this month</small><h2>€ 8,420</h2><span class="badge success">12% up</span></article>
+      <article><small>Open orders</small><h2>23</h2><span class="badge neutral">4 due today</span></article>
+      <article><small>Kiln load</small><h2>78%</h2><progress value="78" max="100" aria-label="Kiln load"></progress></article>
+    </div>
+
+    <figure>
+      <table>
+        <thead><tr><th>Order</th><th>Customer</th><th>Piece</th><th>Status</th><th>Total</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+          <tr><td>2081</td><td>Ines Aalto</td><td>Tea bowl, set of 4</td><td><span class="badge info">Glazing</span></td><td>€ 164</td><td><button class="ghost small" popovertarget="row-menu">More</button></td></tr>
+          <tr><td>2080</td><td>Café Lumen</td><td>Espresso cups, 40</td><td><span class="badge warning">Drying</span></td><td>€ 720</td><td><button class="ghost small" popovertarget="row-menu">More</button></td></tr>
+          <tr><td>2079</td><td>Tomás Reyes</td><td>Tall vase</td><td><span class="badge success">Shipped</span></td><td>€ 210</td><td><button class="ghost small" popovertarget="row-menu">More</button></td></tr>
+          <tr><td>2078</td><td>Hotel Mira</td><td>Serving plates, 24</td><td><span class="badge danger">Cracked</span></td><td>€ 1,080</td><td><button class="ghost small" popovertarget="row-menu">More</button></td></tr>
+          <tr><td>2077</td><td>Yuki Mori</td><td>Incense holder</td><td><span class="badge success">Shipped</span></td><td>€ 38</td><td><button class="ghost small" popovertarget="row-menu">More</button></td></tr>
+        </tbody>
+      </table>
+    </figure>
+    <menu popover id="row-menu">
+      <li><button>Open</button></li>
+      <li><button>Print label</button></li>
+      <li><button class="danger">Cancel order</button></li>
+    </menu>
+
+    <nav class="pagination" aria-label="Pages">
+      <ul>
+        <li><a href="#" aria-current="page">1</a></li>
+        <li><a href="#">2</a></li>
+        <li><a href="#">3</a></li>
+        <li><a href="#">Next</a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer><small>Kiln is a fictional shop and a demo page for <a href="../index.html">Angelside</a>.</small></footer>
+
+<dialog id="new-order" closedby="any" aria-labelledby="new-order-title">
+  <header><h3 id="new-order-title">New order</h3></header>
+  <form method="dialog">
+    <label>Customer <input type="text" required></label>
+    <div class="grid" style="--min: 9rem">
+      <label>Piece <select><option>Tea bowl</option><option>Tall vase</option><option>Serving plate</option></select></label>
+      <label>Quantity <input type="number" min="1" value="1"></label>
+    </div>
+    <label><input type="checkbox" role="switch"> Gift wrap</label>
+    <div class="row">
+      <button>Create order</button>
+      <button class="soft" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

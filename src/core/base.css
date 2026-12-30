@@ -1,0 +1,126 @@
+/* Reset and typography for plain HTML. */
+@layer angelside.base {
+  *, ::before, ::after { box-sizing: border-box; }
+
+  html {
+    scroll-padding-top: calc(var(--space) * 6);
+    -webkit-text-size-adjust: 100%;
+    accent-color: var(--accent);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font: 1rem/1.6 var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(70rem 32rem at 50% -14rem, color-mix(in oklab, var(--accent-2) calc(var(--depth) * 14%), transparent), transparent) no-repeat,
+      var(--paper);
+  }
+
+  :where([data-theme]:not(:root)) { color: var(--ink); background-color: var(--paper); }
+
+  :focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--accent-ink) 60%, transparent);
+    outline-offset: 2px;
+  }
+
+  ::selection { background: color-mix(in oklab, var(--accent) 35%, transparent); }
+
+  /* One rhythm: blocks push down by --space, the last one doesn't. */
+  :where(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address) { margin: 0 0 var(--space); }
+  :where(:not(body) > :last-child:is(p, ul, ol, dl, menu, pre, blockquote, figure, table, fieldset, form, hgroup, details, address, label)) { margin-bottom: 0; }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0 0 calc(var(--space) * 0.6);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    text-shadow: 0 1px 0 var(--shine);
+  }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: var(--space); }
+  h2 { font-size: 1.75rem; letter-spacing: -0.022em; }
+  h3 { font-size: 1.3rem; }
+  h4 { font-size: 1.1rem; }
+  h5, h6 { font-size: 1rem; }
+  :where(p, ul, ol, dl, pre, figure, table, blockquote, details) + :is(h2, h3, h4) { margin-top: calc(var(--space) * 2); }
+
+  hgroup > :not(h1, h2, h3, h4, h5, h6) { margin: 0; color: var(--ink-muted); font-size: 1.1em; text-wrap: pretty; }
+
+  a { color: var(--accent-ink); text-decoration-color: var(--accent-line); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-color: currentColor; }
+
+  small { font-size: 0.875em; color: var(--ink-muted); }
+  strong, b, dt { font-weight: 650; }
+  dd { margin: 0 0 calc(var(--space) * 0.5); color: var(--ink-muted); }
+  abbr[title] { cursor: help; }
+  ul, ol { padding-inline-start: 1.4em; }
+  :where(li + li, li > ul, li > ol) { margin-top: calc(var(--space) * 0.25); }
+  li::marker { color: var(--accent-ink); }
+
+  mark {
+    padding: 0.05em 0.25em;
+    border-radius: 0.25em;
+    color: inherit;
+    background: light-dark(oklch(from var(--warning) 0.88 0.12 h), oklch(from var(--warning) 0.45 0.09 h));
+  }
+
+  /* Code is carved, keys are raised. */
+  code, samp, kbd { font-family: var(--font-mono); font-size: 0.875em; }
+  :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 0.4em;
+    background: color-mix(in oklab, var(--ink) 8%, transparent);
+    overflow-wrap: anywhere;
+  }
+  pre {
+    padding: var(--space) calc(var(--space) * 1.25);
+    overflow-x: auto;
+    line-height: 1.6;
+    tab-size: 2;
+    border-radius: var(--radius);
+    background: var(--well);
+    box-shadow: var(--sink);
+  }
+  kbd {
+    display: inline-block;
+    padding: 0 0.5em;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 0.4em;
+    background: linear-gradient(var(--surface-lit), var(--surface));
+    box-shadow: var(--raise-1);
+  }
+
+  blockquote {
+    padding-inline-start: calc(var(--space) * 1.25);
+    border-inline-start: 3px solid var(--accent-line);
+    font-size: 1.1em;
+  }
+  blockquote footer, blockquote cite { color: var(--ink-muted); font-size: 0.9rem; font-style: normal; }
+
+  /* An engraved groove: a dark line with a lit lower lip. */
+  hr {
+    height: 2px;
+    margin: calc(var(--space) * 2) 0;
+    border: 0;
+    background: linear-gradient(var(--line) 50%, var(--shine) 50%);
+  }
+
+  img, svg, video, canvas, iframe { max-width: 100%; vertical-align: middle; }
+  img, video { height: auto; }
+  figure > img { border-radius: var(--radius); box-shadow: var(--raise-2); }
+  figcaption { margin-top: calc(var(--space) * 0.5); font-size: 0.875rem; color: var(--ink-muted); }
+
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after, ::backdrop { transition-duration: 0.01ms !important; animation-duration: 3s !important; }
+  }
+}

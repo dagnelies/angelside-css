@@ -1,0 +1,85 @@
+<main class="home">
+  <section class="hero">
+    <h1>Featherlight simplicity</h1>
+    <p>Angelside makes plain HTML beautiful. Buttons rise, fields sink in, and you hardly write a class.</p>
+    <div class="row">
+      <a class="button large" href="getting-started.html">Get started</a>
+      <a class="button soft large" href="#demos">See the demos</a>
+    </div>
+  </section>
+
+  <section class="grid" style="--min: 19rem">
+    <article>
+      <header><h3>Sign in</h3></header>
+      <form onsubmit="return false">
+        <label>Email <input type="email" placeholder="ada@example.com"></label>
+        <label>Password <input type="password" value="angelside-css"></label>
+        <label><input type="checkbox" checked> Keep me signed in</label>
+        <div class="row"><button>Sign in</button> <button class="ghost">Forgot it?</button></div>
+      </form>
+    </article>
+    <article>
+      <header><h3>Deploys</h3> <span class="badge success">Healthy</span></header>
+      <label>Build <progress value="72" max="100"></progress></label>
+      <label>Disk <meter min="0" max="100" low="60" high="85" optimum="20" value="74"></meter></label>
+      <label><input type="checkbox" role="switch" checked> Deploy on push</label>
+      <label><input type="checkbox" role="switch"> Notify the team</label>
+      <p role="status" class="info">Preview is ready.</p>
+    </article>
+    <article>
+      <header><h3>Mixer</h3> <button class="soft small" aria-pressed="true">Live</button></header>
+      <label>Volume <input type="range" value="70"></label>
+      <label>Balance <input type="range" value="45"></label>
+      <fieldset class="tabs">
+        <label><input type="radio" name="band" checked> Low</label>
+        <label><input type="radio" name="band"> Mid</label>
+        <label><input type="radio" name="band"> High</label>
+      </fieldset>
+      <div role="group"><button class="soft">Mute</button><button class="soft">Solo</button><button>Record</button></div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Turn the knobs</h2>
+    <p>Every shade, shadow and gap is computed from a few custom properties. This changes the whole page.</p>
+    <article>{{playground}}</article>
+  </section>
+
+  <section>
+    <h2>The markup stays yours</h2>
+    <p>The elements already say what they are, so this card needs no classes at all.</p>
+    <div class="grid" style="--min: 22rem">
+      <script type="text/html">
+<article>
+  <header><h3>Invite a teammate</h3></header>
+  <label>Email <input type="email" required></label>
+  <label><input type="checkbox"> Can edit</label>
+  <footer>
+    <button type="reset">Cancel</button>
+    <button>Send invite</button>
+  </footer>
+</article>
+      </script>
+      <article>
+        <header><h3>Invite a teammate</h3></header>
+        <label>Email <input type="email" required></label>
+        <label><input type="checkbox"> Can edit</label>
+        <footer>
+          <button type="reset">Cancel</button>
+          <button>Send invite</button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section id="demos">
+    <h2>Demos</h2>
+    <p>Complete pages built with Angelside alone, plus a knob or two. View source to see how little there is.</p>
+    <div class="grid" style="--min: 15rem">
+      <a class="card" href="demos/landing.html"><h3>Landing page</h3><p class="muted">Hero, features, pricing and questions.</p></a>
+      <a class="card" href="demos/dashboard.html"><h3>Dashboard</h3><p class="muted">Sidebar, figures, table, menus and a dialog.</p></a>
+      <a class="card" href="demos/checkout.html"><h3>Checkout</h3><p class="muted">A long form with native validation.</p></a>
+      <a class="card" href="demos/article.html"><h3>Article</h3><p class="muted">Long-form reading, without a single class.</p></a>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,16 @@
+/* Angelside: every component. For a subset, import core.css plus the files you need. */
+@import "core.css";
+@import "components/button.css";
+@import "components/form.css";
+@import "components/card.css";
+@import "components/table.css";
+@import "components/nav.css";
+@import "components/tabs.css";
+@import "components/details.css";
+@import "components/dialog.css";
+@import "components/menu.css";
+@import "components/note.css";
+@import "components/badge.css";
+@import "components/avatar.css";
+@import "components/progress.css";
+@import "components/tooltip.css";

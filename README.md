@@ -1,0 +1,38 @@
+# Angelside CSS
+
+**Featherlight simplicity.** A small, classless-first CSS framework. Buttons and cards are raised, fields and code are carved in. No JavaScript.
+
+```html
+<link rel="stylesheet" href="dist/angelside.min.css">
+```
+
+```html
+<article>
+  <header><h3>Invite a teammate</h3></header>
+  <label>Email <input type="email" required></label>
+  <footer><button type="reset">Cancel</button> <button>Send invite</button></footer>
+</article>
+```
+
+Theme it with a few properties:
+
+```css
+:root { --accent: #b4552d; --radius: 0.3rem; --depth: 0.6; }
+```
+
+Import only what you need:
+
+```css
+@import "angelside/src/core.css";
+@import "angelside/src/components/button.css";
+```
+
+## Development
+
+```shell
+npm install
+npm run build   # dist/ (framework) and site/ (docs and demos)
+npm run dev     # rebuild on change
+```
+
+Then open `site/index.html`. No server is needed. See `docs/pages/extending.md` for how to add a component.

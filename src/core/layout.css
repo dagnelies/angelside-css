@@ -1,0 +1,68 @@
+/* Page shell from landmarks, and four layout classes. */
+@layer angelside.base {
+  /* Full-bleed bands whose content stays centred: no wrapper needed. */
+  body > :where(header, main, section, footer) {
+    padding-inline: max(var(--space) * 1.25, (100% - var(--width)) / 2);
+  }
+  body > :where(main, section) { padding-block: calc(var(--space) * 3); }
+
+  body > header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--space) * 0.5) var(--space);
+    padding-block: calc(var(--space) * 0.6);
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(var(--surface-lit), color-mix(in oklab, var(--surface) 82%, transparent));
+    box-shadow: var(--raise-1);
+    backdrop-filter: blur(14px);
+
+    & > :first-child { margin-inline-end: auto; }
+    & > a:first-child { color: inherit; font-weight: 700; text-decoration: none; }
+  }
+
+  body > footer {
+    padding-block: calc(var(--space) * 2);
+    border-top: 1px solid var(--line);
+    color: var(--ink-muted);
+  }
+
+  main > section + section { margin-top: calc(var(--space) * 4); }
+
+  /* As many equal columns as fit. Tune with style="--min: 20rem". */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 16rem)), 1fr));
+    gap: calc(var(--space) * 1.25);
+  }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 0.75); }
+  :is(.grid, .row):not(:last-child) { margin-bottom: calc(var(--space) * 1.25); }
+
+  /* <aside> beside the content, stacked on small screens. */
+  .sidebar {
+    display: grid;
+    gap: calc(var(--space) * 2.5);
+    & > * { min-width: 0; }
+    @media (min-width: 56rem) {
+      grid-template-columns: var(--aside, 15rem) minmax(0, 1fr);
+      &:has(> aside:last-child) { grid-template-columns: minmax(0, 1fr) var(--aside, 15rem); }
+      & > aside { position: sticky; top: calc(var(--space) * 6); align-self: start; }
+    }
+  }
+
+  .hero {
+    padding-block: clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+    & h1 { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); }
+    & > :where(p, hgroup) { max-width: 44rem; margin-inline: auto; }
+    & > p { font-size: 1.2rem; color: var(--ink-muted); text-wrap: balance; }
+    & > .row { justify-content: center; margin-top: calc(var(--space) * 2); }
+  }
+}
+
+@layer angelside.utilities {
+  :is(.grid, .row) > :not(dialog, [popover]) { margin-block: 0; }
+}
