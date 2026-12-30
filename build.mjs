@@ -146,7 +146,17 @@ const components = Object.entries(groups).map(([group, slugs]) =>
     `<a class="card" href="${slug}.html"><span class="icon">${icon(slug)}</span>${bySlug[slug].title}</a>`).join("\n")}</div>`).join("\n");
 write("index", "Angelside CSS · Featherlight simplicity", fill(home, { ...shared, components }));
 
-write("components", "Components · Angelside", read("docs/components.html"));
+// <!-- docs: button tooltip --> becomes links to those docs pages.
+const linked = new Set();
+const gallery = read("docs/components.html").replace(/<!-- docs: (.+?) -->/g, (_, slugs) =>
+  `<p class="docs-links">Docs: ${slugs.split(" ").map((slug) => {
+    if (!bySlug[slug]) throw new Error(`components: no docs page "${slug}"`);
+    linked.add(slug);
+    return `<a href="${slug}.html">${bySlug[slug].title}</a>`;
+  }).join(", ")}</p>`);
+const missing = Object.values(groups).flat().filter((slug) => !linked.has(slug));
+if (missing.length) throw new Error(`docs/components.html: no docs link for ${missing.join(", ")}`);
+write("components", "Components · Angelside", gallery);
 write("templates", "Templates · Angelside", read("docs/templates.html"));
 
 const blocks = md.parse(read("docs/blocks.md"), {});

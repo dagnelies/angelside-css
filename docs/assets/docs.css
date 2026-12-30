@@ -125,6 +125,7 @@ nav[aria-label="Documentation"] {
 
 /* All components on one page */
 .gallery > section[id] { margin-top: calc(var(--as-space) * 4); }
+.docs-links { font-size: 0.875rem; color: var(--as-ink-muted); }
 
 /* Templates: the page itself, scaled down, is the picture. */
 .template {
