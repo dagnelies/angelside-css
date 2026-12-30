@@ -4,7 +4,7 @@
     interpolate-size: allow-keywords;
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
 
     &:has(+ details) { margin-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0; }

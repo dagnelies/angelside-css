@@ -12,7 +12,7 @@
 
     label > & { margin-top: calc(var(--as-space) * 0.35); }
     &:hover { border-color: color-mix(in oklab, var(--as-ink) 40%, transparent); }
-    &:has(> :is(input, select):focus-visible) { border-color: var(--as-primary-ink); outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); }
+    &:has(> :is(input, select):focus-visible) { border-color: var(--as-primary-ink); outline: var(--as-focus); }
     &:has(> :is(:user-invalid, [aria-invalid="true"])) { border-color: var(--as-danger); }
 
     & > :is(input, select) {

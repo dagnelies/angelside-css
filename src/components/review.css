@@ -7,7 +7,7 @@
     padding: calc(var(--as-space) * 1.5);
     border: 1px solid var(--as-line);
     border-radius: calc(var(--as-radius) * 1.25);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
 
     & > blockquote { margin: 0; padding: 0; border: 0; font-size: 1rem; }

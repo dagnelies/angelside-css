@@ -13,7 +13,7 @@
     color: var(--as-on-primary);
     text-shadow: var(--as-on-primary-shadow);
     background: var(--as-fill);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * 0.25)), var(--as-raise-1);
+    box-shadow: var(--as-raise-fill);
 
     & + & { margin-inline-start: -0.6rem; }
   }

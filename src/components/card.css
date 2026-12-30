@@ -8,7 +8,7 @@
     border-radius: calc(var(--as-radius) * 1.25);
     color: var(--as-ink);
     text-decoration: none;
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
 
     & > :where(img, video):first-child {

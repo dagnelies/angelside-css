@@ -33,18 +33,18 @@
   [data-theme="dark"], :root:has([name="theme"][value="dark"]:checked) { color-scheme: dark; }
 
   /* 4. Neutrals, slightly tinted by the primary colour. */
-  :where(:root, [data-theme], [style*="--as-primary"]) {
+  :where(:root, [data-theme], [style*="--as-primary:"]) {
     --as-paper: light-dark(color-mix(in oklab, var(--as-primary) 3.5%, #f1f3f3), color-mix(in oklab, var(--as-primary) 5%, #101314));
     --as-surface: light-dark(color-mix(in oklab, var(--as-primary) 2%, #fafbfb), color-mix(in oklab, var(--as-primary) 8%, #191d1f));
-    --as-surface-lit: light-dark(#fff, color-mix(in oklab, var(--as-surface), #fff calc(var(--as-depth) * 5%)));
     --as-well: light-dark(color-mix(in oklab, var(--as-primary) 7%, #e9eded), color-mix(in oklab, var(--as-primary) 5%, #0b0d0e));
     --as-ink: light-dark(color-mix(in oklab, var(--as-primary) 12%, #13181a), color-mix(in oklab, var(--as-primary) 6%, #e8eced));
     --as-ink-muted: color-mix(in oklab, var(--as-ink) 68%, var(--as-paper));
     --as-line: color-mix(in oklab, var(--as-ink) 14%, transparent);
   }
 
-  /* 5. Everything derived from --as-primary and --as-depth. Re-derived wherever those can change. */
-  :where(:root, [data-theme], [style*="--as-"], .success, .warning, .danger, .info, .neutral) {
+  /* 5. Everything derived from --as-primary and --as-depth. Re-derived wherever those can change.
+     The colons matter: a style that only uses a token, or sets --as-size, must keep what it inherits. */
+  :where(:root, [data-theme], [style*="--as-primary:"], [style*="--as-depth:"], .success, .warning, .danger, .info, .neutral) {
     --as-primary-2: oklch(from var(--as-primary) l c calc(h - 14)); /* the lit end of gradients */
     /* Primary colour as text: lightness is capped so that any colour stays readable. */
     --as-primary-ink: light-dark(oklch(from var(--as-primary) min(l, 0.46) c h), oklch(from var(--as-primary) 0.8 c h));
@@ -62,6 +62,10 @@
     );
     --as-fill-line: color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 22%));
 
+    --as-surface-lit: light-dark(#fff, color-mix(in oklab, var(--as-surface), #fff calc(var(--as-depth) * 5%)));
+    --as-face: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    --as-focus: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+
     --as-shine: light-dark(rgb(255 255 255 / calc(var(--as-depth) * 0.85)), rgb(255 255 255 / calc(var(--as-depth) * 0.09)));
     --as-shade: light-dark(rgb(8 32 34 / calc(var(--as-depth) * 0.1)), rgb(0 0 0 / calc(var(--as-depth) * 0.38)));
 
@@ -69,6 +73,7 @@
     --as-raise-1:
       0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
       0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 5px) var(--as-shade);
+    --as-raise-fill: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * 0.25)), var(--as-raise-1); /* raise-1 for things filled with --as-fill */
     --as-raise-2:
       inset 0 1px 0 var(--as-shine),
       0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),

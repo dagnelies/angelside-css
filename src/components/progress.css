@@ -83,6 +83,11 @@
     & * { visibility: hidden; }
   }
 
+  /* Slower rather than still, since they say that something is going on. */
+  @media (prefers-reduced-motion: reduce) {
+    progress:not([value]), [aria-busy="true"]::before, .skeleton { animation-duration: 3s !important; }
+  }
+
   @keyframes angelside-shimmer { from { background-position: 130% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
   @keyframes angelside-spin { to { rotate: 1turn; } }
   /* The glow is 40% wide, so these positions put it just outside the left and the right end. */

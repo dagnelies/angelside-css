@@ -30,14 +30,14 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 - Use tokens for colours and shadows, and `calc(var(--as-space) * n)` for gaps. Multiply effects by `--as-depth`; at `0` the design must be flat.
 - Every custom property starts with `--as-`, private ones included, so that none clash with the user's own.
 - New public properties are a last resort. Derive with `color-mix()`, `calc()` or relative colours instead.
-- Components depend on the core, never on each other: each must work with only `core.css` loaded.
+- Components depend on the core, never on each other: each must work with only `core.css` loaded. Only `navbar.css` builds on others: nav, menu and button.
 - Put rules in the existing layers: `angelside.tokens`, `angelside.base`, `angelside.components`, `angelside.utilities`.
 - Wrap element selectors in `:where()` when other components restyle them.
 - Comments say why, not what.
 
 ## Pitfalls
 
-- A custom property resolves `var()` where it is declared. Tokens derived from `--as-primary` or `--as-depth` are therefore declared again on the selector lists in `tokens.css`. Add new derived tokens there, not on `:root` alone.
+- A custom property resolves `var()` where it is declared. Tokens derived from `--as-primary` or `--as-depth` are therefore declared again on the selector lists in `tokens.css`. Add new derived tokens there, not on `:root` alone. The `[style*="--as-primary:"]` selectors need their colon, or any inline style that mentions a token derives again and loses the exceptions of `.warning`.
 - `:where()` has zero specificity, so within one layer it loses to a plain element selector such as `h3`, whatever the order.
 - Resetting margins on children breaks `<dialog>` and `[popover]`, which use `margin: auto` to centre. Exclude them, as `.cols-*` and `.row` do.
 - Vendor pseudo-elements (`::-webkit-*`, `::-moz-*`) can't share a selector list.
@@ -59,4 +59,4 @@ There is no automated test suite. Look at the affected docs page and the demos i
 - `--as-depth` at 0 and 2, and a light primary colour such as `#ffd43b` (the playground on the Customize page sets these)
 - keyboard focus, and text contrast of about 4.5:1, including on gradients
 
-So far only Edge has been tested, not Firefox or Safari.
+So far Edge has been tested, and Firefox briefly. Safari has not.

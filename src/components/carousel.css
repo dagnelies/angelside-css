@@ -38,14 +38,14 @@
         border-radius: 50%;
         font: 1.5rem/1 var(--as-font);
         color: var(--as-primary-ink);
-        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        background: var(--as-face);
         box-shadow: var(--as-raise-1);
         cursor: pointer;
       }
       &::scroll-button(left) { content: "‹" / "Previous"; left: anchor(left); }
       &::scroll-button(right) { content: "›" / "Next"; right: anchor(right); }
       &::scroll-button(*):disabled { opacity: 0.4; cursor: default; }
-      &::scroll-button(*):focus-visible { outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); }
+      &::scroll-button(*):focus-visible { outline: var(--as-focus); }
 
       &::scroll-marker-group { display: flex; align-items: center; justify-content: center; gap: 0.6rem; height: 2.25rem; margin-bottom: var(--as-space); }
       & > ::scroll-marker {
@@ -56,7 +56,7 @@
         background: color-mix(in oklab, var(--as-ink) 28%, transparent);
       }
       & > ::scroll-marker:target-current { background: var(--as-primary-ink); }
-      & > ::scroll-marker:focus-visible { outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); outline-offset: 2px; }
+      & > ::scroll-marker:focus-visible { outline: var(--as-focus); outline-offset: 2px; }
     }
   }
 }

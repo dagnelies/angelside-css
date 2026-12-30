@@ -42,7 +42,7 @@
     min-width: 2.5em;
     text-align: center;
     border: 1px solid var(--as-line);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-1);
     &[aria-current] { border-color: var(--as-fill-line); color: var(--as-on-primary); text-shadow: var(--as-on-primary-shadow); background: var(--as-fill); box-shadow: var(--as-raise-1); }
   }

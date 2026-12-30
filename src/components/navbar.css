@@ -42,7 +42,7 @@
       border: 1px solid var(--as-line);
       border-radius: var(--as-radius);
       color: var(--as-ink);
-      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      background: var(--as-face);
       box-shadow: var(--as-raise-3);
       @supports (top: anchor(bottom)) { top: calc(anchor(bottom) + 0.75rem); }
 

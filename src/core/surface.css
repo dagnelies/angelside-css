@@ -3,7 +3,7 @@
   .raised, .sunk { padding: var(--as-space); border-radius: var(--as-radius); }
   .raised {
     border: 1px solid var(--as-line);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
   }
   .sunk { background: var(--as-well); box-shadow: var(--as-sink); }

@@ -61,6 +61,7 @@ Use these in your own CSS to stay in tune with the theme.
 | Token | Use |
 | --- | --- |
 | `--as-paper` `--as-surface` `--as-surface-lit` `--as-well` | Page, raised surface, its lit top, carved surface |
+| `--as-face` | Gradient of a raised surface, for `background` |
 | `--as-ink` `--as-ink-muted` `--as-line` | Text, secondary text, borders |
 | `--as-primary-ink` `--as-primary-soft` `--as-primary-line` | Primary colour as text, as a pale background, as a border |
 | `--as-fill` `--as-on-primary` | Primary gradient, and text on top of it |

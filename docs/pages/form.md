@@ -35,7 +35,7 @@ Add help text with `<small>`.
 Add `.switch` to a checkbox to turn it into a switch.
 
 ```html demo
-<div class="cols-1-3-3">
+<div class="cols-1-3">
   <div>
     <label><input type="checkbox" checked> Newsletter</label>
     <label><input type="checkbox"> Product updates</label>

@@ -3,7 +3,7 @@
   :where(table, figure:has(> table)) {
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
   }
   table { width: 100%; border-spacing: 0; overflow: hidden; font-variant-numeric: tabular-nums; }

@@ -45,7 +45,7 @@ One stylesheet. Look for `angelside.min.css` in the project, or for `angelside-c
 
 The header is a sticky bar: first item left, the rest right. For full-width bands, put several `<section>` elements directly in `<body>`.
 
-With a bundler: `@import "angelside-css";` for everything, or `angelside-css/core.css` followed by `angelside-css/components/<name>.css` for parts.
+With a bundler: `@import "angelside-css";` for everything, or `angelside-css/core.css` followed by `angelside-css/components/<name>.css` for parts. `navbar.css` also needs `nav.css`, `menu.css` and `button.css`.
 
 ## Elements that need no class
 
@@ -243,16 +243,17 @@ Angelside lives in cascade layers, so any unlayered rule of yours wins, whatever
 | Token | Use |
 | --- | --- |
 | `--as-paper` `--as-surface` `--as-surface-lit` `--as-well` | Page, raised surface, its lit top, carved surface |
+| `--as-face` | Gradient of a raised surface, for `background` |
 | `--as-ink` `--as-ink-muted` `--as-line` | Text, secondary text, borders |
 | `--as-primary-ink` `--as-primary-soft` `--as-primary-line` | Primary colour as text, pale background, border |
 | `--as-fill` `--as-on-primary` | Primary gradient, and text on it |
 | `--as-raise-1` `--as-raise-2` `--as-raise-3` `--as-sink` | `box-shadow` for controls, cards, floating things, carved things |
 
 ```css
-.timeline {
+.panel {
   padding: calc(var(--as-space) * 1.5);
   border-radius: var(--as-radius);
-  background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+  background: var(--as-face);
   box-shadow: var(--as-raise-2);
 }
 ```

@@ -6,7 +6,7 @@
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
     color: var(--as-ink);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-3);
     opacity: 0;
     translate: 0 -0.5rem;

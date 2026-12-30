@@ -11,7 +11,7 @@
     transition: border-color 0.15s, background-color 0.15s;
 
     &:hover { border-color: var(--as-primary-ink); background-color: var(--as-primary-soft); }
-    &:has(:focus-visible) { outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); outline-offset: 2px; }
+    &:has(:focus-visible) { outline: var(--as-focus); outline-offset: 2px; }
     &:has(:user-invalid, [aria-invalid="true"]) { border-color: var(--as-danger); }
     &:has(:disabled) { opacity: 0.5; }
 

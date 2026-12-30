@@ -44,7 +44,7 @@ Every component is a separate file in `src/components`. Import `core.css` first,
 @import "angelside-css/components/form.css";
 ```
 
-These paths are for a bundler, which finds the package and flattens the imports. Without one, copy `src/` into your project and import the files by relative path, such as `./src/core.css`. Components depend on the core and never on each other.
+These paths are for a bundler, which finds the package and flattens the imports. Without one, copy `src/` into your project and import the files by relative path, such as `./src/core.css`. Components depend on the core and not on each other. The one exception is the [navbar](navbar.html), which is made of `nav.css`, `menu.css` and `button.css`.
 
 | Part | Contains |
 | --- | --- |

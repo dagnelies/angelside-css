@@ -43,17 +43,16 @@
     color-scheme: dark;
   }
 
-  :where(:root, [data-theme], [style*="--as-primary"]) {
+  :where(:root, [data-theme], [style*="--as-primary:"]) {
     --as-paper: light-dark(color-mix(in oklab, var(--as-primary) 3.5%, #f1f3f3), color-mix(in oklab, var(--as-primary) 5%, #101314));
     --as-surface: light-dark(color-mix(in oklab, var(--as-primary) 2%, #fafbfb), color-mix(in oklab, var(--as-primary) 8%, #191d1f));
-    --as-surface-lit: light-dark(#fff, color-mix(in oklab, var(--as-surface), #fff calc(var(--as-depth) * 5%)));
     --as-well: light-dark(color-mix(in oklab, var(--as-primary) 7%, #e9eded), color-mix(in oklab, var(--as-primary) 5%, #0b0d0e));
     --as-ink: light-dark(color-mix(in oklab, var(--as-primary) 12%, #13181a), color-mix(in oklab, var(--as-primary) 6%, #e8eced));
     --as-ink-muted: color-mix(in oklab, var(--as-ink) 68%, var(--as-paper));
     --as-line: color-mix(in oklab, var(--as-ink) 14%, transparent);
   }
 
-  :where(:root, [data-theme], [style*="--as-"], .success, .warning, .danger, .info, .neutral) {
+  :where(:root, [data-theme], [style*="--as-primary:"], [style*="--as-depth:"], .success, .warning, .danger, .info, .neutral) {
     --as-primary-2: oklch(from var(--as-primary) l c calc(h - 14));
     --as-primary-ink: light-dark(oklch(from var(--as-primary) min(l, .46) c h), oklch(from var(--as-primary) .8 c h));
     --as-primary-soft: light-dark(color-mix(in oklab, var(--as-primary) 11%, #fff), color-mix(in oklab, var(--as-primary) 24%, #111516));
@@ -65,10 +64,14 @@
     --as-fill: linear-gradient(color-mix(in oklab, var(--as-primary-2), #fff calc(var(--as-depth) * 7%)),
       color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 9%)));
     --as-fill-line: color-mix(in oklab, var(--as-primary), #000 calc(var(--as-depth) * 22%));
+    --as-surface-lit: light-dark(#fff, color-mix(in oklab, var(--as-surface), #fff calc(var(--as-depth) * 5%)));
+    --as-face: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    --as-focus: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
     --as-shine: light-dark(rgb(255 255 255 / calc(var(--as-depth) * .85)), rgb(255 255 255 / calc(var(--as-depth) * .09)));
     --as-shade: light-dark(rgb(8 32 34 / calc(var(--as-depth) * .1)), rgb(0 0 0 / calc(var(--as-depth) * .38)));
     --as-raise-1: 0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
       0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 5px) var(--as-shade);
+    --as-raise-fill: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
     --as-raise-2: inset 0 1px 0 var(--as-shine),
       0 calc(var(--as-depth) * 1px) calc(var(--as-depth) * 2px) var(--as-shade),
       0 calc(var(--as-depth) * 8px) calc(var(--as-depth) * 20px) calc(var(--as-depth) * -6px) var(--as-shade),
@@ -114,7 +117,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+    outline: var(--as-focus);
     outline-offset: 2px;
   }
 
@@ -250,7 +253,7 @@
 
   kbd {
     border: 1px solid var(--as-line);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-1);
     border-bottom-width: 2px;
     border-radius: .4em;
@@ -328,7 +331,6 @@
   @media (prefers-reduced-motion: reduce) {
     *, :before, :after, ::backdrop {
       transition-duration: .01ms !important;
-      animation-duration: 3s !important;
     }
   }
 
@@ -339,7 +341,7 @@
 
   .raised {
     border: 1px solid var(--as-line);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
   }
 
@@ -550,7 +552,7 @@
     color: var(--as-on-primary);
     text-shadow: var(--as-on-primary-shadow);
     background: var(--as-fill);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
+    box-shadow: var(--as-raise-fill);
     cursor: pointer;
     user-select: none;
     justify-content: center;
@@ -591,7 +593,7 @@
     border-color: var(--as-line);
     color: var(--as-primary-ink);
     text-shadow: none;
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
 
     &:active, &[aria-pressed="true"] {
@@ -925,7 +927,7 @@
   [type="color"] {
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     width: 3.5rem;
     height: 2.6rem;
     box-shadow: var(--as-raise-1);
@@ -956,7 +958,7 @@
       border-radius: calc(var(--as-radius) * .7);
       font: inherit;
       color: var(--as-primary-ink);
-      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      background: var(--as-face);
       box-shadow: var(--as-raise-1);
       cursor: pointer;
       margin-inline-end: .8em;
@@ -1028,7 +1030,7 @@
         border: 1px solid var(--as-line);
         border-radius: var(--as-radius);
         color: var(--as-ink);
-        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        background: var(--as-face);
         box-shadow: var(--as-raise-3);
         opacity: 0;
         transition: opacity .15s, translate .15s, overlay .15s allow-discrete, display .15s allow-discrete;
@@ -1136,7 +1138,7 @@
 
     &:has( > :is(input, select):focus-visible) {
       border-color: var(--as-primary-ink);
-      outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+      outline: var(--as-focus);
     }
 
     &:has( > :is(:user-invalid, [aria-invalid="true"])) {
@@ -1208,7 +1210,7 @@
       width: auto;
       padding: calc(var(--as-space) * .3) var(--as-space);
       border: 1px solid var(--as-line);
-      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      background: var(--as-face);
       box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
       cursor: pointer;
       border-radius: 2em;
@@ -1237,7 +1239,7 @@
       }
 
       &:has(:focus-visible) {
-        outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+        outline: var(--as-focus);
         outline-offset: 2px;
       }
 
@@ -1333,7 +1335,7 @@
     }
 
     &:has(:focus-visible) {
-      outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+      outline: var(--as-focus);
       outline-offset: 2px;
     }
 
@@ -1436,7 +1438,7 @@
   .pagination ul a {
     text-align: center;
     border: 1px solid var(--as-line);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     min-width: 2.5em;
     box-shadow: var(--as-raise-1);
 
@@ -1491,7 +1493,7 @@
       border: 1px solid var(--as-line);
       border-radius: var(--as-radius);
       color: var(--as-ink);
-      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      background: var(--as-face);
       box-shadow: var(--as-raise-3);
       margin: 0;
       inset: 4rem .75rem auto;
@@ -1548,14 +1550,14 @@
         z-index: -1;
         border: 1px solid var(--as-line);
         border-radius: calc(var(--as-radius) - .2rem);
-        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        background: var(--as-face);
         box-shadow: var(--as-raise-1);
         position: absolute;
         inset: .25rem;
       }
 
       &:has(:focus-visible):before {
-        outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+        outline: var(--as-focus);
       }
 
       & > input {
@@ -1632,7 +1634,7 @@
           color: var(--as-on-primary);
           text-shadow: var(--as-on-primary-shadow);
           background: var(--as-fill);
-          box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
+          box-shadow: var(--as-raise-fill);
         }
 
         &:after {
@@ -1662,7 +1664,7 @@
     border: 1px solid var(--as-line);
     border-radius: calc(var(--as-radius) * 1.25);
     color: var(--as-ink);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-3);
     opacity: 0;
     translate: var(--as-from, 0 1.5rem);
@@ -1717,7 +1719,7 @@
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
     color: var(--as-ink);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-3);
     opacity: 0;
     transition: opacity .15s, translate .15s, overlay .15s allow-discrete, display .15s allow-discrete;
@@ -1795,11 +1797,11 @@
       font: 500 .8125rem/1.45 var(--as-font);
       text-shadow: none;
       color: #f1f5f5;
-      box-shadow: inset 0 1px 0 #ffffff1f, var(--as-raise-2);
+      background: linear-gradient(color-mix(in srgb, #20282a, #fff calc(var(--as-depth) * 12%)), #20282a);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .15)), var(--as-raise-2);
       pointer-events: none;
       visibility: hidden;
       opacity: 0;
-      background: linear-gradient(#354042, #20282a);
       padding: .35em .75em;
       transition: opacity .15s, translate .15s, visibility .15s;
       position: absolute;
@@ -1830,7 +1832,7 @@
       border-inline-start: 4px solid var(--as-primary);
       border-radius: var(--as-radius);
       color: var(--as-ink);
-      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      background: var(--as-face);
       box-shadow: var(--as-raise-3);
       pointer-events: auto;
       animation: angelside-toast-in .3s ease-out, angelside-toast-out .3s ease-in var(--as-duration, 6s) forwards;
@@ -1849,6 +1851,12 @@
       & > :not(button) {
         flex: 1;
         margin: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & > * {
+        animation-duration: .01ms !important;
       }
     }
 
@@ -1878,7 +1886,7 @@
     border: 1px solid var(--as-line);
     border-radius: calc(var(--as-radius) * 1.25);
     color: var(--as-ink);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
     text-decoration: none;
     display: block;
@@ -1928,7 +1936,7 @@
     interpolate-size: allow-keywords;
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
 
     &:has( + details) {
@@ -2042,7 +2050,7 @@
         height: 2.25rem;
         font: 1.5rem/1 var(--as-font);
         color: var(--as-primary-ink);
-        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        background: var(--as-face);
         box-shadow: var(--as-raise-1);
         cursor: pointer;
         border-radius: 50%;
@@ -2066,7 +2074,7 @@
       }
 
       &::scroll-button(*):focus-visible {
-        outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+        outline: var(--as-focus);
       }
 
       &::scroll-marker-group {
@@ -2091,7 +2099,7 @@
       }
 
       & > ::scroll-marker:focus-visible {
-        outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+        outline: var(--as-focus);
         outline-offset: 2px;
       }
     }
@@ -2119,7 +2127,7 @@
       border: 1px solid var(--as-line);
       border-radius: calc(var(--as-radius) * 1.5);
       overflow-wrap: anywhere;
-      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      background: var(--as-face);
       box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
       border-end-start-radius: calc(var(--as-radius) * .3);
       margin: 0;
@@ -2144,7 +2152,7 @@
         color: var(--as-on-primary);
         text-shadow: var(--as-on-primary-shadow);
         background: var(--as-fill);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
+        box-shadow: var(--as-raise-fill);
         border-end-end-radius: calc(var(--as-radius) * .3);
         border-end-start-radius: calc(var(--as-radius) * 1.5);
 
@@ -2220,7 +2228,7 @@
     color: var(--as-on-primary);
     text-shadow: var(--as-on-primary-shadow);
     background: var(--as-fill);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
+    box-shadow: var(--as-raise-fill);
     border-radius: 50%;
     flex: none;
     place-content: center;
@@ -2256,7 +2264,7 @@
   :where(table, figure:has( > table)) {
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
   }
 
@@ -2381,7 +2389,7 @@
   .list {
     border: 1px solid var(--as-line);
     border-radius: var(--as-radius);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
     padding: 0;
     list-style: none;
@@ -2551,8 +2559,9 @@
     list-style: none;
 
     & > li {
-      padding: 0 0 calc(var(--as-space) * 1.5) 2rem;
+      padding: 0 0 calc(var(--as-space) * 1.5);
       margin: 0;
+      padding-inline-start: 2rem;
       position: relative;
 
       &:before {
@@ -2563,7 +2572,7 @@
         background: var(--as-fill);
         width: .9rem;
         height: .9rem;
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
+        box-shadow: var(--as-raise-fill);
         border-radius: 50%;
         position: absolute;
         inset-inline-start: .1rem;
@@ -2766,6 +2775,12 @@
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    progress:not([value]), [aria-busy="true"]:before, .skeleton {
+      animation-duration: 3s !important;
+    }
+  }
+
   @keyframes angelside-shimmer {
     from {
       background-position: 130% 0, 0 0;
@@ -2851,7 +2866,7 @@
         color: var(--as-on-primary);
         text-shadow: var(--as-on-primary-shadow);
         background: var(--as-fill);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * .25)), var(--as-raise-1);
+        box-shadow: var(--as-raise-fill);
         border-radius: 50%;
         place-content: center;
         font-weight: 700;
@@ -2874,7 +2889,7 @@
     padding: calc(var(--as-space) * 1.5);
     border: 1px solid var(--as-line);
     border-radius: calc(var(--as-radius) * 1.25);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-2);
     flex-direction: column;
     display: flex;
@@ -2961,7 +2976,7 @@
     padding: calc(var(--as-bar) + var(--as-space)) var(--as-space) var(--as-space);
     border: 1px solid var(--as-line);
     border-radius: calc(var(--as-radius) * 1.25);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface)) 0 0 / 100% var(--as-bar) no-repeat, var(--as-paper);
+    background: var(--as-face) 0 0 / 100% var(--as-bar) no-repeat, var(--as-paper);
     box-shadow: var(--as-raise-3);
     position: relative;
     overflow: clip;

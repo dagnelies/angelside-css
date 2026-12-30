@@ -17,7 +17,7 @@
       border-inline-start: 4px solid var(--as-primary);
       border-radius: var(--as-radius);
       color: var(--as-ink);
-      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      background: var(--as-face);
       box-shadow: var(--as-raise-3);
       pointer-events: auto;
       animation: angelside-toast-in 0.3s ease-out, angelside-toast-out 0.3s ease-in var(--as-duration, 6s) forwards;
@@ -29,6 +29,7 @@
       gap: var(--as-space);
       & > :not(button) { flex: 1; margin: 0; }
     }
+    @media (prefers-reduced-motion: reduce) { & > * { animation-duration: 0.01ms !important; } }
     /* Reading or tabbing through them stops the clock. */
     &:is(:hover, :focus-within) > * { animation-play-state: running, paused; }
   }

@@ -5,7 +5,7 @@
 ## Feature list
 
 ```html demo
-<div class="cols-1-2-2">
+<div class="cols-1-2">
   <article>
     <span class="icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>

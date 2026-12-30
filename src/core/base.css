@@ -20,7 +20,7 @@
   :where([data-theme]:not(:root)) { color: var(--as-ink); background-color: var(--as-paper); }
 
   :focus-visible {
-    outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent);
+    outline: var(--as-focus);
     outline-offset: 2px;
   }
 
@@ -90,7 +90,7 @@
     border: 1px solid var(--as-line);
     border-bottom-width: 2px;
     border-radius: 0.4em;
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+    background: var(--as-face);
     box-shadow: var(--as-raise-1);
   }
 
@@ -130,6 +130,6 @@
     html { scroll-behavior: smooth; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after, ::backdrop { transition-duration: 0.01ms !important; animation-duration: 3s !important; }
+    *, ::before, ::after, ::backdrop { transition-duration: 0.01ms !important; }
   }
 }

@@ -5,7 +5,7 @@ Angelside has two materials. Raised things can be picked up or pressed. Carved t
 ## Raised and sunk
 
 ```html demo
-<div class="cols-1-2-2">
+<div class="cols-1-2">
   <div class="raised">Raised</div>
   <div class="sunk">Sunk</div>
 </div>
@@ -42,7 +42,7 @@ body {
 
 ```css
 .panel {
-  background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+  background: var(--as-face);
   box-shadow: var(--as-raise-2);
 }
 

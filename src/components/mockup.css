@@ -28,7 +28,7 @@
     overflow: clip;
     border: 1px solid var(--as-line);
     border-radius: calc(var(--as-radius) * 1.25);
-    background: linear-gradient(var(--as-surface-lit), var(--as-surface)) 0 0 / 100% var(--as-bar) no-repeat, var(--as-paper);
+    background: var(--as-face) 0 0 / 100% var(--as-bar) no-repeat, var(--as-paper);
     box-shadow: var(--as-raise-3);
 
     &::before {

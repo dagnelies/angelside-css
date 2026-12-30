@@ -16,7 +16,7 @@ A `<figure>` with a `<blockquote>` is a review. No class is needed.
 Put an [avatar](avatar.html) first in the caption. In [columns](layout.html), the authors line up along the bottom.
 
 ```html demo
-<div class="cols-1-2-2">
+<div class="cols-1-2">
   <figure>
     <span class="stars" role="img" aria-label="5 out of 5 stars"></span>
     <blockquote>Set up during lunch, used by everyone the same afternoon.</blockquote>

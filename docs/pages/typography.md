@@ -44,7 +44,7 @@ Use `.muted` for secondary text, and `.visually-hidden` for text meant only for 
 ## Lists
 
 ```html demo
-<div class="cols-1-3-3">
+<div class="cols-1-3">
   <ul>
     <li>Raised</li>
     <li>Carved</li>

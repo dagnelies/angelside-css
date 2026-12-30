@@ -35,7 +35,7 @@ An image placed first in the card runs to its edges.
 `.featured` makes one card stand out among its neighbours, such as the plan you recommend.
 
 ```html demo
-<div class="cols-1-2-2">
+<div class="cols-1-2">
   <article>
     <h3>Solo</h3>
     <p>For one person.</p>
@@ -54,7 +54,7 @@ An image placed first in the card runs to its edges.
 A list with `.checks` and a `.featured` card make a pricing table.
 
 ```html demo
-<div class="cols-1-2-2">
+<div class="cols-1-2">
   <article>
     <h3>Solo</h3>
     <h2>€ 9 <small>a month</small></h2>
@@ -87,7 +87,7 @@ A list with `.checks` and a `.featured` card make a pricing table.
 `.card` turns other elements into cards. Links lift on hover. In [columns](layout.html), cards share the same height.
 
 ```html demo
-<div class="cols-1-2-2">
+<div class="cols-1-2">
   <a href="#" class="card">
     <h3>Guides</h3>
     <p class="muted">Step by step.</p>
