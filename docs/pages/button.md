@@ -50,16 +50,16 @@ A `.neutral` button stays close to the page background, in light and dark mode.
 
 ## Group
 
-`role="group"` joins buttons, or a field and its button.
+`.group` joins buttons, or a field and its button. To give the group a name for screen readers, also add `role="group"` and an `aria-label`.
 
 ```html demo
 <div class="row">
-  <div role="group" aria-label="Alignment">
+  <div class="group">
     <button class="soft" aria-pressed="true">Left</button>
     <button class="soft">Centre</button>
     <button class="soft">Right</button>
   </div>
-  <div role="group">
+  <div class="group">
     <input type="search" placeholder="Search orders" aria-label="Search orders">
     <button>Search</button>
   </div>

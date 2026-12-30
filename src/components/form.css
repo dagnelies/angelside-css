@@ -25,7 +25,7 @@
     &::placeholder { color: var(--ink-muted); opacity: 0.85; }
     label > & { margin-top: calc(var(--space) * 0.35); }
     .row > & { width: auto; }
-    [role="group"] > & { flex: 1; }
+    .group > & { flex: 1; }
   }
   textarea { min-height: 7em; resize: vertical; }
 
@@ -42,6 +42,10 @@
   /* Validation: native after interaction, or explicit through aria-invalid. */
   :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) { border-color: var(--danger); }
   :where(input, select, textarea)[aria-invalid="false"] { border-color: var(--success); }
+  /* The help text becomes the error message. Lightness as in --primary-ink, so that it stays readable. */
+  label:has(> :is(:user-invalid, [aria-invalid="true"])) > small {
+    color: light-dark(oklch(from var(--danger) min(l, 0.46) c h), oklch(from var(--danger) 0.8 c h));
+  }
 
   /* Checkbox, radio, switch: carved when off, raised when on. */
   label:has(> :is([type="checkbox"], [type="radio"])) {
@@ -140,8 +144,8 @@
     }
   }
 
-  fieldset:where(:not([role="group"])) { min-width: 0; padding: var(--space); border: 1px solid var(--line); border-radius: var(--radius); }
-  fieldset[role="group"] { padding: 0; border: 0; }
+  fieldset:where(:not(.group)) { min-width: 0; padding: var(--space); border: 1px solid var(--line); border-radius: var(--radius); }
+  fieldset.group { padding: 0; border: 0; }
   legend { padding: 0 0.5em; font-weight: 600; }
   output { font-variant-numeric: tabular-nums; }
 

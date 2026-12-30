@@ -61,8 +61,8 @@
   :where(.small):where(button, input, [role="button"], .button) { padding: calc(var(--space) * 0.25) calc(var(--space) * 0.7); font-size: 0.875rem; border-radius: calc(var(--radius) * 0.75); }
   :where(.large):where(button, input, [role="button"], .button) { padding: calc(var(--space) * 0.8) calc(var(--space) * 1.6); font-size: 1.125rem; }
 
-  /* <div role="group">: joined buttons and inputs. */
-  :where([role="group"]) {
+  /* .group: joined buttons and inputs. Not in :where(), or fields would keep their own corners. */
+  .group {
     display: flex;
     width: fit-content;
     max-width: 100%;

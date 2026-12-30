@@ -16,7 +16,7 @@
   progress::-moz-progress-bar { border-radius: 1rem; background: var(--fill); }
   progress:not([value]) {
     background: linear-gradient(90deg, transparent, var(--primary), transparent) 0 0 / 40% 100% no-repeat, var(--well);
-    animation: angelside-slide 1.4s ease-in-out infinite alternate;
+    animation: angelside-slide 2.4s ease-in-out infinite;
     &::-moz-progress-bar { background: none; }
   }
 
@@ -48,5 +48,6 @@
   :is(button, [role="button"], .button)[aria-busy="true"] { pointer-events: none; }
 
   @keyframes angelside-spin { to { rotate: 1turn; } }
-  @keyframes angelside-slide { to { background-position: 100% 0, 0 0; } }
+  /* The glow is 40% wide, so these positions put it just outside the left and the right end. */
+  @keyframes angelside-slide { from { background-position: -66.7% 0, 0 0; } to { background-position: 166.7% 0, 0 0; } }
 }

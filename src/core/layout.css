@@ -57,7 +57,7 @@
   }
 
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 0.75); }
-  :is([class^="cols-"], [class*=" cols-"], .row):not(:last-child) { margin-bottom: calc(var(--space) * 1.25); }
+  :is([class^="cols-"], [class*=" cols-"], .row, .split):not(:last-child) { margin-bottom: calc(var(--space) * 1.25); }
 
   /* <aside> beside the content, stacked on small screens. */
   .sidebar {

@@ -60,7 +60,7 @@ Add help text with `<small>`.
 
 ## Validation
 
-Native validation shows up once someone has used the field. Set `aria-invalid` when your server decides.
+Native validation shows up once someone has used the field. Set `aria-invalid` when your server decides. The `<small>` text of an invalid field turns red, so it can hold the error message.
 
 ```html demo
 <label>Email <input type="email" value="ada@" aria-invalid="true"> <small>Enter a complete email address.</small></label>

@@ -12,6 +12,8 @@ Messages use the role that describes them, plus a [colour class](colors.html).
 <p role="note" class="danger"><strong>Upload failed.</strong> The file is larger than 20 MB.</p>
 ```
 
+The icon follows the colour class. Without one, it is the same as for `info`.
+
 ## Which role
 
 | Role | When |

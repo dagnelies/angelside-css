@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All components · Angelside</title>
+<link rel="stylesheet" href="../dist/angelside.css">
+<style>section[id] { margin-top: calc(var(--space) * 4) }</style>
+</head>
+<body>
+<header>
+  <a href="../index.html">Angelside</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#" aria-current="page">Components</a></li>
+      <li><a href="../getting-started.html">Docs</a></li>
+    </ul>
+  </nav>
+  <fieldset class="tabs" style="margin: 0" aria-label="Colour mode">
+    <label><input type="radio" name="theme" value="auto" checked> Auto</label>
+    <label><input type="radio" name="theme" value="light"> Light</label>
+    <label><input type="radio" name="theme" value="dark"> Dark</label>
+  </fieldset>
+</header>
+
+<main class="sidebar" style="--aside: 12rem">
+  <aside>
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#text">Text</a></li>
+        <li><a href="#surfaces">Surfaces</a></li>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#forms">Forms</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#navigation">Navigation</a></li>
+        <li><a href="#overlays">Overlays</a></li>
+        <li><a href="#messages">Messages</a></li>
+        <li><a href="#landing">Landing page</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div>
+    <section class="hero">
+      <h1 class="reveal now">All components</h1>
+      <p class="reveal now" style="--delay: 0.1s">Everything in Angelside on one page, to compare at a glance.</p>
+      <div class="row reveal now" style="--delay: 0.2s">
+        <a class="button large" href="#buttons">Start looking</a>
+        <a class="button soft large" href="../getting-started.html">Read the docs</a>
+      </div>
+    </section>
+
+    <section id="text">
+      <h2>Text</h2>
+      <div class="cols-1-2">
+        <div>
+          <hgroup>
+            <h3>Field notes</h3>
+            <p>What we learned on the north slope</p>
+          </hgroup>
+          <p>A <a href="#text">link</a>, <strong>strong</strong> and <em>emphasised</em> text, <mark>a highlight</mark>, <code>inline code</code>, <small>small print</small>, and <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+          <blockquote>
+            <p>The shadow does half of the work.</p>
+            <footer>A stone carver, probably</footer>
+          </blockquote>
+          <pre><code>npm run build</code></pre>
+        </div>
+        <div>
+          <h4>Lists</h4>
+          <ul><li>Raised</li><li>Carved</li></ul>
+          <ol><li>Sketch</li><li>Model</li></ol>
+          <ul class="checks"><li>Included</li><li>Also included</li></ul>
+          <dl><dt>Feather</dt><dd>Light, strong and shaped by air.</dd></dl>
+        </div>
+      </div>
+      <hr>
+      <p class="muted">A plain divider above, a labelled one below.</p>
+      <div role="separator">or</div>
+    </section>
+
+    <section id="surfaces">
+      <h2>Surfaces</h2>
+      <div class="cols-1-2">
+        <div class="raised">Raised</div>
+        <div class="sunk">Sunk</div>
+      </div>
+    </section>
+
+    <section id="buttons">
+      <h2>Buttons</h2>
+      <div class="row">
+        <button>Primary</button>
+        <button class="success">Success</button>
+        <button class="warning">Warning</button>
+        <button class="danger">Danger</button>
+        <button class="info">Info</button>
+        <button class="neutral">Neutral</button>
+      </div>
+      <div class="row">
+        <button class="soft">Soft</button>
+        <button class="soft danger">Soft danger</button>
+        <button class="ghost">Ghost</button>
+        <a class="button" href="#buttons">Link</a>
+      </div>
+      <div class="row">
+        <button class="small">Small</button>
+        <button>Normal</button>
+        <button class="large">Large</button>
+      </div>
+      <div class="row">
+        <button disabled>Disabled</button>
+        <button aria-busy="true">Saving</button>
+        <button class="soft" aria-pressed="true">Pressed</button>
+        <button class="soft" data-tooltip="Last saved at 14:02">Tooltip</button>
+      </div>
+      <div class="group">
+        <button class="soft" aria-pressed="true">Left</button>
+        <button class="soft">Centre</button>
+        <button class="soft">Right</button>
+      </div>
+    </section>
+
+    <section id="forms">
+      <h2>Forms</h2>
+      <form class="cols-1-2" onsubmit="return false">
+        <div>
+          <label>Name <input type="text" placeholder="Ada Lovelace"></label>
+          <label>Email <input type="email" value="ada@" aria-invalid="true"> <small>Enter a complete email address.</small></label>
+          <label>Username <input type="text" value="ada" aria-invalid="false"></label>
+          <label>Country <select><option>Belgium</option><option>Germany</option><option>Luxembourg</option></select></label>
+          <label>Message <textarea></textarea></label>
+        </div>
+        <div>
+          <fieldset>
+            <legend>Delivery</legend>
+            <label><input type="radio" name="delivery" checked> Standard <small>3 to 5 days</small></label>
+            <label><input type="radio" name="delivery"> Express <small>Tomorrow</small></label>
+          </fieldset>
+          <label><input type="checkbox" checked> Newsletter</label>
+          <label><input type="checkbox" disabled> Unavailable</label>
+          <label><input type="checkbox" role="switch" checked> Wi-Fi</label>
+          <label><input type="checkbox" role="switch"> Bluetooth</label>
+          <label>Volume <input type="range" value="60"></label>
+          <label>Colour <input type="color" value="#087cbc"></label>
+          <label>Attachment <input type="file"></label>
+          <div class="group">
+            <input type="search" placeholder="Search orders" aria-label="Search orders">
+            <button>Search</button>
+          </div>
+        </div>
+      </form>
+      <h3>Automatic columns</h3>
+      <div class="cols-auto">
+        <label>Street <input type="text"></label>
+        <label>Postcode <input type="text"></label>
+        <label>City <input type="text"></label>
+      </div>
+    </section>
+
+    <section id="cards">
+      <h2>Cards</h2>
+      <div class="cols-1-2-3">
+        <article>
+          <header><h3>Solo</h3></header>
+          <p>For one person, with one project.</p>
+          <footer><button class="soft">Choose Solo</button></footer>
+        </article>
+        <article class="featured">
+          <header><h3>Team</h3> <span class="badge">Popular</span></header>
+          <p>Up to ten people, with shared projects.</p>
+          <footer><button>Choose Team</button></footer>
+        </article>
+        <a class="card" href="#cards">
+          <h3>A card link</h3>
+          <p class="muted">The whole card is a link and lifts on hover.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2>Data</h2>
+      <figure>
+        <table>
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Status</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>1042</td><td>Studio Nord</td><td><span class="badge success">Paid</span></td><td>€ 1,200</td></tr>
+            <tr><td>1041</td><td>Atelier Vos</td><td><span class="badge warning">Due</span></td><td>€ 860</td></tr>
+            <tr aria-selected="true"><td>1040</td><td>Maison Klein</td><td><span class="badge danger">Overdue</span></td><td>€ 2,415</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3">Total</td><td>€ 4,475</td></tr></tfoot>
+        </table>
+        <figcaption>Invoices for March</figcaption>
+      </figure>
+      <div class="cols-1-2">
+        <div>
+          <label>Uploading <progress value="64" max="100"></progress></label>
+          <label>Preparing <progress></progress></label>
+          <p aria-busy="true">Loading orders</p>
+        </div>
+        <div>
+          <label>Memory <meter max="100" low="60" high="85" optimum="20" value="35"></meter></label>
+          <label>Disk <meter max="100" low="60" high="85" optimum="20" value="72"></meter></label>
+          <label>CPU <meter max="100" low="60" high="85" optimum="20" value="94"></meter></label>
+        </div>
+      </div>
+      <div class="row">
+        <span class="badge">Default</span>
+        <span class="badge success">Paid</span>
+        <span class="badge warning">Pending</span>
+        <span class="badge danger">Failed</span>
+        <span class="badge info">New</span>
+        <span class="badge neutral">Draft</span>
+      </div>
+      <div>
+        <span class="avatar">AL</span>
+        <span class="avatar info">GH</span>
+        <span class="avatar warning">KJ</span>
+        <span class="avatar neutral">+4</span>
+      </div>
+    </section>
+
+    <section id="navigation">
+      <h2>Navigation</h2>
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#navigation">Home</a></li>
+          <li><a href="#navigation">Projects</a></li>
+          <li aria-current="page">Angelside</li>
+        </ol>
+      </nav>
+      <br>
+      <nav aria-label="Shop">
+        <ul>
+          <li><a href="#navigation" aria-current="page">Overview</a></li>
+          <li><a href="#navigation">Products</a></li>
+          <li><a href="#navigation">Orders</a></li>
+        </ul>
+      </nav>
+      <br>
+      <nav class="pagination" aria-label="Pages">
+        <ul>
+          <li><a href="#navigation">1</a></li>
+          <li><a href="#navigation" aria-current="page">2</a></li>
+          <li><a href="#navigation">3</a></li>
+          <li><a href="#navigation">Next</a></li>
+        </ul>
+      </nav>
+      <br>
+      <div class="tabs">
+        <label><input type="radio" name="product" checked> Overview</label>
+        <label><input type="radio" name="product"> Details</label>
+        <label><input type="radio" name="product"> Reviews</label>
+        <section>A folding desk made of ash.</section>
+        <section>120 × 60 cm, 18 kg.</section>
+        <section>Four stars from 212 people.</section>
+      </div>
+      <details name="faq" open>
+        <summary>Can I return an item?</summary>
+        <p>Yes, within 30 days.</p>
+      </details>
+      <details name="faq">
+        <summary>Do you repair things?</summary>
+        <p>Yes, for as long as we can find the parts.</p>
+      </details>
+    </section>
+
+    <section id="overlays">
+      <h2>Overlays</h2>
+      <div class="row">
+        <button command="show-modal" commandfor="confirm">Dialog</button>
+        <button class="soft" command="show-modal" commandfor="drawer">Drawer</button>
+        <button class="soft" popovertarget="actions">Menu</button>
+        <button class="ghost" popovertarget="billing">Popover</button>
+      </div>
+      <menu popover id="actions">
+        <li><button>Rename <kbd>F2</kbd></button></li>
+        <li><button>Duplicate</button></li>
+        <li><hr></li>
+        <li><button class="danger">Delete</button></li>
+      </menu>
+      <div popover id="billing">
+        <strong>Billing period</strong>
+        <p>Runs from the first to the last day of the month.</p>
+      </div>
+      <dialog id="confirm" closedby="any" aria-labelledby="confirm-title">
+        <header><h3 id="confirm-title">Delete this project?</h3></header>
+        <p>Its files are removed for everyone. This can't be undone.</p>
+        <form method="dialog" class="row">
+          <button class="danger">Delete project</button>
+          <button class="soft">Keep it</button>
+        </form>
+      </dialog>
+      <dialog id="drawer" class="drawer" closedby="any" aria-label="Mailbox">
+        <nav aria-label="Mailbox">
+          <ul>
+            <li><a href="#overlays" aria-current="page">Inbox</a></li>
+            <li><a href="#overlays">Archive</a></li>
+          </ul>
+        </nav>
+        <form method="dialog"><button class="soft">Close</button></form>
+      </dialog>
+    </section>
+
+    <section id="messages">
+      <h2>Messages</h2>
+      <p role="note">Drafts are saved automatically.</p>
+      <p role="note" class="info"><strong>New.</strong> You can now export to CSV.</p>
+      <p role="note" class="success"><strong>Payment received.</strong> Thank you.</p>
+      <p role="note" class="warning"><strong>Your card expires soon.</strong> Update it before June.</p>
+      <p role="note" class="danger"><strong>Upload failed.</strong> The file is larger than 20 MB.</p>
+    </section>
+
+    <section id="landing">
+      <h2>Landing page</h2>
+      <dl class="stats">
+        <div><dt>Teams</dt><dd>4,200</dd></div>
+        <div><dt>Receipts filed</dt><dd>1.8 M</dd></div>
+        <div><dt>Average setup</dt><dd>9 min</dd></div>
+      </dl>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li><h4>Connect</h4><p>Link the cards you already have.</p></li>
+        <li><h4>Set budgets</h4><p>One for each team or project.</p></li>
+        <li><h4>Relax</h4><p>Receipts file themselves.</p></li>
+      </ol>
+
+      <h3>Mockups</h3>
+      <div class="split">
+        <div class="phone reveal left" inert>
+          <h3>Good morning</h3>
+          <article>
+            <small>Left this month</small>
+            <h2>€ 2,140</h2>
+            <progress value="46" max="100"></progress>
+          </article>
+          <label><input type="checkbox" role="switch" checked> Daily summary</label>
+          <button>Add receipt</button>
+        </div>
+        <div class="browser reveal right" data-url="tidepool.example" inert>
+          <h3>Budgets</h3>
+          <label>Travel <progress value="46" max="100"></progress></label>
+          <label>Software <progress value="78" max="100"></progress></label>
+        </div>
+      </div>
+
+      <h3>Features and reviews</h3>
+      <div class="cols-1-2">
+        <article class="reveal">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h3>Fast</h3>
+          <p>Ready before you are.</p>
+        </article>
+        <figure class="reveal">
+          <span class="stars" style="--stars: 4.5" role="img" aria-label="4.5 out of 5 stars"></span>
+          <blockquote>Set up during lunch, used by everyone the same afternoon.</blockquote>
+          <figcaption><span class="avatar">TR</span> <strong>Tomás Reyes</strong> <small>Founder, Alto</small></figcaption>
+        </figure>
+      </div>
+
+      <div class="cta reveal zoom">
+        <h2>That is all of it</h2>
+        <p>One stylesheet, no JavaScript.</p>
+        <div class="row"><a class="button soft large" href="../getting-started.html">Get started</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><small>A demo page for <a href="../index.html">Angelside</a>. Nothing is sent.</small></footer>
+</body>
+</html>
