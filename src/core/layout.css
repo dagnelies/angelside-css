@@ -17,7 +17,7 @@
     padding-block: calc(var(--as-space) * 0.6);
     border-bottom: 1px solid var(--as-border-color);
     background: linear-gradient(var(--as-raised-background-color), color-mix(in oklab, var(--as-raised-background-color) 82%, transparent));
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-control-shadow);
     backdrop-filter: blur(14px);
 
     & > :first-child { margin-inline-end: auto; }

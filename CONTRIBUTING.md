@@ -13,7 +13,7 @@ Create `src/components/ribbon.css`:
     border-radius: var(--as-radius);
     color: var(--as-filled-text-color);
     background: var(--as-filled-background);
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-filled-shadow);
   }
 }
 ```

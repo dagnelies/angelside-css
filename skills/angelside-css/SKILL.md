@@ -254,7 +254,8 @@ Each kind of surface has one background and one shadow:
 | Kind | `background` | `box-shadow` |
 | --- | --- | --- |
 | Raised, such as a card | `--as-raised-background` | `--as-raised-shadow` |
-| Raised, in the primary colour | `--as-filled-background` | `--as-raised-shadow` |
+| Small and raised, such as a soft button | `--as-raised-background` | `--as-control-shadow` |
+| Small and in the primary colour, such as a button | `--as-filled-background` | `--as-filled-shadow` |
 | Floating above the page, such as a menu | `--as-raised-background` | `--as-floating-shadow` |
 | Carved in, such as a field | `--as-sunk-background` | `--as-sunk-shadow` |
 

@@ -7,7 +7,7 @@
     border: 1px solid var(--as-tinted-border-color);
     border-radius: var(--as-radius);
     background: var(--as-tinted-background);
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-control-shadow);
 
     & strong { color: var(--as-primary-text-color); }
     & > :last-child { margin-bottom: 0; }

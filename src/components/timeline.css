@@ -21,7 +21,7 @@
         border: 1px solid var(--as-filled-border-color);
         border-radius: 50%;
         background: var(--as-filled-background);
-        box-shadow: var(--as-raised-shadow);
+        box-shadow: var(--as-filled-shadow);
       }
       &:not(:last-child)::after {
         content: "";

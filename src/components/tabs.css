@@ -32,7 +32,7 @@
         border: 1px solid var(--as-border-color);
         border-radius: calc(var(--as-radius) - 0.2rem);
         background: var(--as-raised-background);
-        box-shadow: var(--as-raised-shadow);
+        box-shadow: var(--as-control-shadow);
       }
       &:has(:focus-visible)::before { outline: var(--as-focus-outline); }
       & > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }

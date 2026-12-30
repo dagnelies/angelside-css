@@ -24,7 +24,7 @@
       border-end-start-radius: calc(var(--as-radius) * 0.3);
       overflow-wrap: anywhere;
       background: var(--as-raised-background);
-      box-shadow: var(--as-raised-shadow);
+      box-shadow: var(--as-control-shadow);
     }
     /* An optional picture sits beside the first bubble. */
     & > li:has(> :first-child:not(p, small)) { padding-inline-start: 3.1rem; }
@@ -40,7 +40,7 @@
         color: var(--as-filled-text-color);
         text-shadow: var(--as-filled-text-shadow);
         background: var(--as-filled-background);
-        box-shadow: var(--as-raised-shadow);
+        box-shadow: var(--as-filled-shadow);
         & a { color: inherit; }
       }
     }

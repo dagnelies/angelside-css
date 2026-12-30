@@ -67,4 +67,4 @@ The end of each name is the CSS property it is for, such as `border-color`.
 | `--as-text-color` `--as-text-color-muted` `--as-border-color` | Text, secondary text, borders |
 | `--as-primary-text-color` `--as-tinted-background` `--as-tinted-border-color` | Primary colour as text on the page, as a pale background, and as the border of that |
 | `--as-filled-background` `--as-filled-text-color` | Things filled with the primary colour, and text on them |
-| `--as-raised-shadow` `--as-floating-shadow` `--as-sunk-shadow` | `box-shadow` for raised things, things that float above the page, and carved things |
+| `--as-control-shadow` `--as-filled-shadow` `--as-raised-shadow` `--as-floating-shadow` `--as-sunk-shadow` | Small things, small things in the primary colour, cards, things that float above the page, carved things |

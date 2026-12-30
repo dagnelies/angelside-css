@@ -13,7 +13,7 @@
     line-height: 1;
     color: var(--as-primary-text-color);
     background: var(--as-tinted-background);
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-control-shadow);
     & > svg { width: 1em; height: 1em; }
   }
 }

@@ -39,7 +39,7 @@
         font: 1.5rem/1 var(--as-font);
         color: var(--as-primary-text-color);
         background: var(--as-raised-background);
-        box-shadow: var(--as-raised-shadow);
+        box-shadow: var(--as-control-shadow);
         cursor: pointer;
       }
       &::scroll-button(left) { content: "‹" / "Previous"; left: anchor(left); }

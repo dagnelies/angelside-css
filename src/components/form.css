@@ -76,7 +76,7 @@
     cursor: pointer;
 
     &::before { content: ""; width: 0.75em; height: 0.75em; scale: 0; background: currentColor; transition: scale 0.15s, translate 0.15s; }
-    &:is(:checked, :indeterminate) { border-color: var(--as-filled-border-color); background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
+    &:is(:checked, :indeterminate) { border-color: var(--as-filled-border-color); background: var(--as-filled-background); box-shadow: var(--as-filled-shadow); }
     &:is(:checked, :indeterminate)::before { scale: 1; }
     &:disabled { opacity: 0.5; cursor: not-allowed; }
   }
@@ -125,8 +125,8 @@
     cursor: pointer;
     &::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 1rem; background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
     &::-moz-range-track { height: 0.5rem; border-radius: 1rem; background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
-    &::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; margin-top: -0.4rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
-    &::-moz-range-thumb { box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
+    &::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; margin-top: -0.4rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-filled-shadow); }
+    &::-moz-range-thumb { box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-filled-shadow); }
   }
 
   [type="color"] {
@@ -137,7 +137,7 @@
     border: 1px solid var(--as-border-color);
     border-radius: var(--as-radius);
     background: var(--as-raised-background);
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-control-shadow);
     cursor: pointer;
     &::-webkit-color-swatch-wrapper { padding: 0; }
     &::-webkit-color-swatch { border: 0; border-radius: calc(var(--as-radius) - 0.25rem); }
@@ -155,7 +155,7 @@
       font-weight: 600;
       color: var(--as-primary-text-color);
       background: var(--as-raised-background);
-      box-shadow: var(--as-raised-shadow);
+      box-shadow: var(--as-control-shadow);
       cursor: pointer;
     }
   }

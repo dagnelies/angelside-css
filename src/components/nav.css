@@ -43,7 +43,7 @@
     text-align: center;
     border: 1px solid var(--as-border-color);
     background: var(--as-raised-background);
-    box-shadow: var(--as-raised-shadow);
-    &[aria-current] { border-color: var(--as-filled-border-color); color: var(--as-filled-text-color); text-shadow: var(--as-filled-text-shadow); background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
+    box-shadow: var(--as-control-shadow);
+    &[aria-current] { border-color: var(--as-filled-border-color); color: var(--as-filled-text-color); text-shadow: var(--as-filled-text-shadow); background: var(--as-filled-background); box-shadow: var(--as-filled-shadow); }
   }
 }

@@ -14,7 +14,7 @@
     color: var(--as-filled-text-color);
     text-shadow: var(--as-filled-text-shadow);
     background: var(--as-filled-background);
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-filled-shadow);
     cursor: pointer;
     user-select: none;
     transition: filter 0.15s, box-shadow 0.15s, translate 0.15s;
@@ -34,7 +34,7 @@
     color: var(--as-text-color);
     text-shadow: none;
     background: linear-gradient(var(--as-neutral-background), color-mix(in oklab, var(--as-neutral-background), #000 calc(var(--as-depth) * 6%)));
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-control-shadow);
   }
 
   /* Secondary: same shape in the surface material. Reset buttons get it for free. */
@@ -43,7 +43,7 @@
     color: var(--as-primary-text-color);
     text-shadow: none;
     background: var(--as-raised-background);
-    box-shadow: var(--as-raised-shadow);
+    box-shadow: var(--as-control-shadow);
     &:active, &[aria-pressed="true"] { background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
   }
 
