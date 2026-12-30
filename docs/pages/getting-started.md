@@ -51,6 +51,15 @@ These paths are for a bundler, which finds the package and flattens the imports.
 | `core.css` | Tokens, typography, surfaces, page layout |
 | `components/*.css` | One file per component, named as in the sidebar |
 
+Some pages cover several components, each with a file of its own:
+
+| Page | Files |
+| --- | --- |
+| [Button](button.html) | `button.css`, `group.css` |
+| [Form](form.html) | `form.css`, `checkbox.css` (also radio and switch), `range.css`, `one-time-code.css` |
+| [Progress](progress.html) | `progress.css` (also meter), `ring.css`, `skeleton.css`, `spinner.css` |
+| [Review](review.html) | `review.css`, `stars.css` |
+
 ## Use it with a coding agent
 
 The folder `skills/angelside-css` holds a skill that teaches coding agents the elements, classes and tokens. Copy it into the skills folder of your project. For Claude Code, that is `.claude/skills/`:

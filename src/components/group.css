@@ -1,0 +1,17 @@
+/* .group joins buttons, or a field and its button. */
+@layer angelside.components {
+  /* Not in :where(), or fields would keep their own corners. */
+  .group {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+
+    & > * { margin: 0; border-radius: 0; }
+    & > :not(:first-child) { margin-inline-start: -1px; }
+    & > :first-child { border-start-start-radius: var(--as-radius); border-end-start-radius: var(--as-radius); }
+    & > :last-child { border-start-end-radius: var(--as-radius); border-end-end-radius: var(--as-radius); }
+    & > :focus-visible { z-index: 1; }
+  }
+
+  fieldset.group { padding: 0; border: 0; }
+}

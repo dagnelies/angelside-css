@@ -1,0 +1,22 @@
+/* .skeleton holds the place of content that is still loading. Its own content only sets the size. */
+@layer angelside.components {
+  .skeleton {
+    width: fit-content;
+    min-width: 1em;
+    min-height: 1lh;
+    border-color: transparent;
+    border-radius: calc(var(--as-radius) * 0.6);
+    color: transparent;
+    text-shadow: none;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--as-raised-background-color) 70%, transparent) 50%, transparent 70%) 0 0 / 250% 100%, color-mix(in oklab, var(--as-text-color) 12%, transparent);
+    box-shadow: none;
+    user-select: none;
+    animation: angelside-shimmer 2s linear infinite;
+    & * { visibility: hidden; }
+  }
+
+  /* Slower rather than still, since it says that something is going on. */
+  @media (prefers-reduced-motion: reduce) { .skeleton { animation-duration: 3s !important; } }
+
+  @keyframes angelside-shimmer { from { background-position: 130% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
+}

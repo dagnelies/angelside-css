@@ -45,7 +45,7 @@ One stylesheet. Look for `angelside.min.css` in the project, or for `angelside-c
 
 The header is a sticky bar: first item left, the rest right. For full-width bands, put several `<section>` elements directly in `<body>`.
 
-With a bundler: `@import "angelside-css";` for everything, or `angelside-css/core.css` followed by `angelside-css/components/<name>.css` for parts. `navbar.css` also needs `nav.css`, `menu.css` and `button.css`.
+With a bundler: `@import "angelside-css";` for everything, or `angelside-css/core.css` followed by `angelside-css/components/<name>.css` for parts. Some names are easy to miss: `checkbox.css` (also radio and switch), `range.css`, `one-time-code.css`, `group.css`, `ring.css`, `skeleton.css`, `spinner.css`, `stars.css`. `navbar.css` also needs `nav.css`, `menu.css` and `button.css`.
 
 ## Elements that need no class
 

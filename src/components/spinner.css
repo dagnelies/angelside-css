@@ -1,0 +1,22 @@
+/* aria-busy="true" adds a spinner to any element. */
+@layer angelside.components {
+  [aria-busy="true"]:not(html, body)::before {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    border: 2px solid color-mix(in oklab, currentColor 28%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: angelside-spin 0.8s linear infinite;
+  }
+  [aria-busy="true"]:not(button, .button, :empty)::before { margin-inline-end: 0.5em; }
+  :is(button, .button)[aria-busy="true"] { pointer-events: none; }
+
+  /* Slower rather than still, since it says that something is going on. */
+  @media (prefers-reduced-motion: reduce) { [aria-busy="true"]::before { animation-duration: 3s !important; } }
+
+  @keyframes angelside-spin { to { rotate: 1turn; } }
+}

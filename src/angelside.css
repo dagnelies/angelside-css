@@ -1,7 +1,11 @@
 /* Angelside: every component. For a subset, import core.css plus the files you need. */
 @import "core.css";
 @import "components/button.css";
+@import "components/group.css";
 @import "components/form.css";
+@import "components/checkbox.css";
+@import "components/range.css";
+@import "components/one-time-code.css";
 @import "components/select.css";
 @import "components/input-group.css";
 @import "components/chips.css";
@@ -29,8 +33,12 @@
 @import "components/timeline.css";
 @import "components/stats.css";
 @import "components/progress.css";
+@import "components/spinner.css";
+@import "components/ring.css";
+@import "components/skeleton.css";
 @import "components/cta.css";
 @import "components/steps.css";
 @import "components/review.css";
+@import "components/stars.css";
 @import "components/mockup.css";
 @import "components/reveal.css";

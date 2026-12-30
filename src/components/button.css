@@ -60,17 +60,4 @@
 
   :where(.small):where(button, input, .button) { padding: calc(var(--as-space) * 0.25) calc(var(--as-space) * 0.7); font-size: 0.875rem; border-radius: calc(var(--as-radius) * 0.75); }
   :where(.large):where(button, input, .button) { padding: calc(var(--as-space) * 0.8) calc(var(--as-space) * 1.6); font-size: 1.125rem; }
-
-  /* .group: joined buttons and inputs. Not in :where(), or fields would keep their own corners. */
-  .group {
-    display: flex;
-    width: fit-content;
-    max-width: 100%;
-
-    & > * { margin: 0; border-radius: 0; }
-    & > :not(:first-child) { margin-inline-start: -1px; }
-    & > :first-child { border-start-start-radius: var(--as-radius); border-end-start-radius: var(--as-radius); }
-    & > :last-child { border-start-end-radius: var(--as-radius); border-end-end-radius: var(--as-radius); }
-    & > :focus-visible { z-index: 1; }
-  }
 }

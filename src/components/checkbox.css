@@ -1,0 +1,57 @@
+/* Checkbox, radio and .switch: carved when off, raised when on. */
+@layer angelside.components {
+  label:has(> :is([type="checkbox"], [type="radio"])) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.6em;
+    width: fit-content;
+    margin-bottom: calc(var(--as-space) * 0.5);
+    font-weight: 400;
+    cursor: pointer;
+    & > small { flex-basis: 100%; margin: 0; padding-inline-start: 2.17em; }
+  }
+  :where([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    flex: none;
+    display: inline-grid;
+    place-content: center;
+    width: 1.3em;
+    height: 1.3em;
+    margin: 0;
+    vertical-align: -0.25em;
+    border: 1px solid color-mix(in oklab, var(--as-text-color) 38%, transparent);
+    border-radius: min(var(--as-radius), 0.4em);
+    color: var(--as-filled-text-color);
+    background: light-dark(#fff, var(--as-sunk-background));
+    box-shadow: var(--as-sunk-shadow);
+    cursor: pointer;
+
+    &::before { content: ""; width: 0.75em; height: 0.75em; scale: 0; background: currentColor; transition: scale 0.15s, translate 0.15s; }
+    &:is(:checked, :indeterminate) { border-color: var(--as-filled-border-color); background: var(--as-filled-background); box-shadow: var(--as-filled-shadow); }
+    &:is(:checked, :indeterminate)::before { scale: 1; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+  [type="checkbox"]:not(.switch)::before { clip-path: polygon(14% 44%, 0 60%, 38% 95%, 100% 20%, 85% 6%, 37% 66%); }
+  [type="checkbox"]:indeterminate::before { clip-path: inset(40% 5%); }
+  [type="radio"] { border-radius: 50%; }
+  [type="radio"]::before { width: 0.5em; height: 0.5em; border-radius: 50%; }
+
+  .switch {
+    place-content: center start;
+    width: 2.5em;
+    height: 1.45em;
+    padding: 0 0.15em;
+    border-radius: 1em;
+    &:not(:checked) { background: var(--as-sunk-background); }
+    &::before { width: 1.05em; height: 1.05em; scale: 1; border-radius: 50%; background: linear-gradient(#fff, #dfe5e5); box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
+    &:checked { box-shadow: var(--as-sunk-shadow); }
+    &:checked::before { translate: 1.02em; }
+    &:checked:dir(rtl)::before { translate: -1.02em; }
+  }
+
+  @media (forced-colors: active) {
+    [type="checkbox"], [type="radio"] { appearance: auto; }
+    :is([type="checkbox"], [type="radio"])::before { display: none; }
+  }
+}

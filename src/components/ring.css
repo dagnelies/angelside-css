@@ -1,0 +1,21 @@
+/* .ring: <progress> can't be round, so this is a plain element with --as-value from 0 to 100. */
+@layer angelside.components {
+  .ring {
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    width: var(--as-size, 5rem);
+    height: var(--as-size, 5rem);
+    font-size: calc(var(--as-size, 5rem) * 0.24);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--as-primary) calc(var(--as-value, 0) * 1%), color-mix(in oklab, var(--as-text-color) 14%, transparent) 0);
+      mask: radial-gradient(closest-side, transparent calc(78% - 1px), #000 78%);
+    }
+  }
+}

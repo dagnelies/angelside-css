@@ -1,0 +1,18 @@
+/* <input type="range">: a carved track and a raised thumb. Vendor selectors can't be grouped. */
+@layer angelside.components {
+  [type="range"] {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    &::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 1rem; background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
+    &::-moz-range-track { height: 0.5rem; border-radius: 1rem; background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
+    &::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; margin-top: -0.4rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-filled-shadow); }
+    &::-moz-range-thumb { box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-filled-shadow); }
+  }
+
+  @media (forced-colors: active) { [type="range"] { appearance: auto; } }
+}
