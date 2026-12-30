@@ -11,18 +11,18 @@
     width: 100%;
     min-width: 0;
     padding: calc(var(--as-space) * 0.55) calc(var(--as-space) * 0.8);
-    border: 1px solid color-mix(in oklab, var(--as-ink) 24%, transparent);
+    border: 1px solid color-mix(in oklab, var(--as-text-color) 24%, transparent);
     border-radius: var(--as-radius);
     font-weight: 400;
     line-height: 1.5;
-    background-color: light-dark(#fff, var(--as-well));
-    box-shadow: var(--as-sink);
+    background-color: light-dark(#fff, var(--as-sunk-background));
+    box-shadow: var(--as-sunk-shadow);
     transition: border-color 0.15s, outline-color 0.15s;
 
-    &:hover { border-color: color-mix(in oklab, var(--as-ink) 40%, transparent); }
-    &:focus-visible { border-color: var(--as-primary-ink); outline-offset: 0; }
+    &:hover { border-color: color-mix(in oklab, var(--as-text-color) 40%, transparent); }
+    &:focus-visible { border-color: var(--as-primary-text-color); outline-offset: 0; }
     &:disabled { opacity: 0.55; cursor: not-allowed; }
-    &::placeholder { color: var(--as-ink-muted); opacity: 0.85; }
+    &::placeholder { color: var(--as-text-color-muted); opacity: 0.85; }
     label > & { margin-top: calc(var(--as-space) * 0.35); }
     .row > & { width: auto; }
     .group > & { flex: 1; }
@@ -37,12 +37,12 @@
     background-position: calc(100% - var(--as-space) - 5px) 55%, calc(100% - var(--as-space)) 55%;
     background-repeat: no-repeat;
   }
-  option { color: var(--as-ink); background: var(--as-surface); }
+  option { color: var(--as-text-color); background: var(--as-raised-background-color); }
 
   /* Validation: native after interaction, or explicit through aria-invalid. */
   :where(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) { border-color: var(--as-danger); }
   :where(input, select, textarea)[aria-invalid="false"] { border-color: var(--as-success); }
-  /* The help text becomes the error message. Lightness as in --as-primary-ink, so that it stays readable. */
+  /* The help text becomes the error message. Lightness as in --as-primary-text-color, so that it stays readable. */
   label:has(> :is(:user-invalid, [aria-invalid="true"])) > small {
     color: light-dark(oklch(from var(--as-danger) min(l, 0.46) c h), oklch(from var(--as-danger) 0.8 c h));
   }
@@ -68,15 +68,15 @@
     height: 1.3em;
     margin: 0;
     vertical-align: -0.25em;
-    border: 1px solid color-mix(in oklab, var(--as-ink) 38%, transparent);
+    border: 1px solid color-mix(in oklab, var(--as-text-color) 38%, transparent);
     border-radius: min(var(--as-radius), 0.4em);
-    color: var(--as-on-primary);
-    background: light-dark(#fff, var(--as-well));
-    box-shadow: var(--as-sink);
+    color: var(--as-filled-text-color);
+    background: light-dark(#fff, var(--as-sunk-background));
+    box-shadow: var(--as-sunk-shadow);
     cursor: pointer;
 
     &::before { content: ""; width: 0.75em; height: 0.75em; scale: 0; background: currentColor; transition: scale 0.15s, translate 0.15s; }
-    &:is(:checked, :indeterminate) { border-color: var(--as-fill-line); background: var(--as-fill); box-shadow: var(--as-raise-1); }
+    &:is(:checked, :indeterminate) { border-color: var(--as-filled-border-color); background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
     &:is(:checked, :indeterminate)::before { scale: 1; }
     &:disabled { opacity: 0.5; cursor: not-allowed; }
   }
@@ -91,9 +91,9 @@
     height: 1.45em;
     padding: 0 0.15em;
     border-radius: 1em;
-    &:not(:checked) { background: var(--as-well); }
+    &:not(:checked) { background: var(--as-sunk-background); }
     &::before { width: 1.05em; height: 1.05em; scale: 1; border-radius: 50%; background: linear-gradient(#fff, #dfe5e5); box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
-    &:checked { box-shadow: var(--as-sink); }
+    &:checked { box-shadow: var(--as-sunk-shadow); }
     &:checked::before { translate: 1.02em; }
     &:checked:dir(rtl)::before { translate: -1.02em; }
   }
@@ -106,7 +106,7 @@
     padding-inline: 1.25ch 0;
     font: 1.5rem/1.5 var(--as-font-mono);
     letter-spacing: 1.25ch;
-    background-image: linear-gradient(90deg, color-mix(in oklab, var(--as-ink) 45%, transparent) 1ch, transparent 0), none; /* the empty layer lets the colour fill the whole field */
+    background-image: linear-gradient(90deg, color-mix(in oklab, var(--as-text-color) 45%, transparent) 1ch, transparent 0), none; /* the empty layer lets the colour fill the whole field */
     background-size: 2.25ch 2px;
     background-position: 0 100%;
     background-repeat: repeat-x;
@@ -123,10 +123,10 @@
     margin: 0;
     background: none;
     cursor: pointer;
-    &::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 1rem; background: var(--as-well); box-shadow: var(--as-sink); }
-    &::-moz-range-track { height: 0.5rem; border-radius: 1rem; background: var(--as-well); box-shadow: var(--as-sink); }
-    &::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; margin-top: -0.4rem; border: 1px solid var(--as-fill-line); border-radius: 50%; background: var(--as-fill); box-shadow: var(--as-raise-1); }
-    &::-moz-range-thumb { box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid var(--as-fill-line); border-radius: 50%; background: var(--as-fill); box-shadow: var(--as-raise-1); }
+    &::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 1rem; background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
+    &::-moz-range-track { height: 0.5rem; border-radius: 1rem; background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
+    &::-webkit-slider-thumb { appearance: none; width: 1.3rem; height: 1.3rem; margin-top: -0.4rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
+    &::-moz-range-thumb { box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid var(--as-filled-border-color); border-radius: 50%; background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
   }
 
   [type="color"] {
@@ -134,10 +134,10 @@
     width: 3.5rem;
     height: 2.6rem;
     padding: 0.25rem;
-    border: 1px solid var(--as-line);
+    border: 1px solid var(--as-border-color);
     border-radius: var(--as-radius);
-    background: var(--as-face);
-    box-shadow: var(--as-raise-1);
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
     cursor: pointer;
     &::-webkit-color-swatch-wrapper { padding: 0; }
     &::-webkit-color-swatch { border: 0; border-radius: calc(var(--as-radius) - 0.25rem); }
@@ -149,18 +149,18 @@
     &::file-selector-button {
       margin-inline-end: 0.8em;
       padding: 0.3em 0.9em;
-      border: 1px solid var(--as-line);
+      border: 1px solid var(--as-border-color);
       border-radius: calc(var(--as-radius) * 0.7);
       font: inherit;
       font-weight: 600;
-      color: var(--as-primary-ink);
-      background: var(--as-face);
-      box-shadow: var(--as-raise-1);
+      color: var(--as-primary-text-color);
+      background: var(--as-raised-background);
+      box-shadow: var(--as-raised-shadow);
       cursor: pointer;
     }
   }
 
-  fieldset:where(:not(.group)) { min-width: 0; padding: var(--as-space); border: 1px solid var(--as-line); border-radius: var(--as-radius); }
+  fieldset:where(:not(.group)) { min-width: 0; padding: var(--as-space); border: 1px solid var(--as-border-color); border-radius: var(--as-radius); }
   fieldset.group { padding: 0; border: 0; }
   legend { padding: 0 0.5em; font-weight: 600; }
   output { font-variant-numeric: tabular-nums; }

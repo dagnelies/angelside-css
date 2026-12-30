@@ -17,7 +17,7 @@
       position: relative;
       margin: 0;
       padding-inline: 0.25rem;
-      color: var(--as-ink-muted);
+      color: var(--as-text-color-muted);
       counter-increment: step;
 
       &::before {
@@ -27,13 +27,13 @@
         width: 2rem;
         height: 2rem;
         margin: 0 auto calc(var(--as-space) * 0.5);
-        border: 1px solid var(--as-line);
+        border: 1px solid var(--as-border-color);
         border-radius: 50%;
         font-weight: 700;
         opacity: 1;
-        color: var(--as-ink-muted);
-        background: var(--as-well);
-        box-shadow: var(--as-sink);
+        color: var(--as-text-color-muted);
+        background: var(--as-sunk-background);
+        box-shadow: var(--as-sunk-shadow);
       }
       /* The groove back to the step before. */
       &:not(:first-child)::after {
@@ -42,23 +42,23 @@
         top: calc(1rem - 1px);
         inset-inline: calc(-50% + 1.4rem) calc(50% + 1.4rem);
         height: 2px;
-        background: linear-gradient(var(--as-line) 50%, var(--as-shine) 50%);
+        background: linear-gradient(var(--as-border-color) 50%, var(--as-highlight-color) 50%);
       }
 
       &:is([aria-current], :has(~ [aria-current])) {
-        color: var(--as-ink);
+        color: var(--as-text-color);
         &::before {
-          border-color: var(--as-fill-line);
-          color: var(--as-on-primary);
-          text-shadow: var(--as-on-primary-shadow);
-          background: var(--as-fill);
-          box-shadow: var(--as-raise-fill);
+          border-color: var(--as-filled-border-color);
+          color: var(--as-filled-text-color);
+          text-shadow: var(--as-filled-text-shadow);
+          background: var(--as-filled-background);
+          box-shadow: var(--as-raised-shadow);
         }
         &::after { background: var(--as-primary); }
       }
       &:has(~ [aria-current])::before { content: "✓" / "Done"; }
       &[aria-current] { font-weight: 650; }
-      &[aria-current]::before { outline: 3px solid var(--as-primary-line); outline-offset: 1px; }
+      &[aria-current]::before { outline: 3px solid var(--as-tinted-border-color); outline-offset: 1px; }
     }
   }
 }

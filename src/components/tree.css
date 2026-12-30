@@ -6,7 +6,7 @@
     &, & ul { display: block; margin: 0; padding: 0; list-style: none; }
     & li { margin: 0; }
     & li:not(:has(> details)) { padding: 0.2rem 0.5rem 0.2rem var(--as-twist); }
-    & ul { margin-inline-start: calc(var(--as-twist) / 2 - 1px); padding-inline-start: 0.6rem; border-inline-start: 1px solid var(--as-line); }
+    & ul { margin-inline-start: calc(var(--as-twist) / 2 - 1px); padding-inline-start: 0.6rem; border-inline-start: 1px solid var(--as-border-color); }
 
     & details, & details[open] { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
     & details::details-content { padding: 0; }
@@ -20,7 +20,7 @@
       border-radius: calc(var(--as-radius) * 0.6);
       font-weight: 500;
       cursor: pointer;
-      &:hover { color: inherit; background: color-mix(in oklab, var(--as-ink) 7%, transparent); }
+      &:hover { color: inherit; background: color-mix(in oklab, var(--as-text-color) 7%, transparent); }
       &:focus-visible { outline-offset: -3px; }
       &::after { content: none; }
       &::before {
@@ -38,6 +38,6 @@
     & [open] > summary::before { rotate: 45deg; }
 
     & a { display: inline; padding: 0; color: inherit; text-decoration: none; background: none; box-shadow: none; &:hover { text-decoration: underline; } }
-    & li:has(> [aria-current]) { border-radius: calc(var(--as-radius) * 0.6); font-weight: 600; color: var(--as-primary-ink); background: var(--as-primary-soft); }
+    & li:has(> [aria-current]) { border-radius: calc(var(--as-radius) * 0.6); font-weight: 600; color: var(--as-primary-text-color); background: var(--as-tinted-background); }
   }
 }

@@ -15,9 +15,9 @@
     align-items: center;
     gap: calc(var(--as-space) * 0.5) var(--as-space);
     padding-block: calc(var(--as-space) * 0.6);
-    border-bottom: 1px solid var(--as-line);
-    background: linear-gradient(var(--as-surface-lit), color-mix(in oklab, var(--as-surface) 82%, transparent));
-    box-shadow: var(--as-raise-1);
+    border-bottom: 1px solid var(--as-border-color);
+    background: linear-gradient(var(--as-raised-background-color), color-mix(in oklab, var(--as-raised-background-color) 82%, transparent));
+    box-shadow: var(--as-raised-shadow);
     backdrop-filter: blur(14px);
 
     & > :first-child { margin-inline-end: auto; }
@@ -26,8 +26,8 @@
 
   body > footer {
     padding-block: calc(var(--as-space) * 2);
-    border-top: 1px solid var(--as-line);
-    color: var(--as-ink-muted);
+    border-top: 1px solid var(--as-border-color);
+    color: var(--as-text-color-muted);
   }
 
   main > section + section { margin-top: calc(var(--as-space) * 4); }
@@ -85,7 +85,7 @@
     text-align: center;
     & h1 { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); }
     & > :where(p, hgroup) { max-width: 44rem; margin-inline: auto; }
-    & > p { font-size: 1.2rem; color: var(--as-ink-muted); text-wrap: balance; }
+    & > p { font-size: 1.2rem; color: var(--as-text-color-muted); text-wrap: balance; }
     & > .row { justify-content: center; margin-top: calc(var(--as-space) * 2); }
   }
 }

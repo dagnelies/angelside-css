@@ -7,13 +7,13 @@
     width: var(--as-size, 3rem);
     height: var(--as-size, 3rem);
     margin-bottom: var(--as-space);
-    border: 1px solid var(--as-primary-line);
+    border: 1px solid var(--as-tinted-border-color);
     border-radius: var(--as-radius);
     font-size: calc(var(--as-size, 3rem) * 0.5);
     line-height: 1;
-    color: var(--as-primary-ink);
-    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
-    box-shadow: var(--as-raise-1);
+    color: var(--as-primary-text-color);
+    background: var(--as-tinted-background);
+    box-shadow: var(--as-raised-shadow);
     & > svg { width: 1em; height: 1em; }
   }
 }

@@ -4,7 +4,7 @@ Angelside is one stylesheet, {{size}} gzipped. There is no JavaScript and no bui
 
 ## Install
 
-Copy `dist/angelside.min.css` into your project and link it:
+In a copy of the repository, run `npm install` and `npm run build`. Then copy `dist/angelside.min.css` into your project and link it:
 
 ```html
 <!doctype html>

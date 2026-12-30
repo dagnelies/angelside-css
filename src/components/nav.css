@@ -16,12 +16,12 @@
     padding: calc(var(--as-space) * 0.35) calc(var(--as-space) * 0.75);
     border-radius: calc(var(--as-radius) * 0.75);
     font-weight: 500;
-    color: var(--as-ink-muted);
+    color: var(--as-text-color-muted);
     text-decoration: none;
     transition: color 0.15s, background-color 0.15s;
 
-    &:hover { color: var(--as-ink); background-color: color-mix(in oklab, var(--as-ink) 7%, transparent); }
-    &[aria-current] { color: var(--as-primary-ink); background-color: var(--as-well); box-shadow: var(--as-sink); }
+    &:hover { color: var(--as-text-color); background-color: color-mix(in oklab, var(--as-text-color) 7%, transparent); }
+    &[aria-current] { color: var(--as-primary-text-color); background-color: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
   }
 
   :is(aside, dialog) nav ul {
@@ -33,17 +33,17 @@
 
   nav ol {
     font-size: 0.9rem;
-    & > li + li::before { content: "/"; margin-inline: 0.4em 0.65em; color: var(--as-ink-muted); opacity: 0.6; }
-    & a { color: var(--as-ink-muted); text-decoration: none; &:hover { color: var(--as-primary-ink); } }
-    & [aria-current] { color: var(--as-ink); font-weight: 600; }
+    & > li + li::before { content: "/"; margin-inline: 0.4em 0.65em; color: var(--as-text-color-muted); opacity: 0.6; }
+    & a { color: var(--as-text-color-muted); text-decoration: none; &:hover { color: var(--as-primary-text-color); } }
+    & [aria-current] { color: var(--as-text-color); font-weight: 600; }
   }
 
   .pagination ul a {
     min-width: 2.5em;
     text-align: center;
-    border: 1px solid var(--as-line);
-    background: var(--as-face);
-    box-shadow: var(--as-raise-1);
-    &[aria-current] { border-color: var(--as-fill-line); color: var(--as-on-primary); text-shadow: var(--as-on-primary-shadow); background: var(--as-fill); box-shadow: var(--as-raise-1); }
+    border: 1px solid var(--as-border-color);
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
+    &[aria-current] { border-color: var(--as-filled-border-color); color: var(--as-filled-text-color); text-shadow: var(--as-filled-text-shadow); background: var(--as-filled-background); box-shadow: var(--as-raised-shadow); }
   }
 }

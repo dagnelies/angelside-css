@@ -10,10 +10,10 @@
     object-fit: cover;
     font-size: calc(var(--as-size, 2.5rem) * 0.38);
     font-weight: 650;
-    color: var(--as-on-primary);
-    text-shadow: var(--as-on-primary-shadow);
-    background: var(--as-fill);
-    box-shadow: var(--as-raise-fill);
+    color: var(--as-filled-text-color);
+    text-shadow: var(--as-filled-text-shadow);
+    background: var(--as-filled-background);
+    box-shadow: var(--as-raised-shadow);
 
     & + & { margin-inline-start: -0.6rem; }
   }

@@ -18,10 +18,10 @@
         inset-inline-start: 0.1rem;
         width: 0.9rem;
         height: 0.9rem;
-        border: 1px solid var(--as-fill-line);
+        border: 1px solid var(--as-filled-border-color);
         border-radius: 50%;
-        background: var(--as-fill);
-        box-shadow: var(--as-raise-fill);
+        background: var(--as-filled-background);
+        box-shadow: var(--as-raised-shadow);
       }
       &:not(:last-child)::after {
         content: "";
@@ -29,11 +29,11 @@
         inset-block: 1.5rem -0.1rem;
         inset-inline-start: calc(0.55rem - 1px);
         width: 2px;
-        background: linear-gradient(90deg, var(--as-line) 50%, var(--as-shine) 50%);
+        background: linear-gradient(90deg, var(--as-border-color) 50%, var(--as-highlight-color) 50%);
       }
       &:last-child { padding-bottom: 0; }
       & > * { margin-block: 0; }
-      & > time { display: block; font-size: 0.875rem; color: var(--as-ink-muted); }
+      & > time { display: block; font-size: 0.875rem; color: var(--as-text-color-muted); }
     }
   }
 }

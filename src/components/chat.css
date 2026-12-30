@@ -19,12 +19,12 @@
     & > li > p {
       margin: 0;
       padding: calc(var(--as-space) * 0.55) var(--as-space);
-      border: 1px solid var(--as-line);
+      border: 1px solid var(--as-border-color);
       border-radius: calc(var(--as-radius) * 1.5);
       border-end-start-radius: calc(var(--as-radius) * 0.3);
       overflow-wrap: anywhere;
-      background: var(--as-face);
-      box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
+      background: var(--as-raised-background);
+      box-shadow: var(--as-raised-shadow);
     }
     /* An optional picture sits beside the first bubble. */
     & > li:has(> :first-child:not(p, small)) { padding-inline-start: 3.1rem; }
@@ -34,13 +34,13 @@
       align-self: flex-end;
       align-items: flex-end;
       & > p {
-        border-color: var(--as-fill-line);
+        border-color: var(--as-filled-border-color);
         border-end-start-radius: calc(var(--as-radius) * 1.5);
         border-end-end-radius: calc(var(--as-radius) * 0.3);
-        color: var(--as-on-primary);
-        text-shadow: var(--as-on-primary-shadow);
-        background: var(--as-fill);
-        box-shadow: var(--as-raise-fill);
+        color: var(--as-filled-text-color);
+        text-shadow: var(--as-filled-text-shadow);
+        background: var(--as-filled-background);
+        box-shadow: var(--as-raised-shadow);
         & a { color: inherit; }
       }
     }

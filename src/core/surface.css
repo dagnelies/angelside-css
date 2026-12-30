@@ -2,11 +2,11 @@
 @layer angelside.base {
   .raised, .sunk { padding: var(--as-space); border-radius: var(--as-radius); }
   .raised {
-    border: 1px solid var(--as-line);
-    background: var(--as-face);
-    box-shadow: var(--as-raise-2);
+    border: 1px solid var(--as-border-color);
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
   }
-  .sunk { background: var(--as-well); box-shadow: var(--as-sink); }
+  .sunk { background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
 
   :where(article, .card, dialog) {
     --as-pad: calc(var(--as-space) * 1.5);
@@ -19,7 +19,7 @@
       gap: calc(var(--as-space) * 0.5) var(--as-space);
       margin: 0 calc(var(--as-pad) * -1) var(--as-pad);
       padding: calc(var(--as-pad) * 0.6) var(--as-pad);
-      border-bottom: 1px solid var(--as-line);
+      border-bottom: 1px solid var(--as-border-color);
     }
     & > header > * { margin: 0; }
     & > :where(header):first-child { margin-top: calc(var(--as-pad) * -1); }
@@ -27,15 +27,15 @@
       justify-content: flex-end;
       margin: var(--as-pad) calc(var(--as-pad) * -1) calc(var(--as-pad) * -1);
       border: 0;
-      border-top: 1px solid var(--as-line);
+      border-top: 1px solid var(--as-border-color);
       border-radius: 0 0 calc(var(--as-radius) * 1.25) calc(var(--as-radius) * 1.25);
-      background: color-mix(in oklab, var(--as-well) 45%, transparent);
+      background: color-mix(in oklab, var(--as-sunk-background) 45%, transparent);
     }
   }
 }
 
 @layer angelside.utilities {
-  .muted { color: var(--as-ink-muted); }
+  .muted { color: var(--as-text-color-muted); }
   .visually-hidden:not(:focus, :active) {
     position: absolute;
     width: 1px;

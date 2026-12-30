@@ -13,28 +13,28 @@
       margin: 0;
       padding: calc(var(--as-space) * 0.5) calc(var(--as-space) * 1.1);
       font-weight: 600;
-      color: var(--as-ink-muted);
-      background: var(--as-well);
-      box-shadow: inset 0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 3px) calc(var(--as-depth) * -1px) var(--as-shade), 0 1px 0 var(--as-shine);
+      color: var(--as-text-color-muted);
+      background: var(--as-sunk-background);
+      box-shadow: inset 0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 3px) calc(var(--as-depth) * -1px) var(--as-shadow-color), 0 1px 0 var(--as-highlight-color);
       cursor: pointer;
 
       &:first-of-type { border-start-start-radius: var(--as-radius); border-end-start-radius: var(--as-radius); }
       &:last-of-type { border-start-end-radius: var(--as-radius); border-end-end-radius: var(--as-radius); }
-      &:hover { color: var(--as-ink); }
+      &:hover { color: var(--as-text-color); }
 
       /* The raised tile behind the selected label. */
-      &:has(:checked) { color: var(--as-primary-ink); }
+      &:has(:checked) { color: var(--as-primary-text-color); }
       &:has(:checked)::before {
         content: "";
         position: absolute;
         z-index: -1;
         inset: 0.25rem;
-        border: 1px solid var(--as-line);
+        border: 1px solid var(--as-border-color);
         border-radius: calc(var(--as-radius) - 0.2rem);
-        background: var(--as-face);
-        box-shadow: var(--as-raise-1);
+        background: var(--as-raised-background);
+        box-shadow: var(--as-raised-shadow);
       }
-      &:has(:focus-visible)::before { outline: var(--as-focus); }
+      &:has(:focus-visible)::before { outline: var(--as-focus-outline); }
       & > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
     }
 

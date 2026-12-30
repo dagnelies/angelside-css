@@ -3,14 +3,14 @@
   .list {
     padding: 0;
     overflow: clip;
-    border: 1px solid var(--as-line);
+    border: 1px solid var(--as-border-color);
     border-radius: var(--as-radius);
     list-style: none;
-    background: var(--as-face);
-    box-shadow: var(--as-raise-2);
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
 
     & > li { margin: 0; }
-    & > li + li { border-top: 1px solid var(--as-line); }
+    & > li + li { border-top: 1px solid var(--as-border-color); }
     & > li, & > li > a:only-child {
       display: flex;
       align-items: center;
@@ -25,7 +25,7 @@
       text-decoration: none;
       &:hover { background: color-mix(in oklab, var(--as-primary) 6%, transparent); }
       &:focus-visible { outline-offset: -3px; } /* the list clips what is outside */
-      &[aria-current] { background: var(--as-primary-soft); }
+      &[aria-current] { background: var(--as-tinted-background); }
     }
     & :is(li, a) > div { flex: 1; min-width: 0; }
     & :is(li, a) > div > small { display: block; }

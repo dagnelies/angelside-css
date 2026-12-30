@@ -4,14 +4,14 @@
     position: relative;
     display: block;
     padding: calc(var(--as-space) * 1.5 + 3.25rem) calc(var(--as-space) * 1.5) calc(var(--as-space) * 1.5);
-    border: 2px dashed color-mix(in oklab, var(--as-ink) 30%, transparent);
+    border: 2px dashed color-mix(in oklab, var(--as-text-color) 30%, transparent);
     border-radius: var(--as-radius);
-    background: var(--as-well);
-    box-shadow: var(--as-sink);
+    background: var(--as-sunk-background);
+    box-shadow: var(--as-sunk-shadow);
     transition: border-color 0.15s, background-color 0.15s;
 
-    &:hover { border-color: var(--as-primary-ink); background-color: var(--as-primary-soft); }
-    &:has(:focus-visible) { outline: var(--as-focus); outline-offset: 2px; }
+    &:hover { border-color: var(--as-primary-text-color); background-color: var(--as-tinted-background); }
+    &:has(:focus-visible) { outline: var(--as-focus-outline); outline-offset: 2px; }
     &:has(:user-invalid, [aria-invalid="true"]) { border-color: var(--as-danger); }
     &:has(:disabled) { opacity: 0.5; }
 

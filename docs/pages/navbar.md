@@ -25,11 +25,11 @@ Add `popover` and an id to the `<nav>`, and put a button for it right before. Fr
 
 On a wide screen:
 
-<iframe src="demos/navbar.html" title="Navbar on a wide screen" style="width: 100%; height: 9rem; border: 1px solid var(--as-line); border-radius: var(--as-radius)"></iframe>
+<iframe src="demos/navbar.html" title="Navbar on a wide screen" style="width: 100%; height: 9rem; border: 1px solid var(--as-border-color); border-radius: var(--as-radius)"></iframe>
 
 On a phone:
 
-<iframe src="demos/navbar.html" title="Navbar on a phone" style="width: 22rem; height: 20rem; border: 1px solid var(--as-line); border-radius: var(--as-radius)"></iframe>
+<iframe src="demos/navbar.html" title="Navbar on a phone" style="width: 22rem; height: 20rem; border: 1px solid var(--as-border-color); border-radius: var(--as-radius)"></iframe>
 
 ## Submenus
 

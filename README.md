@@ -2,6 +2,8 @@
 
 **Featherlight simplicity.** A small, classless-first CSS framework. Buttons and cards are raised, fields and code are carved in. No JavaScript.
 
+Run `npm install` and `npm run build` once to create `dist/`, then link the stylesheet:
+
 ```html
 <link rel="stylesheet" href="dist/angelside.min.css">
 ```
@@ -39,3 +41,7 @@ npm run build   # dist/ (framework) and site/ (docs and demos)
 ```
 
 Then open `site/index.html`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the project structure and how to add a component.
+
+## Licence
+
+[MIT](LICENSE)

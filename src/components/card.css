@@ -4,12 +4,12 @@
     display: block;
     margin: 0 0 calc(var(--as-space) * 1.25);
     padding: var(--as-pad);
-    border: 1px solid var(--as-line);
+    border: 1px solid var(--as-border-color);
     border-radius: calc(var(--as-radius) * 1.25);
-    color: var(--as-ink);
+    color: var(--as-text-color);
     text-decoration: none;
-    background: var(--as-face);
-    box-shadow: var(--as-raise-2);
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
 
     & > :where(img, video):first-child {
       display: block;
@@ -30,10 +30,10 @@
   }
 
   /* The one to pick, such as the recommended plan. */
-  :where(article, .card).featured { border-color: var(--as-primary); box-shadow: 0 0 0 1px var(--as-primary), var(--as-raise-3); }
+  :where(article, .card).featured { border-color: var(--as-primary); box-shadow: 0 0 0 1px var(--as-primary), var(--as-floating-shadow); }
 
   a.card {
     transition: translate 0.2s, box-shadow 0.2s;
-    &:hover { translate: 0 calc(var(--as-depth) * -3px); border-color: var(--as-primary-line); box-shadow: var(--as-raise-3); }
+    &:hover { translate: 0 calc(var(--as-depth) * -3px); border-color: var(--as-tinted-border-color); box-shadow: var(--as-floating-shadow); }
   }
 }

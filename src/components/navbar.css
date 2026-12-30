@@ -8,7 +8,7 @@
     border: 0;
     font-weight: 500;
     line-height: inherit;
-    color: var(--as-ink-muted);
+    color: var(--as-text-color-muted);
   }
 
   @media (min-width: 48rem) {
@@ -39,11 +39,11 @@
       max-width: none;
       margin: 0;
       padding: calc(var(--as-space) * 0.5);
-      border: 1px solid var(--as-line);
+      border: 1px solid var(--as-border-color);
       border-radius: var(--as-radius);
-      color: var(--as-ink);
-      background: var(--as-face);
-      box-shadow: var(--as-raise-3);
+      color: var(--as-text-color);
+      background: var(--as-raised-background);
+      box-shadow: var(--as-floating-shadow);
       @supports (top: anchor(bottom)) { top: calc(anchor(bottom) + 0.75rem); }
 
       & > ul { flex-flow: column nowrap; align-items: stretch; }

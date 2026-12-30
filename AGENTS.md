@@ -29,6 +29,7 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 - Never select on `role`: it is there for accessibility, not styling. Demos and docs use it only where screen readers need it.
 - Use tokens for colours and shadows, and `calc(var(--as-space) * n)` for gaps. Multiply effects by `--as-depth`; at `0` the design must be flat.
 - Every custom property starts with `--as-`, private ones included, so that none clash with the user's own.
+- Name derived tokens after what they are for, ending in the CSS property: `--as-raised-shadow`, `--as-border-color`. The look is `raised`, `floating`, `sunk`, `filled` (primary colour) or `tinted` (pale primary colour).
 - New public properties are a last resort. Derive with `color-mix()`, `calc()` or relative colours instead.
 - Components depend on the core, never on each other: each must work with only `core.css` loaded. Only `navbar.css` builds on others: nav, menu and button.
 - Put rules in the existing layers: `angelside.tokens`, `angelside.base`, `angelside.components`, `angelside.utilities`.

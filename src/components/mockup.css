@@ -11,13 +11,13 @@
     border: 0.55rem solid #1b2023; /* hardware, so the same in both modes */
     border-radius: 2.75rem;
     font-size: 0.875rem;
-    background: var(--as-paper);
-    box-shadow: 0 0 0 1px #59646a, var(--as-raise-3);
+    background: var(--as-page-background);
+    box-shadow: 0 0 0 1px #59646a, var(--as-floating-shadow);
 
     /* Camera and home bar */
     &::before, &::after { content: ""; position: absolute; z-index: 1; left: 50%; translate: -50%; border-radius: 1rem; }
     &::before { top: 0.6rem; width: 32%; height: 1.4rem; background: #0c0f10; }
-    &::after { bottom: 0.45rem; width: 38%; height: 0.25rem; background: color-mix(in oklab, var(--as-ink) 55%, transparent); }
+    &::after { bottom: 0.45rem; width: 38%; height: 0.25rem; background: color-mix(in oklab, var(--as-text-color) 55%, transparent); }
   }
 
   /* The address comes from data-url. */
@@ -26,10 +26,10 @@
     position: relative;
     padding: calc(var(--as-bar) + var(--as-space)) var(--as-space) var(--as-space);
     overflow: clip;
-    border: 1px solid var(--as-line);
+    border: 1px solid var(--as-border-color);
     border-radius: calc(var(--as-radius) * 1.25);
-    background: var(--as-face) 0 0 / 100% var(--as-bar) no-repeat, var(--as-paper);
-    box-shadow: var(--as-raise-3);
+    background: var(--as-raised-background) 0 0 / 100% var(--as-bar) no-repeat, var(--as-page-background);
+    box-shadow: var(--as-floating-shadow);
 
     &::before {
       content: attr(data-url);
@@ -44,9 +44,9 @@
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
-      color: var(--as-ink-muted);
-      background: var(--as-well);
-      box-shadow: var(--as-sink);
+      color: var(--as-text-color-muted);
+      background: var(--as-sunk-background);
+      box-shadow: var(--as-sunk-shadow);
     }
     &::after {
       content: "";

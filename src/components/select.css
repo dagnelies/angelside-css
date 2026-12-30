@@ -27,11 +27,11 @@
         appearance: base-select;
         margin-block: 0.35rem;
         padding: 0.35rem;
-        border: 1px solid var(--as-line);
+        border: 1px solid var(--as-border-color);
         border-radius: var(--as-radius);
-        color: var(--as-ink);
-        background: var(--as-face);
-        box-shadow: var(--as-raise-3);
+        color: var(--as-text-color);
+        background: var(--as-raised-background);
+        box-shadow: var(--as-floating-shadow);
         opacity: 0;
         translate: 0 -0.5rem;
         transition: opacity 0.15s, translate 0.15s, overlay 0.15s allow-discrete, display 0.15s allow-discrete;
@@ -53,14 +53,14 @@
         font-weight: 500;
         background: none;
         cursor: pointer;
-        &:is(:hover, :focus-visible) { background: var(--as-primary-soft); outline: 0; }
-        &:checked { color: var(--as-primary-ink); }
+        &:is(:hover, :focus-visible) { background: var(--as-tinted-background); outline: 0; }
+        &:checked { color: var(--as-primary-text-color); }
         &:disabled { opacity: 0.5; cursor: not-allowed; }
         &::checkmark { order: 1; margin-inline-start: auto; }
         & small { display: block; font-weight: 400; }
       }
-      & optgroup { padding: 0; font-size: 0.875rem; color: var(--as-ink-muted); }
-      & optgroup option { font-size: 1rem; color: var(--as-ink); }
+      & optgroup { padding: 0; font-size: 0.875rem; color: var(--as-text-color-muted); }
+      & optgroup option { font-size: 1rem; color: var(--as-text-color); }
       & hr { margin: 0.35rem 0; }
     }
   }

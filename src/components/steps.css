@@ -22,10 +22,10 @@
         margin-bottom: var(--as-space);
         border-radius: 50%;
         font-weight: 700;
-        color: var(--as-on-primary);
-        text-shadow: var(--as-on-primary-shadow);
-        background: var(--as-fill);
-        box-shadow: var(--as-raise-fill);
+        color: var(--as-filled-text-color);
+        text-shadow: var(--as-filled-text-shadow);
+        background: var(--as-filled-background);
+        box-shadow: var(--as-raised-shadow);
       }
       &::after {
         content: "";
@@ -33,7 +33,7 @@
         top: calc(1.25rem - 1px);
         inset-inline: 3.25rem 0;
         height: 2px;
-        background: linear-gradient(var(--as-line) 50%, var(--as-shine) 50%);
+        background: linear-gradient(var(--as-border-color) 50%, var(--as-highlight-color) 50%);
       }
     }
   }

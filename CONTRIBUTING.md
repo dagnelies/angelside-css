@@ -11,9 +11,9 @@ Create `src/components/ribbon.css`:
   .ribbon {
     padding: calc(var(--as-space) * 0.5);
     border-radius: var(--as-radius);
-    color: var(--as-on-primary);
-    background: var(--as-fill);
-    box-shadow: var(--as-raise-1);
+    color: var(--as-filled-text-color);
+    background: var(--as-filled-background);
+    box-shadow: var(--as-raised-shadow);
   }
 }
 ```

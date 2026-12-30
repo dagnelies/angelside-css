@@ -8,14 +8,14 @@
     border: 0;
     border-radius: 1rem;
     overflow: hidden;
-    background: var(--as-well);
-    box-shadow: var(--as-sink);
+    background: var(--as-sunk-background);
+    box-shadow: var(--as-sunk-shadow);
   }
   progress::-webkit-progress-bar { background: none; }
-  progress::-webkit-progress-value { border-radius: 1rem; background: var(--as-fill); transition: width 0.3s; }
-  progress::-moz-progress-bar { border-radius: 1rem; background: var(--as-fill); }
+  progress::-webkit-progress-value { border-radius: 1rem; background: var(--as-filled-background); transition: width 0.3s; }
+  progress::-moz-progress-bar { border-radius: 1rem; background: var(--as-filled-background); }
   progress:not([value]) {
-    background: linear-gradient(90deg, transparent, var(--as-primary), transparent) 0 0 / 40% 100% no-repeat, var(--as-well);
+    background: linear-gradient(90deg, transparent, var(--as-primary), transparent) 0 0 / 40% 100% no-repeat, var(--as-sunk-background);
     animation: angelside-slide 2.4s ease-in-out infinite;
     &::-moz-progress-bar { background: none; }
   }
@@ -62,7 +62,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(var(--as-primary) calc(var(--as-value, 0) * 1%), color-mix(in oklab, var(--as-ink) 14%, transparent) 0);
+      background: conic-gradient(var(--as-primary) calc(var(--as-value, 0) * 1%), color-mix(in oklab, var(--as-text-color) 14%, transparent) 0);
       mask: radial-gradient(closest-side, transparent calc(78% - 1px), #000 78%);
     }
   }
@@ -76,7 +76,7 @@
     border-radius: calc(var(--as-radius) * 0.6);
     color: transparent;
     text-shadow: none;
-    background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--as-surface-lit) 70%, transparent) 50%, transparent 70%) 0 0 / 250% 100%, color-mix(in oklab, var(--as-ink) 12%, transparent);
+    background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--as-raised-background-color) 70%, transparent) 50%, transparent 70%) 0 0 / 250% 100%, color-mix(in oklab, var(--as-text-color) 12%, transparent);
     box-shadow: none;
     user-select: none;
     animation: angelside-shimmer 2s linear infinite;

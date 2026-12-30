@@ -2,6 +2,7 @@
   "name": "angelside-css",
   "version": "0.1.0",
   "description": "Featherlight simplicity: a small, classless-first CSS framework.",
+  "license": "MIT",
   "type": "module",
   "style": "dist/angelside.css",
   "exports": {
@@ -14,6 +15,7 @@
   "sideEffects": ["*.css"],
   "scripts": {
     "build": "node build.mjs",
+    "prepack": "npm run build",
     "dev": "node --watch-path=src --watch-path=docs --watch-path=demos build.mjs"
   },
   "devDependencies": {

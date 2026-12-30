@@ -4,12 +4,12 @@
     position: relative;
     margin: 0 0 var(--as-space);
     padding: calc(var(--as-space) * 0.8) var(--as-space) calc(var(--as-space) * 0.8) calc(var(--as-space) * 1.6 + 1.25em);
-    border: 1px solid var(--as-primary-line);
+    border: 1px solid var(--as-tinted-border-color);
     border-radius: var(--as-radius);
-    background: linear-gradient(color-mix(in oklab, var(--as-primary-soft), var(--as-surface-lit) calc(var(--as-depth) * 45%)), var(--as-primary-soft));
-    box-shadow: var(--as-raise-1);
+    background: var(--as-tinted-background);
+    box-shadow: var(--as-raised-shadow);
 
-    & strong { color: var(--as-primary-ink); }
+    & strong { color: var(--as-primary-text-color); }
     & > :last-child { margin-bottom: 0; }
 
     /* The icon is a mask, so that it takes the message colour. The shapes differ too, for those who can't tell the colours apart. */
@@ -20,7 +20,7 @@
       left: var(--as-space);
       width: 1.25em;
       height: 1.25em;
-      background: var(--as-primary-ink);
+      background: var(--as-primary-text-color);
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM12 11v5.5M12 7.5v.01'/%3E%3C/svg%3E") center / contain no-repeat;
     }
     &.success::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM7.5 12.5l3 3 6-6.5'/%3E%3C/svg%3E"); }

@@ -240,25 +240,34 @@ To theme one part, set them in its `style` attribute. When you set them from a s
 
 Angelside lives in cascade layers, so any unlayered rule of yours wins, whatever its specificity. No `!important`.
 
+The end of each token's name is the CSS property it is for.
+
 | Token | Use |
 | --- | --- |
-| `--as-paper` `--as-surface` `--as-surface-lit` `--as-well` | Page, raised surface, its lit top, carved surface |
-| `--as-face` | Gradient of a raised surface, for `background` |
-| `--as-ink` `--as-ink-muted` `--as-line` | Text, secondary text, borders |
-| `--as-primary-ink` `--as-primary-soft` `--as-primary-line` | Primary colour as text, pale background, border |
-| `--as-fill` `--as-on-primary` | Primary gradient, and text on it |
-| `--as-raise-1` `--as-raise-2` `--as-raise-3` `--as-sink` | `box-shadow` for controls, cards, floating things, carved things |
+| `--as-page-background` `--as-raised-background-color` | Page and raised surface, as flat colours |
+| `--as-text-color` `--as-text-color-muted` `--as-border-color` | Text, secondary text, borders |
+| `--as-primary-text-color` `--as-tinted-background` `--as-tinted-border-color` | Primary colour as text on the page, as a pale background, and as the border of that |
+| `--as-filled-text-color` | Text on `--as-filled-background` |
+
+Each kind of surface has one background and one shadow:
+
+| Kind | `background` | `box-shadow` |
+| --- | --- | --- |
+| Raised, such as a card | `--as-raised-background` | `--as-raised-shadow` |
+| Raised, in the primary colour | `--as-filled-background` | `--as-raised-shadow` |
+| Floating above the page, such as a menu | `--as-raised-background` | `--as-floating-shadow` |
+| Carved in, such as a field | `--as-sunk-background` | `--as-sunk-shadow` |
 
 ```css
 .panel {
   padding: calc(var(--as-space) * 1.5);
   border-radius: var(--as-radius);
-  background: var(--as-face);
-  box-shadow: var(--as-raise-2);
+  background: var(--as-raised-background);
+  box-shadow: var(--as-raised-shadow);
 }
 ```
 
-Use `--as-primary-ink`, not `--as-primary`, for coloured text: it stays readable in both modes. For other colours, give both values: `light-dark(#fff4e0, #33260f)`.
+Use `--as-primary-text-color`, not `--as-primary`, for coloured text: it stays readable in both modes. For other colours, give both values: `light-dark(#fff4e0, #33260f)`.
 
 ## Before you finish
 

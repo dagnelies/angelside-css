@@ -3,16 +3,16 @@
   .input-group {
     display: flex;
     align-items: center;
-    border: 1px solid color-mix(in oklab, var(--as-ink) 24%, transparent);
+    border: 1px solid color-mix(in oklab, var(--as-text-color) 24%, transparent);
     border-radius: var(--as-radius);
     font-weight: 400;
-    background-color: light-dark(#fff, var(--as-well));
-    box-shadow: var(--as-sink);
+    background-color: light-dark(#fff, var(--as-sunk-background));
+    box-shadow: var(--as-sunk-shadow);
     transition: border-color 0.15s;
 
     label > & { margin-top: calc(var(--as-space) * 0.35); }
-    &:hover { border-color: color-mix(in oklab, var(--as-ink) 40%, transparent); }
-    &:has(> :is(input, select):focus-visible) { border-color: var(--as-primary-ink); outline: var(--as-focus); }
+    &:hover { border-color: color-mix(in oklab, var(--as-text-color) 40%, transparent); }
+    &:has(> :is(input, select):focus-visible) { border-color: var(--as-primary-text-color); outline: var(--as-focus-outline); }
     &:has(> :is(:user-invalid, [aria-invalid="true"])) { border-color: var(--as-danger); }
 
     & > :is(input, select) {
@@ -28,7 +28,7 @@
     }
     & > select { flex: none; width: auto; }
 
-    & > :is(span, svg) { flex: none; color: var(--as-ink-muted); }
+    & > :is(span, svg) { flex: none; color: var(--as-text-color-muted); }
     & > :is(span, svg):first-child { margin-inline-start: calc(var(--as-space) * 0.8); }
     & > :is(span, svg):last-child { margin-inline-end: calc(var(--as-space) * 0.8); }
     & > svg { width: 1.2em; height: 1.2em; }

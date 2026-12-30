@@ -2,10 +2,10 @@
 @layer angelside.components {
   details {
     interpolate-size: allow-keywords;
-    border: 1px solid var(--as-line);
+    border: 1px solid var(--as-border-color);
     border-radius: var(--as-radius);
-    background: var(--as-face);
-    box-shadow: var(--as-raise-2);
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
 
     &:has(+ details) { margin-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
     & + & { border-top: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
@@ -30,7 +30,7 @@
     font-weight: 600;
     cursor: pointer;
     &::-webkit-details-marker { display: none; }
-    &:hover { color: var(--as-primary-ink); }
+    &:hover { color: var(--as-primary-text-color); }
     &::after {
       content: "";
       flex: none;

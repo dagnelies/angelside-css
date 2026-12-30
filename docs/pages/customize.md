@@ -56,13 +56,15 @@ To do it from a stylesheet, add an empty `data-theme` attribute so that the deri
 
 ## Derived tokens
 
-Use these in your own CSS to stay in tune with the theme.
+Use these in your own CSS to stay in tune with the theme. [Surfaces](surfaces.html) shows which background and shadow belong together.
+
+The end of each name is the CSS property it is for, such as `border-color`.
 
 | Token | Use |
 | --- | --- |
-| `--as-paper` `--as-surface` `--as-surface-lit` `--as-well` | Page, raised surface, its lit top, carved surface |
-| `--as-face` | Gradient of a raised surface, for `background` |
-| `--as-ink` `--as-ink-muted` `--as-line` | Text, secondary text, borders |
-| `--as-primary-ink` `--as-primary-soft` `--as-primary-line` | Primary colour as text, as a pale background, as a border |
-| `--as-fill` `--as-on-primary` | Primary gradient, and text on top of it |
-| `--as-raise-1` `--as-raise-2` `--as-raise-3` `--as-sink` | Shadows for `box-shadow` |
+| `--as-page-background` `--as-raised-background-color` `--as-sunk-background` | Page, raised surface, carved surface, as flat colours |
+| `--as-raised-background` | `--as-raised-background-color` with light on its top edge, for `background` |
+| `--as-text-color` `--as-text-color-muted` `--as-border-color` | Text, secondary text, borders |
+| `--as-primary-text-color` `--as-tinted-background` `--as-tinted-border-color` | Primary colour as text on the page, as a pale background, and as the border of that |
+| `--as-filled-background` `--as-filled-text-color` | Things filled with the primary colour, and text on them |
+| `--as-raised-shadow` `--as-floating-shadow` `--as-sunk-shadow` | `box-shadow` for raised things, things that float above the page, and carved things |

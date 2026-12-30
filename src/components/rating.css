@@ -31,7 +31,7 @@
         scale: 1;
         clip-path: none;
         border-radius: 0;
-        background: color-mix(in oklab, var(--as-ink) 24%, transparent);
+        background: color-mix(in oklab, var(--as-text-color) 24%, transparent);
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.2 6.8 7.4 1-5.4 5.1 1.3 7.4L12 18.200l-6.500 3.600 1.300-7.400L1.400 9.300l7.400-1z'/%3E%3C/svg%3E") center / contain no-repeat;
         forced-color-adjust: none;
         transition: scale 0.15s;
@@ -40,7 +40,7 @@
       &:hover::before { scale: 1.15; }
     }
     /* While hovering, show the rating that a click would give. */
-    &:has(> input:hover) > input::before { background: color-mix(in oklab, var(--as-ink) 24%, transparent); }
+    &:has(> input:hover) > input::before { background: color-mix(in oklab, var(--as-text-color) 24%, transparent); }
     &:has(> input:hover) > input:is(:hover, :has(~ :hover))::before { background: var(--as-warning); }
   }
 }

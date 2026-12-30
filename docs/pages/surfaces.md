@@ -25,31 +25,41 @@ They nest well:
 The page is plain, with a slight tint of the primary colour. To change it, set your own background:
 
 ```css
-body { background: var(--as-surface); }
+body { background: var(--as-raised-background-color); }
 ```
 
-A picture works too. This site shows a sky, under a veil of `--as-paper` that keeps the text readable:
+A picture works too. This site shows a sky, under a veil of `--as-page-background` that keeps the text readable:
 
 ```css
 body {
   background:
-    linear-gradient(color-mix(in oklab, var(--as-paper) 50%, transparent) 0 0),
+    linear-gradient(color-mix(in oklab, var(--as-page-background) 50%, transparent) 0 0),
     url("sky.webp") center / cover fixed;
 }
 ```
 
 ## In your own CSS
 
+Each kind of surface has one background and one shadow:
+
+| Kind | `background` | `box-shadow` |
+| --- | --- | --- |
+| Raised, such as a card | `--as-raised-background` | `--as-raised-shadow` |
+| Raised, in the primary colour | `--as-filled-background` | `--as-raised-shadow` |
+| Floating above the page, such as a menu | `--as-raised-background` | `--as-floating-shadow` |
+| Carved in, such as a field | `--as-sunk-background` | `--as-sunk-shadow` |
+
+Text on `--as-filled-background` takes `--as-filled-text-color`.
+
 ```css
 .panel {
-  background: var(--as-face);
-  box-shadow: var(--as-raise-2);
+  background: var(--as-raised-background);
+  box-shadow: var(--as-raised-shadow);
 }
 
 .slot {
-  background: var(--as-well);
-  box-shadow: var(--as-sink);
+  background: var(--as-sunk-background);
+  box-shadow: var(--as-sunk-shadow);
 }
 ```
 
-`--as-raise-1` suits small controls, `--as-raise-2` cards, and `--as-raise-3` things that float above the page.

@@ -6,15 +6,15 @@
     justify-content: center;
     gap: 0.5em;
     padding: calc(var(--as-space) * 0.55) calc(var(--as-space) * 1.1);
-    border: 1px solid var(--as-fill-line);
+    border: 1px solid var(--as-filled-border-color);
     border-radius: var(--as-radius);
     font-weight: 600;
     line-height: 1.5;
     text-decoration: none;
-    color: var(--as-on-primary);
-    text-shadow: var(--as-on-primary-shadow);
-    background: var(--as-fill);
-    box-shadow: var(--as-raise-fill);
+    color: var(--as-filled-text-color);
+    text-shadow: var(--as-filled-text-shadow);
+    background: var(--as-filled-background);
+    box-shadow: var(--as-raised-shadow);
     cursor: pointer;
     user-select: none;
     transition: filter 0.15s, box-shadow 0.15s, translate 0.15s;
@@ -29,33 +29,33 @@
 
   /* Neutral stays close to the page, light or dark. Before .soft and .ghost, so that they still win. */
   :where(.neutral):where(button, input, .button) {
-    --as-tone: light-dark(color-mix(in oklab, var(--as-paper), var(--as-ink) 11%), color-mix(in oklab, var(--as-paper), var(--as-ink) 27%));
-    border-color: var(--as-line);
-    color: var(--as-ink);
+    --as-neutral-background: light-dark(color-mix(in oklab, var(--as-page-background), var(--as-text-color) 11%), color-mix(in oklab, var(--as-page-background), var(--as-text-color) 27%));
+    border-color: var(--as-border-color);
+    color: var(--as-text-color);
     text-shadow: none;
-    background: linear-gradient(var(--as-tone), color-mix(in oklab, var(--as-tone), #000 calc(var(--as-depth) * 6%)));
-    box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
+    background: linear-gradient(var(--as-neutral-background), color-mix(in oklab, var(--as-neutral-background), #000 calc(var(--as-depth) * 6%)));
+    box-shadow: var(--as-raised-shadow);
   }
 
   /* Secondary: same shape in the surface material. Reset buttons get it for free. */
   :where(.soft, [type="reset"]):where(button, input, .button) {
-    border-color: var(--as-line);
-    color: var(--as-primary-ink);
+    border-color: var(--as-border-color);
+    color: var(--as-primary-text-color);
     text-shadow: none;
-    background: var(--as-face);
-    box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
-    &:active, &[aria-pressed="true"] { background: var(--as-well); box-shadow: var(--as-sink); }
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
+    &:active, &[aria-pressed="true"] { background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
   }
 
   /* Tertiary: no material until hovered. */
   :where(.ghost):where(button, input, .button) {
     border-color: transparent;
-    color: var(--as-primary-ink);
+    color: var(--as-primary-text-color);
     text-shadow: none;
     background: none;
     box-shadow: none;
-    &:hover { background: color-mix(in oklab, var(--as-primary-ink) 11%, transparent); }
-    &:active, &[aria-pressed="true"] { background: var(--as-well); box-shadow: var(--as-sink); }
+    &:hover { background: color-mix(in oklab, var(--as-primary-text-color) 11%, transparent); }
+    &:active, &[aria-pressed="true"] { background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
   }
 
   :where(.small):where(button, input, .button) { padding: calc(var(--as-space) * 0.25) calc(var(--as-space) * 0.7); font-size: 0.875rem; border-radius: calc(var(--as-radius) * 0.75); }
