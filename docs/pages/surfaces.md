@@ -22,10 +22,20 @@ They nest well:
 
 ## Page background
 
-The page has a repeating pattern of gentle waves. It fades with `--as-depth`. For a plain page, set your own background:
+The page is plain, with a slight tint of the primary colour. To change it, set your own background:
 
 ```css
-body { background: var(--as-paper); }
+body { background: var(--as-surface); }
+```
+
+A picture works too. This site shows a sky, under a veil of `--as-paper` that keeps the text readable:
+
+```css
+body {
+  background:
+    linear-gradient(color-mix(in oklab, var(--as-paper) 50%, transparent) 0 0),
+    url("sky.webp") center / cover fixed;
+}
 ```
 
 ## In your own CSS

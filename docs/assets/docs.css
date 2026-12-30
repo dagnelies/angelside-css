@@ -13,6 +13,21 @@
   --code-token-string-expression: #ff9e8a;
   --code-token-link: var(--as-primary-ink);
 }
+/* The sky behind every page. Only the picture in use is downloaded. */
+:root { --sky: url("backgrounds/day-sky-1080p.webp"); }
+@media (prefers-color-scheme: dark) { :root { --sky: url("backgrounds/night-sky-1080p.webp"); } }
+:root:has([name="theme"][value="light"]:checked) { --sky: url("backgrounds/day-sky-1080p.webp"); }
+:root:has([name="theme"][value="dark"]:checked) { --sky: url("backgrounds/night-sky-1080p.webp"); }
+/* A fixed layer rather than background-attachment, which phones ignore or scroll badly. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  /* A veil of page colour keeps text readable over clouds, stars and moon. */
+  background: linear-gradient(color-mix(in oklab, var(--as-paper) var(--veil), transparent) 0 0), var(--sky) center / cover;
+  --veil: 50%;
+}
 body { --as-width: 86rem; display: flex; flex-direction: column; }
 body > main { flex: 1; }
 body > header img { margin-inline-end: 0.3rem; }
@@ -125,6 +140,7 @@ nav[aria-label="Documentation"] {
 
 /* All components on one page */
 .gallery > section[id] { margin-top: calc(var(--as-space) * 4); }
+.toc a { color: var(--as-ink); } /* muted is too faint across the moon */
 .docs-links { font-size: 0.875rem; color: var(--as-ink-muted); }
 
 /* Templates: the page itself, scaled down, is the picture. */
