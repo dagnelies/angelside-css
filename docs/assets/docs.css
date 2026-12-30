@@ -92,6 +92,7 @@ nav[aria-label="Documentation"] {
 .toc h2 { margin-top: 0; }
 :is(.demo, .code, .note) + :is(h2, h3) { margin-top: 2.5rem; }
 .pager { margin-top: 4rem; }
+.pager > [rel="next"] { margin-inline-start: auto; }
 
 .code { position: relative; margin-bottom: var(--as-space); border-radius: var(--as-radius); background: none; }
 .code pre { margin: 0; border: 1px solid var(--as-line); background: var(--code-background); }

@@ -114,12 +114,13 @@ function write(slug, title, content) {
 
 pages.forEach(({ slug, source, parts, title }, i) => {
   const toc = parts.filter((s) => s.level === "h2");
-  const link = (page, label) => page ? `<a class="card" href="${page.slug}.html"><small>${label}</small><br><strong>${page.title}</strong></a>` : "";
+  const link = (page, rel, text) => page ? `<a class="button soft" rel="${rel}" href="${page.slug}.html">${text}</a>` : "";
+  const [prev, next] = [pages[i - 1], pages[i + 1]];
   write(slug, `${title} · Angelside`, `<main class="sidebar">
 <aside class="site-nav">${navigation(slug, "sidebar")}</aside>
 <div class="doc">
 <div>${fill(md.render(source), shared)}
-<nav class="cols-1-2-2 pager" aria-label="Next and previous page">${link(pages[i - 1], "Previous")}${link(pages[i + 1], "Next")}</nav></div>
+<nav class="row pager" aria-label="Previous and next page">${link(prev, "prev", `<span aria-hidden="true">←</span> ${prev?.title}`)}${link(next, "next", `${next?.title} <span aria-hidden="true">→</span>`)}</nav></div>
 <aside class="toc">${toc.length > 1 ? `<nav aria-label="On this page"><h2>On this page</h2><ul>${toc.map((s) => `<li><a href="${s.url}">${escape(s.title)}</a></li>`).join("")}</ul></nav>` : ""}</aside>
 </div></main>`);
 });
