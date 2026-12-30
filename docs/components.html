@@ -2,18 +2,13 @@
   <aside class="site-nav">
     <nav aria-label="On this page">
       <ul>
-        <li><a href="#text">Text</a></li>
-        <li><a href="#surfaces">Surfaces</a></li>
-        <li><a href="#buttons">Buttons</a></li>
-        <li><a href="#forms">Forms</a></li>
-        <li><a href="#cards">Cards</a></li>
-        <li><a href="#content">Content</a></li>
-        <li><a href="#data">Data</a></li>
-        <li><a href="#lists">Lists and loading</a></li>
+        <li><a href="#foundation">Foundation</a></li>
+        <li><a href="#buttons-and-forms">Buttons and forms</a></li>
         <li><a href="#navigation">Navigation</a></li>
         <li><a href="#overlays">Overlays</a></li>
-        <li><a href="#messages">Messages</a></li>
-        <li><a href="#landing">Landing page</a></li>
+        <li><a href="#content">Content</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#landing-page">Landing page</a></li>
       </ul>
     </nav>
   </aside>
@@ -23,21 +18,22 @@
       <h1 class="reveal now">All components</h1>
       <p class="reveal now" style="--as-delay: 0.1s">Everything in Angelside on one page, to compare at a glance.</p>
       <div class="row reveal now" style="--as-delay: 0.2s">
-        <a class="button large" href="#buttons">Start looking</a>
+        <a class="button large" href="#foundation">Start looking</a>
         <a class="button soft large" href="getting-started.html">Read the docs</a>
       </div>
     </section>
 
-    <section id="text">
-      <h2>Text</h2>
-      <!-- docs: typography -->
+    <article id="foundation">
+      <header><h2>Foundation</h2></header>
+
+      <!-- component: typography -->
       <div class="cols-1-2">
         <div>
           <hgroup>
-            <h3>Field notes</h3>
+            <h4>Field notes</h4>
             <p>What we learned on the north slope</p>
           </hgroup>
-          <p>A <a href="#text">link</a>, <strong>strong</strong> and <em>emphasised</em> text, <mark>a highlight</mark>, <code>inline code</code>, <small>small print</small>, and <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+          <p>A <a href="#foundation">link</a>, <strong>strong</strong> and <em>emphasised</em> text, <mark>a highlight</mark>, <code>inline code</code>, <small>small print</small>, and <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
           <blockquote>
             <p>The shadow does half of the work.</p>
             <footer>A stone carver, probably</footer>
@@ -45,7 +41,6 @@
           <pre><code>npm run build</code></pre>
         </div>
         <div>
-          <h4>Lists</h4>
           <ul><li>Raised</li><li>Carved</li></ul>
           <ol><li>Sketch</li><li>Model</li></ol>
           <ul class="checks"><li>Included</li><li>Also included</li></ul>
@@ -55,33 +50,36 @@
       <hr>
       <p class="muted">A plain divider above, a labelled one below.</p>
       <div class="divider">or</div>
-    </section>
 
-    <section id="surfaces">
-      <h2>Surfaces</h2>
-      <!-- docs: surfaces -->
+      <!-- component: surfaces -->
       <div class="cols-1-2">
         <div class="raised">Raised</div>
         <div class="sunk">Sunk</div>
       </div>
-    </section>
 
-    <section id="buttons">
-      <h2>Buttons</h2>
-      <!-- docs: button colors tooltip -->
+      <!-- component: colors -->
       <div class="row">
-        <button>Primary</button>
+        <button>Default</button>
         <button class="success">Success</button>
         <button class="warning">Warning</button>
         <button class="danger">Danger</button>
         <button class="info">Info</button>
         <button class="neutral">Neutral</button>
       </div>
+
+      <!-- docs: Foundation -->
+    </article>
+
+    <article id="buttons-and-forms">
+      <header><h2>Buttons and forms</h2></header>
+
+      <!-- component: button -->
       <div class="row">
+        <button>Primary</button>
         <button class="soft">Soft</button>
         <button class="soft danger">Soft danger</button>
         <button class="ghost">Ghost</button>
-        <a class="button" href="#buttons">Link</a>
+        <a class="button" href="#buttons-and-forms">Link</a>
       </div>
       <div class="row">
         <button class="small">Small</button>
@@ -92,18 +90,14 @@
         <button disabled>Disabled</button>
         <button aria-busy="true">Saving</button>
         <button class="soft" aria-pressed="true">Pressed</button>
-        <button class="soft" data-tooltip="Last saved at 14:02">Tooltip</button>
       </div>
       <div class="group">
         <button class="soft" aria-pressed="true">Left</button>
         <button class="soft">Centre</button>
         <button class="soft">Right</button>
       </div>
-    </section>
 
-    <section id="forms">
-      <h2>Forms</h2>
-      <!-- docs: form -->
+      <!-- component: form -->
       <form class="cols-1-2" onsubmit="return false">
         <div>
           <label>Name <input type="text" placeholder="Ada Lovelace"></label>
@@ -132,10 +126,10 @@
           </div>
         </div>
       </form>
-      <h3>Select, input group, chips, rating, dropzone</h3>
-      <!-- docs: select input-group chips rating dropzone -->
+
       <div class="cols-1-2">
         <div>
+          <!-- component: select -->
           <label>Plan
             <select>
               <button><selectedcontent></selectedcontent></button>
@@ -144,9 +138,15 @@
               <option value="company"><span aria-hidden="true">🌳</span> <span>Company <small>No limits</small></span></option>
             </select>
           </label>
+        </div>
+        <div>
+          <!-- component: input-group -->
           <label>Price
-              <span class="input-group"><span>€</span><input type="number" value="49"><span>per month</span></span>
-            </label>
+            <span class="input-group"><span>€</span><input type="number" value="49"><span>per month</span></span>
+          </label>
+        </div>
+        <div>
+          <!-- component: chips -->
           <fieldset class="chips">
             <legend>Toppings</legend>
             <label><input type="checkbox" checked> Basil</label>
@@ -154,6 +154,9 @@
             <label><input type="checkbox" checked> Capers</label>
             <label><input type="checkbox" disabled> Truffle</label>
           </fieldset>
+        </div>
+        <div>
+          <!-- component: rating -->
           <fieldset class="rating">
             <legend>How was your stay?</legend>
             <input type="radio" name="stay" value="1" aria-label="1 star">
@@ -163,48 +166,161 @@
             <input type="radio" name="stay" value="5" aria-label="5 stars">
           </fieldset>
         </div>
+      </div>
+
+      <!-- component: dropzone -->
+      <label class="dropzone">
+        <strong>or drop your receipts here</strong>
+        <small>PDF or image, up to 20 MB each</small>
+        <input type="file" multiple>
+      </label>
+
+      <!-- docs: Buttons and forms -->
+    </article>
+
+    <article id="navigation">
+      <header><h2>Navigation</h2></header>
+
+      <!-- component: nav -->
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#navigation">Home</a></li>
+          <li><a href="#navigation">Projects</a></li>
+          <li aria-current="page">Angelside</li>
+        </ol>
+      </nav>
+      <nav aria-label="Shop">
+        <ul>
+          <li><a href="#navigation" aria-current="page">Overview</a></li>
+          <li><a href="#navigation">Products</a></li>
+          <li><a href="#navigation">Orders</a></li>
+        </ul>
+      </nav>
+      <nav class="pagination" aria-label="Pages">
+        <ul>
+          <li><a href="#navigation">1</a></li>
+          <li><a href="#navigation" aria-current="page">2</a></li>
+          <li><a href="#navigation">3</a></li>
+          <li><a href="#navigation">Next</a></li>
+        </ul>
+      </nav>
+
+      <!-- component: navbar -->
+      <iframe src="demos/navbar.html" title="Navbar" style="width: 100%; height: 9rem; border: 1px solid var(--as-border-color); border-radius: var(--as-radius)"></iframe>
+
+      <!-- component: tabs -->
+      <div class="tabs">
+        <label><input type="radio" name="product" checked> Overview</label>
+        <label><input type="radio" name="product"> Details</label>
+        <label><input type="radio" name="product"> Reviews</label>
+        <section>A folding desk made of ash.</section>
+        <section>120 × 60 cm, 18 kg.</section>
+        <section>Four stars from 212 people.</section>
+      </div>
+
+      <!-- component: stepper -->
+      <ol class="stepper">
+        <li><a href="#navigation">Basket</a></li>
+        <li><a href="#navigation">Address</a></li>
+        <li aria-current="step">Payment</li>
+        <li>Review</li>
+      </ol>
+
+      <!-- docs: Navigation -->
+    </article>
+
+    <article id="overlays">
+      <header><h2>Overlays</h2></header>
+
+      <div class="cols-1-2">
         <div>
-          <label class="dropzone">
-            <strong>or drop your receipts here</strong>
-            <small>PDF or image, up to 20 MB each</small>
-            <input type="file" multiple>
-          </label>
+          <!-- component: dialog -->
+          <div class="row">
+            <button command="show-modal" commandfor="confirm">Dialog</button>
+            <button class="soft" command="show-modal" commandfor="drawer">Drawer</button>
+          </div>
+          <dialog id="confirm" closedby="any" aria-labelledby="confirm-title">
+            <header><h3 id="confirm-title">Delete this project?</h3></header>
+            <p>Its files are removed for everyone. This can't be undone.</p>
+            <form method="dialog" class="row">
+              <button class="danger">Delete project</button>
+              <button class="soft">Keep it</button>
+            </form>
+          </dialog>
+          <dialog id="drawer" class="drawer" closedby="any" aria-label="Mailbox">
+            <nav aria-label="Mailbox">
+              <ul>
+                <li><a href="#overlays" aria-current="page">Inbox</a></li>
+                <li><a href="#overlays">Archive</a></li>
+              </ul>
+            </nav>
+            <form method="dialog"><button class="soft">Close</button></form>
+          </dialog>
+        </div>
+        <div>
+          <!-- component: menu -->
+          <div class="row">
+            <button class="soft" popovertarget="actions">Menu</button>
+            <button class="ghost" popovertarget="billing">Popover</button>
+          </div>
+          <menu popover id="actions">
+            <li><button>Rename <kbd>F2</kbd></button></li>
+            <li><button>Duplicate</button></li>
+            <li><hr></li>
+            <li><button class="danger">Delete</button></li>
+          </menu>
+          <div popover id="billing">
+            <strong>Billing period</strong>
+            <p>Runs from the first to the last day of the month.</p>
+          </div>
+        </div>
+        <div>
+          <!-- component: tooltip -->
+          <button class="soft" data-tooltip="Last saved at 14:02">Hover or focus</button>
+        </div>
+        <div>
+          <!-- component: toast -->
+          <button class="soft" onclick="toasts.append(saved.content.cloneNode(true))">Show a toast</button>
+          <template id="saved"><p class="success"><strong>Saved.</strong> Your changes are live.</p></template>
+          <div class="toasts" id="toasts" role="status"></div>
         </div>
       </div>
-      <h3>Automatic columns</h3>
-      <!-- docs: layout -->
-      <div class="cols-auto">
-        <label>Street <input type="text"></label>
-        <label>Postcode <input type="text"></label>
-        <label>City <input type="text"></label>
-      </div>
-    </section>
 
-    <section id="cards">
-      <h2>Cards</h2>
-      <!-- docs: card -->
+      <!-- docs: Overlays -->
+    </article>
+
+    <article id="content">
+      <header><h2>Content</h2></header>
+
+      <!-- component: card -->
       <div class="cols-1-2-3">
         <article>
-          <header><h3>Solo</h3></header>
+          <header><h4>Solo</h4></header>
           <p>For one person, with one project.</p>
           <footer><button class="soft">Choose Solo</button></footer>
         </article>
         <article class="featured">
-          <header><h3>Team</h3> <span class="badge">Popular</span></header>
+          <header><h4>Team</h4> <span class="badge">Popular</span></header>
           <p>Up to ten people, with shared projects.</p>
           <footer><button>Choose Team</button></footer>
         </article>
-        <a class="card" href="#cards">
-          <h3>A card link</h3>
+        <a class="card" href="#content">
+          <h4>A card link</h4>
           <p class="muted">The whole card is a link and lifts on hover.</p>
         </a>
       </div>
-    </section>
 
-    <section id="content">
-      <h2>Content</h2>
-      <h3>Carousel</h3>
-      <!-- docs: carousel -->
+      <!-- component: details -->
+      <details name="faq" open>
+        <summary>Can I return an item?</summary>
+        <p>Yes, within 30 days.</p>
+      </details>
+      <details name="faq">
+        <summary>Do you repair things?</summary>
+        <p>Yes, for as long as we can find the parts.</p>
+      </details>
+
+      <!-- component: carousel -->
       <div class="carousel" style="--as-slide: 14rem" role="region" aria-label="Desks">
         <article><h4>Ash</h4><p>€ 640</p></article>
         <article><h4>Oak</h4><p>€ 720</p></article>
@@ -212,8 +328,8 @@
         <article><h4>Cherry</h4><p>€ 810</p></article>
         <article><h4>Beech</h4><p>€ 590</p></article>
       </div>
-      <h3>Chat</h3>
-      <!-- docs: chat -->
+
+      <!-- component: chat -->
       <ol class="chat">
         <li>
           <span class="avatar info">GH</span>
@@ -230,11 +346,45 @@
           <p aria-busy="true">Typing</p>
         </li>
       </ol>
-    </section>
 
-    <section id="data">
-      <h2>Data</h2>
-      <!-- docs: table progress badge avatar -->
+      <!-- component: note -->
+      <p class="note">Drafts are saved automatically.</p>
+      <p class="note info"><strong>New.</strong> You can now export to CSV.</p>
+      <p class="note success"><strong>Payment received.</strong> Thank you.</p>
+      <p class="note warning"><strong>Your card expires soon.</strong> Update it before June.</p>
+      <p class="note danger"><strong>Upload failed.</strong> The file is larger than 20 MB.</p>
+
+      <!-- component: badge -->
+      <div class="row">
+        <span class="badge">Default</span>
+        <span class="badge success">Paid</span>
+        <span class="badge warning">Pending</span>
+        <span class="badge danger">Failed</span>
+        <span class="badge info">New</span>
+        <span class="badge neutral">Draft</span>
+      </div>
+
+      <div class="cols-1-2">
+        <div>
+          <!-- component: avatar -->
+          <span class="avatar">AL</span>
+          <span class="avatar info">GH</span>
+          <span class="avatar warning">KJ</span>
+          <span class="avatar neutral">+4</span>
+        </div>
+        <div>
+          <!-- component: icon -->
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+        </div>
+      </div>
+
+      <!-- docs: Content -->
+    </article>
+
+    <article id="data">
+      <header><h2>Data</h2></header>
+
+      <!-- component: table -->
       <figure>
         <table>
           <thead><tr><th>Invoice</th><th>Customer</th><th>Status</th><th>Amount</th></tr></thead>
@@ -247,51 +397,24 @@
         </table>
         <figcaption>Invoices for March</figcaption>
       </figure>
-      <div class="cols-1-2">
-        <div>
-          <label>Uploading <progress value="64" max="100"></progress></label>
-          <label>Preparing <progress></progress></label>
-          <p aria-busy="true">Loading orders</p>
-        </div>
-        <div>
-          <label>Memory <meter max="100" low="60" high="85" optimum="20" value="35"></meter></label>
-          <label>Disk <meter max="100" low="60" high="85" optimum="20" value="72"></meter></label>
-          <label>CPU <meter max="100" low="60" high="85" optimum="20" value="94"></meter></label>
-        </div>
-      </div>
-      <div class="row">
-        <span class="badge">Default</span>
-        <span class="badge success">Paid</span>
-        <span class="badge warning">Pending</span>
-        <span class="badge danger">Failed</span>
-        <span class="badge info">New</span>
-        <span class="badge neutral">Draft</span>
-      </div>
-      <div>
-        <span class="avatar">AL</span>
-        <span class="avatar info">GH</span>
-        <span class="avatar warning">KJ</span>
-        <span class="avatar neutral">+4</span>
-      </div>
-    </section>
 
-    <section id="lists">
-      <h2>Lists and loading</h2>
-      <!-- docs: list tree timeline progress -->
+      <!-- component: list -->
+      <ul class="list">
+        <li>
+          <span class="avatar">AL</span>
+          <div><strong>Ada Lovelace</strong> <small>Owner</small></div>
+          <button class="soft small">Edit</button>
+        </li>
+        <li>
+          <span class="avatar info">GH</span>
+          <div><strong>Grace Hopper</strong> <small>Member since March</small></div>
+          <button class="soft small">Edit</button>
+        </li>
+      </ul>
+
       <div class="cols-1-2">
         <div>
-          <ul class="list">
-            <li>
-              <span class="avatar">AL</span>
-              <div><strong>Ada Lovelace</strong> <small>Owner</small></div>
-              <button class="soft small">Edit</button>
-            </li>
-            <li>
-              <span class="avatar info">GH</span>
-              <div><strong>Grace Hopper</strong> <small>Member since March</small></div>
-              <button class="soft small">Edit</button>
-            </li>
-          </ul>
+          <!-- component: tree -->
           <ul class="tree">
             <li>
               <details open>
@@ -301,19 +424,20 @@
                     <details>
                       <summary>📁 components</summary>
                       <ul>
-                        <li>📄 <a href="#">button.css</a></li>
-                        <li>📄 <a href="#">card.css</a></li>
+                        <li>📄 <a href="#data">button.css</a></li>
+                        <li>📄 <a href="#data">card.css</a></li>
                       </ul>
                     </details>
                   </li>
-                  <li>📄 <a href="#" aria-current="page">core.css</a></li>
+                  <li>📄 <a href="#data" aria-current="page">core.css</a></li>
                 </ul>
               </details>
             </li>
-            <li>📄 <a href="#">README.md</a></li>
+            <li>📄 <a href="#data">README.md</a></li>
           </ul>
         </div>
         <div>
+          <!-- component: timeline -->
           <ol class="timeline">
             <li class="success">
               <time datetime="2026-03-14T16:20">Today, 16:20</time>
@@ -329,144 +453,70 @@
               <strong>Order received</strong>
             </li>
           </ol>
-          <div class="row">
-            <div class="ring" style="--as-value: 72" role="progressbar" aria-valuenow="72" aria-label="Storage used">72%</div>
-            <div class="ring success" style="--as-value: 100; --as-size: 3.5rem" role="progressbar" aria-valuenow="100" aria-label="Profile complete">100%</div>
-          </div>
-          <article inert>
-            <h3 class="skeleton">A title of this length</h3>
-            <p class="skeleton">And a paragraph that takes up about two lines on most screens, so that nothing jumps once the real text arrives in its place.</p>
-            <button class="skeleton">Continue</button>
-          </article>
         </div>
       </div>
-    </section>
 
-    <section id="navigation">
-      <h2>Navigation</h2>
-      <!-- docs: nav navbar tabs stepper details -->
-      <nav aria-label="Breadcrumb">
-        <ol>
-          <li><a href="#navigation">Home</a></li>
-          <li><a href="#navigation">Projects</a></li>
-          <li aria-current="page">Angelside</li>
-        </ol>
-      </nav>
-      <br>
-      <nav aria-label="Shop">
-        <ul>
-          <li><a href="#navigation" aria-current="page">Overview</a></li>
-          <li><a href="#navigation">Products</a></li>
-          <li><a href="#navigation">Orders</a></li>
-        </ul>
-      </nav>
-      <br>
-      <nav class="pagination" aria-label="Pages">
-        <ul>
-          <li><a href="#navigation">1</a></li>
-          <li><a href="#navigation" aria-current="page">2</a></li>
-          <li><a href="#navigation">3</a></li>
-          <li><a href="#navigation">Next</a></li>
-        </ul>
-      </nav>
-      <br>
-      <div class="tabs">
-        <label><input type="radio" name="product" checked> Overview</label>
-        <label><input type="radio" name="product"> Details</label>
-        <label><input type="radio" name="product"> Reviews</label>
-        <section>A folding desk made of ash.</section>
-        <section>120 × 60 cm, 18 kg.</section>
-        <section>Four stars from 212 people.</section>
-      </div>
-      <ol class="stepper">
-        <li><a href="#">Basket</a></li>
-        <li><a href="#">Address</a></li>
-        <li aria-current="step">Payment</li>
-        <li>Review</li>
-      </ol>
-      <details name="faq" open>
-        <summary>Can I return an item?</summary>
-        <p>Yes, within 30 days.</p>
-      </details>
-      <details name="faq">
-        <summary>Do you repair things?</summary>
-        <p>Yes, for as long as we can find the parts.</p>
-      </details>
-    </section>
-
-    <section id="overlays">
-      <h2>Overlays</h2>
-      <!-- docs: dialog menu toast -->
-      <div class="row">
-        <button command="show-modal" commandfor="confirm">Dialog</button>
-        <button class="soft" command="show-modal" commandfor="drawer">Drawer</button>
-        <button class="soft" popovertarget="actions">Menu</button>
-        <button class="ghost" popovertarget="billing">Popover</button>
-        <button class="soft" onclick="toasts.append(saved.content.cloneNode(true))">Toast</button>
-      </div>
-      <template id="saved"><p class="success"><strong>Saved.</strong> Your changes are live.</p></template>
-      <div class="toasts" id="toasts" role="status"></div>
-      <menu popover id="actions">
-        <li><button>Rename <kbd>F2</kbd></button></li>
-        <li><button>Duplicate</button></li>
-        <li><hr></li>
-        <li><button class="danger">Delete</button></li>
-      </menu>
-      <div popover id="billing">
-        <strong>Billing period</strong>
-        <p>Runs from the first to the last day of the month.</p>
-      </div>
-      <dialog id="confirm" closedby="any" aria-labelledby="confirm-title">
-        <header><h3 id="confirm-title">Delete this project?</h3></header>
-        <p>Its files are removed for everyone. This can't be undone.</p>
-        <form method="dialog" class="row">
-          <button class="danger">Delete project</button>
-          <button class="soft">Keep it</button>
-        </form>
-      </dialog>
-      <dialog id="drawer" class="drawer" closedby="any" aria-label="Mailbox">
-        <nav aria-label="Mailbox">
-          <ul>
-            <li><a href="#overlays" aria-current="page">Inbox</a></li>
-            <li><a href="#overlays">Archive</a></li>
-          </ul>
-        </nav>
-        <form method="dialog"><button class="soft">Close</button></form>
-      </dialog>
-    </section>
-
-    <section id="messages">
-      <h2>Messages</h2>
-      <!-- docs: note -->
-      <p class="note">Drafts are saved automatically.</p>
-      <p class="note info"><strong>New.</strong> You can now export to CSV.</p>
-      <p class="note success"><strong>Payment received.</strong> Thank you.</p>
-      <p class="note warning"><strong>Your card expires soon.</strong> Update it before June.</p>
-      <p class="note danger"><strong>Upload failed.</strong> The file is larger than 20 MB.</p>
-    </section>
-
-    <section id="landing">
-      <h2>Landing page</h2>
-      <!-- docs: stats cta -->
+      <!-- component: stats -->
       <dl class="stats">
         <div><dt>Teams</dt><dd>4,200</dd></div>
         <div><dt>Receipts filed</dt><dd>1.8 M</dd></div>
         <div><dt>Average setup</dt><dd>9 min</dd></div>
       </dl>
 
-      <h3>Steps</h3>
-      <!-- docs: steps -->
+      <!-- component: progress -->
+      <div class="cols-1-2">
+        <div>
+          <label>Uploading <progress value="64" max="100"></progress></label>
+          <label>Preparing <progress></progress></label>
+          <p aria-busy="true">Loading orders</p>
+          <div class="row">
+            <div class="ring" style="--as-value: 72" role="progressbar" aria-valuenow="72" aria-label="Storage used">72%</div>
+            <div class="ring success" style="--as-value: 100; --as-size: 3.5rem" role="progressbar" aria-valuenow="100" aria-label="Profile complete">100%</div>
+          </div>
+        </div>
+        <div>
+          <label>Memory <meter max="100" low="60" high="85" optimum="20" value="35"></meter></label>
+          <label>Disk <meter max="100" low="60" high="85" optimum="20" value="72"></meter></label>
+          <label>CPU <meter max="100" low="60" high="85" optimum="20" value="94"></meter></label>
+          <article inert>
+            <h4 class="skeleton">A title of this length</h4>
+            <p class="skeleton">And a paragraph that takes up about two lines on most screens, so that nothing jumps once the real text arrives in its place.</p>
+            <button class="skeleton">Continue</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- docs: Data -->
+    </article>
+
+    <article id="landing-page">
+      <header><h2>Landing page</h2></header>
+
+      <!-- component: cta -->
+      <div class="cta">
+        <h2>Ready when you are</h2>
+        <p>One stylesheet, no JavaScript.</p>
+        <div class="row"><a class="button soft large" href="getting-started.html">Get started</a></div>
+      </div>
+
+      <!-- component: steps -->
       <ol class="steps">
         <li><h4>Connect</h4><p>Link the cards you already have.</p></li>
         <li><h4>Set budgets</h4><p>One for each team or project.</p></li>
         <li><h4>Relax</h4><p>Receipts file themselves.</p></li>
       </ol>
 
-      <h3>Mockups</h3>
-      <!-- docs: mockup reveal -->
+      <!-- component: review -->
+      <figure>
+        <span class="stars" style="--as-stars: 4.5" role="img" aria-label="4.5 out of 5 stars"></span>
+        <blockquote>Set up during lunch, used by everyone the same afternoon.</blockquote>
+        <figcaption><span class="avatar">TR</span> <strong>Tomás Reyes</strong> <small>Founder, Alto</small></figcaption>
+      </figure>
+
+      <!-- component: mockup -->
       <div class="split">
-        <div class="phone reveal left" inert>
-          <h3>Good morning</h3>
+        <div class="phone" inert>
+          <h4>Good morning</h4>
           <article>
             <small>Left this month</small>
             <h2>€ 2,140</h2>
@@ -475,33 +525,21 @@
           <label><input type="checkbox" class="switch" checked> Daily summary</label>
           <button>Add receipt</button>
         </div>
-        <div class="browser reveal right" data-url="tidepool.example" inert>
-          <h3>Budgets</h3>
+        <div class="browser" data-url="tidepool.example" inert>
+          <h4>Budgets</h4>
           <label>Travel <progress value="46" max="100"></progress></label>
           <label>Software <progress value="78" max="100"></progress></label>
         </div>
       </div>
 
-      <h3>Features and reviews</h3>
-      <!-- docs: icon review -->
-      <div class="cols-1-2">
-        <article class="reveal">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-          <h3>Fast</h3>
-          <p>Ready before you are.</p>
-        </article>
-        <figure class="reveal">
-          <span class="stars" style="--as-stars: 4.5" role="img" aria-label="4.5 out of 5 stars"></span>
-          <blockquote>Set up during lunch, used by everyone the same afternoon.</blockquote>
-          <figcaption><span class="avatar">TR</span> <strong>Tomás Reyes</strong> <small>Founder, Alto</small></figcaption>
-        </figure>
+      <!-- component: reveal -->
+      <div class="cols-1-2-3">
+        <div class="raised reveal left">From the left</div>
+        <div class="raised reveal zoom">Growing</div>
+        <div class="raised reveal right">From the right</div>
       </div>
 
-      <div class="cta reveal zoom">
-        <h2>That is all of it</h2>
-        <p>One stylesheet, no JavaScript.</p>
-        <div class="row"><a class="button soft large" href="getting-started.html">Get started</a></div>
-      </div>
-    </section>
+      <!-- docs: Landing page -->
+    </article>
   </div>
 </main>

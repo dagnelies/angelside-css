@@ -46,7 +46,7 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 ## Adding or changing a component
 
 1. Edit `src/components/<name>.css`. If it is new, import it in `src/angelside.css`.
-2. Update `docs/pages/<name>.md`. If it is new, add its slug to `NAV` in `build.mjs`, an icon to `docs/icons.mjs`, and an example to `docs/components.html`, with its slug in the `<!-- docs: … -->` comment under the heading, which becomes the links to the docs.
+2. Update `docs/pages/<name>.md`. If it is new, add its slug to `NAV` in `build.mjs`, an icon to `docs/icons.mjs`, and an example to the card of its category in `docs/components.html`, in the order of `NAV`, under a `<!-- component: slug -->` comment, which the build uses to check that none is missing. The links to the docs in the card's footer come from `NAV`.
 3. Update `skills/angelside-css/SKILL.md`, which teaches agents to use the framework, if classes, attributes or public properties changed.
 4. Run `npm run build`.
 

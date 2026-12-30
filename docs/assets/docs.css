@@ -139,7 +139,12 @@ nav[aria-label="Documentation"] {
 }
 
 /* All components on one page */
-.gallery > section[id] { margin-top: calc(var(--as-space) * 4); }
+.gallery > article {
+  margin-top: calc(var(--as-space) * 3);
+  /* An even gap between examples, which have different margins of their own or none. */
+  & > :not(header, footer, hr, .divider, details + details, .note + .note) { margin-top: var(--as-pad); }
+  & > iframe { display: block; }
+}
 .toc a { color: var(--as-text-color); } /* muted is too faint across the moon */
 .docs-links { font-size: 0.875rem; color: var(--as-text-color-muted); }
 

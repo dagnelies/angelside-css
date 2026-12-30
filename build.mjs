@@ -140,22 +140,30 @@ pages.forEach(({ slug, source, parts, title }, i) => {
 
 // The home page marks its code samples with <script type="text/html">…</script>.
 const home = read("docs/home.html").replace(/<script type="text\/(\w+)">([^]*?)<\/script>/g, (_, lang, code) => `<div class="code" data-theme="dark">${highlight(code, lang)}</div>`);
-const { Start, Foundation, ...groups } = NAV;
+const { Start, ...categories } = NAV;
+const { Foundation, ...groups } = categories;
+categories.Foundation = Foundation.filter((slug) => slug !== "layout"); // nothing to look at on the components page
 const components = Object.entries(groups).map(([group, slugs]) =>
   `<h3>${group}</h3>\n<div class="component-list">${slugs.map((slug) =>
     `<a class="card" href="${slug}.html"><span class="icon">${icon(slug)}</span>${bySlug[slug].title}</a>`).join("\n")}</div>`).join("\n");
 write("index", "Angelside CSS · Featherlight simplicity", fill(home, { ...shared, components }));
 
-// <!-- docs: button tooltip --> becomes links to those docs pages.
-const linked = new Set();
-const gallery = read("docs/components.html").replace(/<!-- docs: (.+?) -->/g, (_, slugs) =>
-  `<p class="docs-links">Docs: ${slugs.split(" ").map((slug) => {
-    if (!bySlug[slug]) throw new Error(`components: no docs page "${slug}"`);
-    linked.add(slug);
-    return `<a href="${slug}.html">${bySlug[slug].title}</a>`;
-  }).join(", ")}</p>`);
-const missing = Object.values(groups).flat().filter((slug) => !linked.has(slug));
-if (missing.length) throw new Error(`docs/components.html: no docs link for ${missing.join(", ")}`);
+// The components page has a card per docs category. In it, <!-- component: button --> marks
+// an example, to check that none is missing, and <!-- docs: Overlays --> becomes the footer linking to the docs.
+const shown = [];
+const gallery = read("docs/components.html")
+  .replace(/<!-- component: (.+?) -->/g, (_, slug) => {
+    shown.push(slug);
+    return "";
+  })
+  .replace(/<!-- docs: (.+?) -->/g, (_, category) =>
+    `<footer class="docs-links">Docs: ${categories[category].map((slug) => `<a href="${slug}.html">${bySlug[slug].title}</a>`).join(" ")}</footer>`);
+const expected = Object.values(categories).flat();
+const wrong = expected.findIndex((slug, i) => slug !== shown[i]);
+if (wrong >= 0 || shown.length > expected.length) {
+  const at = wrong >= 0 ? wrong : expected.length;
+  throw new Error(`docs/components.html: expected ${expected[at] ?? "no more components"}, found ${shown[at] ?? "nothing"}. Follow the order of NAV.`);
+}
 write("components", "Components · Angelside", gallery);
 write("templates", "Templates · Angelside", read("docs/templates.html"));
 
