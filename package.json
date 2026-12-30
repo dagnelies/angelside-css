@@ -10,7 +10,7 @@
     "./core.css": "./src/core.css",
     "./components/*": "./src/components/*"
   },
-  "files": ["dist", "src"],
+  "files": ["dist", "src", "skills"],
   "sideEffects": ["*.css"],
   "scripts": {
     "build": "node build.mjs",

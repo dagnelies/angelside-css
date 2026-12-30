@@ -51,6 +51,14 @@ These paths are for a bundler, which finds the package and flattens the imports.
 | `core.css` | Tokens, typography, surfaces, page layout |
 | `components/*.css` | One file per component, named as in the sidebar |
 
+## Use it with a coding agent
+
+The folder `skills/angelside-css` holds a skill that teaches coding agents the elements, classes and tokens. Copy it into the skills folder of your project. For Claude Code, that is `.claude/skills/`:
+
+```shell
+cp -r angelside-css/skills/angelside-css your-project/.claude/skills/
+```
+
 ## How it is organised
 
 - **Elements first.** `<button>`, `<article>`, `<dialog>` and friends need no class.

@@ -27,6 +27,10 @@ Import only what you need:
 @import "angelside-css/components/button.css";
 ```
 
+## Coding agents
+
+`skills/angelside-css/SKILL.md` teaches an agent the framework. Copy the `skills/angelside-css` folder into your project's skills folder, such as `.claude/skills/` for Claude Code.
+
 ## Development
 
 ```shell
