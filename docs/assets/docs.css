@@ -20,9 +20,10 @@ body > header img { margin-inline-end: 0.3rem; }
 
 .search-button kbd { margin-inline-start: 1.5rem; font-weight: 400; }
 .theme { margin: 0; }
-.theme > label { padding: 0.35rem 0.8rem; font-size: 0.8125rem; }
+.theme > label { display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.8rem; font-size: 0.8125rem; }
+.theme svg { width: 1rem; height: 1rem; }
 .menu-button { display: none; }
-.toc h2 { margin: 1.25rem 0 0.4rem 0.75rem; font-size: 0.875rem; letter-spacing: 0; }
+.site-nav h2, .toc h2 { margin: 1.25rem 0 0.4rem 0.75rem; font-size: 0.875rem; letter-spacing: 0; }
 
 /* The accordion lies flat on the sidebar, instead of being raised cards. */
 nav[aria-label="Documentation"] {
@@ -35,7 +36,7 @@ nav[aria-label="Documentation"] {
   & :is(a, summary):focus-visible { outline-offset: -3px; } /* the accordion clips what is outside */
   & svg { flex: none; width: 1.2rem; height: 1.2rem; }
 }
-:is(nav[aria-label="Documentation"], .component-list) svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+:is(nav[aria-label="Documentation"], .component-list, .theme) svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Seven tiles in a row on the full page width, two on phones. */
 .component-list {
@@ -63,7 +64,7 @@ nav[aria-label="Documentation"] {
     box-shadow: calc(var(--as-depth) * 1px) 0 calc(var(--as-depth) * 3px) var(--as-shade), calc(var(--as-depth) * 2px) 0 calc(var(--as-depth) * 8px) var(--as-shade);
   }
   .site-nav nav { position: sticky; top: 4rem; width: 15rem; margin-inline-start: auto; padding: 2rem 1.25rem 2rem 0.25rem; }
-  .doc { padding: 3rem 0 3rem 2.5rem; }
+  .doc, .gallery { padding: 3rem 0 3rem 2.5rem; }
 }
 .site-nav nav, .toc { max-height: calc(100dvh - 4rem); overflow-y: auto; scrollbar-width: thin; }
 .doc { display: grid; gap: 3rem; }
@@ -79,17 +80,14 @@ nav[aria-label="Documentation"] {
   body > header { column-gap: 0.5rem; }
 }
 
-/* Symbols instead of words keep the header on one line on phones. \FE0E asks for text, not emoji. */
+/* Icons without words keep the header on one line on phones. */
 @media (width < 27rem) {
-  .theme > label { padding-inline: 0.6rem; font-size: 0; }
-  .theme > label::after { font-size: 0.9375rem; line-height: 1.3; content: "\25D0\FE0E"; }
-  .theme > label:has([value="light"])::after { content: "\2600\FE0E"; }
-  .theme > label:has([value="dark"])::after { content: "\263E\FE0E"; }
+  .theme > label { gap: 0; padding: 0.45rem 0.6rem; font-size: 0; }
 }
 
 .anchor { text-decoration: none; opacity: 0; }
 :is(h2, h3):hover .anchor, .anchor:focus-visible { opacity: 0.7; }
-.toc h2 { margin-top: 0; }
+.toc h2, .site-nav h2:first-child { margin-top: 0; }
 :is(.demo, .code, .note) + :is(h2, h3) { margin-top: 2.5rem; }
 .pager { margin-top: 4rem; }
 .pager > [rel="next"] { margin-inline-start: auto; }
@@ -114,6 +112,31 @@ nav[aria-label="Documentation"] {
 .demo .preview > :last-child:not(dialog, [popover]) { margin-bottom: 0; }
 .demo .code { margin: 0; }
 .demo pre { border-width: 0; border-radius: 0 0 calc(var(--as-radius) - 1px) calc(var(--as-radius) - 1px); }
+
+/* Blocks: the source is folded into the frame of its preview. */
+.demo > iframe { display: block; width: 100%; border: 0; border-radius: calc(var(--as-radius) - 1px) calc(var(--as-radius) - 1px) 0 0; }
+.demo > details {
+  border-width: 1px 0 0;
+  border-radius: 0 0 calc(var(--as-radius) - 1px) calc(var(--as-radius) - 1px);
+  box-shadow: none;
+  &[open] { padding: 0; }
+  &::details-content { padding: 0; }
+}
+
+/* All components on one page */
+.gallery > section[id] { margin-top: calc(var(--as-space) * 4); }
+
+/* Templates: the page itself, scaled down, is the picture. */
+.template {
+  position: relative;
+  & .browser { aspect-ratio: 4 / 3; margin-bottom: calc(var(--as-space) * 1.25); }
+  & iframe:only-child { position: absolute; width: 250%; max-width: none; height: 250%; scale: 0.4; transform-origin: 0 0; }
+  & h2 > a { color: inherit; text-decoration: none; }
+  & h2 > a::after { content: ""; position: absolute; inset: 0; border-radius: calc(var(--as-radius) * 1.25); } /* the whole card is the link */
+  & h2 > a:focus-visible { outline: 0; }
+  & h2 > a:focus-visible::after { outline: 3px solid var(--as-primary-ink); outline-offset: 2px; }
+  &:hover { border-color: var(--as-primary-line); box-shadow: var(--as-raise-3); }
+}
 
 .playground { align-items: start; }
 .playground label { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.5rem; gap: var(--as-space); align-items: center; }

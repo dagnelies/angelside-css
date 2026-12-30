@@ -20,8 +20,8 @@ src/
   core.css            imports the four core files
   core/               tokens, base, surface, layout
   components/         one file per component
-docs/                 pages in Markdown, template, styles
-demos/                complete example pages
+docs/                 pages in Markdown, blocks, template, styles
+demos/                complete example pages, shown as templates
 skills/               teaches coding agents to use the framework
 build.mjs             writes dist/ and site/
 ```
@@ -46,7 +46,7 @@ Then:
 
 1. Import it in `src/angelside.css`.
 2. Document it in `docs/pages/ribbon.md`. Code blocks marked `html demo` show the result above the source.
-3. Add `ribbon` to the `NAV` list in `build.mjs`, and an icon to `docs/icons.mjs`.
+3. Add `ribbon` to the `NAV` list in `build.mjs`, an icon to `docs/icons.mjs`, and an example to `docs/components.html`.
 4. Mention it in `skills/angelside-css/SKILL.md`.
 5. Run `npm run build` and look at the result in a browser.
 

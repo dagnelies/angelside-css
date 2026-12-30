@@ -17,7 +17,8 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 - `src/core/`: `tokens.css` (public properties, colour classes, derived tokens), `base.css` (reset, typography), `surface.css`, `layout.css`
 - `src/components/`: one file per component, imported by `src/angelside.css`
 - `docs/pages/*.md`: docs, one page per component. `docs/assets/` holds styles and scripts for the docs site only
-- `demos/*.html`: complete example pages
+- `docs/home.html`, `components.html` (every component at a glance), `templates.html`, `blocks.md`: the other pages of the site, also in `MAIN` in `build.mjs`
+- `demos/*.html`: complete example pages, shown on the Templates page
 - `skills/angelside-css/SKILL.md`: written by hand, for agents that build pages with the framework
 - `build.mjs`: the whole build, including the docs navigation (`NAV`)
 
@@ -44,11 +45,11 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 ## Adding or changing a component
 
 1. Edit `src/components/<name>.css`. If it is new, import it in `src/angelside.css`.
-2. Update `docs/pages/<name>.md`. If it is new, add its slug to `NAV` in `build.mjs` and an icon to `docs/icons.mjs`.
+2. Update `docs/pages/<name>.md`. If it is new, add its slug to `NAV` in `build.mjs`, an icon to `docs/icons.mjs`, and an example to `docs/components.html`.
 3. Update `skills/angelside-css/SKILL.md`, which teaches agents to use the framework, if classes, attributes or public properties changed.
 4. Run `npm run build`.
 
-In the docs, a code block marked `html demo` is rendered above its source. Its ids share the page with heading ids, and the build fails on duplicates. Docs use British spelling and short, plain sentences.
+In the docs, a code block marked `html demo` is rendered above its source. Its ids share the page with heading ids, and the build fails on duplicates. In `docs/blocks.md`, `html block` also folds the source away, and `html frame 12rem` renders it in an iframe of that height, for what only works directly in `<body>`. Blocks use the framework's classes only. Docs use British spelling and short, plain sentences.
 
 ## Checking
 

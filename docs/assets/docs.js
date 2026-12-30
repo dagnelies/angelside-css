@@ -22,6 +22,14 @@ for (const block of document.querySelectorAll(".code")) {
   block.append(button);
 }
 
+/* Previews are only for looking: their placeholder links and forms go nowhere */
+for (const type of ["click", "submit"]) {
+  document.addEventListener(type, (event) => {
+    const target = event.target.closest(type === "click" ? '.preview a[href="#"]' : '.preview form:not([method="dialog"])');
+    if (target) event.preventDefault();
+  });
+}
+
 /* Search */
 const dialog = $("#site-search");
 const input = dialog.querySelector("input");

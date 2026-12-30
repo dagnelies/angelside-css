@@ -20,6 +20,9 @@ const NAV = {
   "Landing page": ["cta", "steps", "review", "mockup", "reveal"],
 };
 
+// The navbar: each label and the page it opens.
+const MAIN = { Components: "components", Docs: "getting-started", Blocks: "blocks", Templates: "templates" };
+
 const read = (path) => readFileSync(path, "utf8");
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const slugify = (text) => text.toLowerCase().replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
@@ -40,11 +43,19 @@ const highlight = (code, lang) => shiki.codeToHtml(code.trim(), { lang: lang || 
 
 const md = new MarkdownIt({ html: true, typographer: true });
 
-// ```html demo   renders the snippet above its source
+// ```html demo          renders the snippet above its source
+// ```html block         the same, with the source folded away
+// ```html frame 12rem   a block in an iframe of that height, for what only works directly in <body>
 md.renderer.rules.fence = (tokens, i) => {
-  const [lang, flag] = tokens[i].info.trim().split(/\s+/);
+  const [lang, flag, height] = tokens[i].info.trim().split(/\s+/);
   const code = tokens[i].content;
   const source = `<div class="code" data-theme="dark">${highlight(code, lang)}</div>`;
+  if (flag === "block" || flag === "frame") {
+    const title = tokens.slice(0, i).findLast((token, j) => tokens[j - 1]?.type === "heading_open").content;
+    const page = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>${title}</title><link rel="stylesheet" href="dist/angelside.css"><body>${code}`;
+    const preview = flag === "block" ? `<div class="preview">${code}</div>` : `<iframe title="${escape(title)}" srcdoc="${escape(page)}" style="height: ${height}"></iframe>`;
+    return `<div class="demo">${preview}<details><summary>Code</summary>${source}</details></div>`;
+  }
   return flag === "demo" ? `<div class="demo"><div class="preview">${code}</div>${source}</div>` : source;
 };
 
@@ -104,7 +115,9 @@ const navigation = (current, name) =>
       `<li><a href="${slug}.html"${slug === current ? ' aria-current="page"' : ""}>${icon(slug)}${bySlug[slug].title}</a></li>`).join("")}</ul></details>`).join("")}</nav>`;
 
 function write(slug, title, content) {
-  const html = fill(template, { ...shared, title, content, navigation: navigation(slug, "menu") });
+  const main = `<ul>${Object.entries(MAIN).map(([label, target]) =>
+    `<li><a href="${target}.html"${target === slug ? ' aria-current="page"' : label === "Docs" && bySlug[slug] ? ' aria-current="true"' : ""}>${label}</a></li>`).join("")}</ul>`;
+  const html = fill(template, { ...shared, title, content, main, navigation: navigation(slug, "menu") });
   // Headings and demos share one page, so their ids can clash and silently break a demo.
   const ids = [...html.matchAll(/<[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
   const clash = ids.find((id, i) => ids.indexOf(id) !== i);
@@ -133,8 +146,19 @@ const components = Object.entries(groups).map(([group, slugs]) =>
     `<a class="card" href="${slug}.html"><span class="icon">${icon(slug)}</span>${bySlug[slug].title}</a>`).join("\n")}</div>`).join("\n");
 write("index", "Angelside CSS · Featherlight simplicity", fill(home, { ...shared, components }));
 
+write("components", "Components · Angelside", read("docs/components.html"));
+write("templates", "Templates · Angelside", read("docs/templates.html"));
+
+const blocks = md.parse(read("docs/blocks.md"), {});
+const blockParts = sections(blocks, "blocks");
+const blockLinks = blockParts.slice(1).map(({ level, title, url }) =>
+  level === "h2" ? `</ul><h2>${title}</h2><ul>` : `<li><a href="${url}">${title}</a></li>`).join("").replace("</ul>", "");
+write("blocks", "Blocks · Angelside", `<main class="sidebar">
+<aside class="site-nav"><nav aria-label="On this page">${blockLinks}</ul></nav></aside>
+<div class="gallery">${md.renderer.render(blocks, md.options, {})}</div></main>`);
+
 // A script rather than JSON, so search also works from file://
-const index = pages.flatMap((page) => page.parts.map(({ level, ...entry }) => entry));
+const index = [...pages.flatMap((page) => page.parts), ...blockParts].map(({ level, ...entry }) => entry);
 writeFileSync("site/assets/search-index.js", `window.searchIndex = ${JSON.stringify(index)};`);
 
-console.log(`Built ${pages.length + 1} pages. angelside.min.css is ${size} gzipped.`);
+console.log(`Built ${pages.length + 4} pages. angelside.min.css is ${size} gzipped.`);
