@@ -49,6 +49,39 @@ An image placed first in the card runs to its edges.
 </div>
 ```
 
+## Pricing
+
+A list with `.checks` and a `.featured` card make a pricing table.
+
+```html demo
+<div class="cols-1-2-2">
+  <article>
+    <h3>Solo</h3>
+    <h2>€ 9 <small>a month</small></h2>
+    <ul class="checks"><li>One budget</li><li>Two cards</li></ul>
+    <footer><button class="soft">Choose Solo</button></footer>
+  </article>
+  <article class="featured">
+    <h3>Team</h3>
+    <h2>€ 29 <small>a month</small></h2>
+    <ul class="checks"><li>Unlimited budgets</li><li>Cards for everyone</li></ul>
+    <footer><button>Choose Team</button></footer>
+  </article>
+</div>
+```
+
+## Empty state
+
+`.sunk` and `.hero` together say that there is nothing here yet, and what to do about it.
+
+```html demo
+<div class="sunk hero">
+  <h3>No invoices yet</h3>
+  <p>They appear here once you send the first one.</p>
+  <div class="row"><button>New invoice</button></div>
+</div>
+```
+
 ## Card links
 
 `.card` turns other elements into cards. Links lift on hover. In [columns](layout.html), cards share the same height.

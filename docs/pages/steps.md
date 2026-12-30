@@ -1,6 +1,6 @@
 # Steps
 
-`.steps` on an `<ol>` explains how something works, one step after the other.
+`.steps` on an `<ol>` explains how something works, one step after the other. To show progress through a form, use a [stepper](stepper.html).
 
 ## Usage
 

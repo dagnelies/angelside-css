@@ -12,8 +12,12 @@ process.chdir(import.meta.dirname);
 const NAV = {
   Start: ["getting-started", "customize", "color-modes"],
   Foundation: ["layout", "typography", "surfaces", "colors"],
-  Components: ["button", "form", "card", "table", "nav", "tabs", "details", "dialog", "menu", "note", "badge", "avatar", "progress", "tooltip"],
-  "Landing page": ["mockup", "review", "stats", "steps", "icon", "cta", "reveal"],
+  "Buttons and forms": ["button", "form", "select", "input-group", "chips", "rating", "dropzone"],
+  Navigation: ["nav", "navbar", "tabs", "stepper"],
+  Overlays: ["dialog", "menu", "tooltip", "toast"],
+  Content: ["card", "details", "carousel", "chat", "note", "badge", "avatar", "icon"],
+  Data: ["table", "list", "tree", "timeline", "stats", "progress"],
+  "Landing page": ["cta", "steps", "review", "mockup", "reveal"],
 };
 
 const read = (path) => readFileSync(path, "utf8");
@@ -122,8 +126,10 @@ pages.forEach(({ slug, source, parts, title }, i) => {
 
 // The home page marks its code samples with <script type="text/html">…</script>.
 const home = read("docs/home.html").replace(/<script type="text\/(\w+)">([^]*?)<\/script>/g, (_, lang, code) => `<div class="code" data-theme="dark">${highlight(code, lang)}</div>`);
-const components = [...NAV.Components, ...NAV["Landing page"]].map((slug) =>
-  `<a class="card" href="${slug}.html"><span class="icon">${icon(slug)}</span>${bySlug[slug].title}</a>`).join("\n");
+const { Start, Foundation, ...groups } = NAV;
+const components = Object.entries(groups).map(([group, slugs]) =>
+  `<h3>${group}</h3>\n<div class="component-list">${slugs.map((slug) =>
+    `<a class="card" href="${slug}.html"><span class="icon">${icon(slug)}</span>${bySlug[slug].title}</a>`).join("\n")}</div>`).join("\n");
 write("index", "Angelside CSS · Featherlight simplicity", fill(home, { ...shared, components }));
 
 // A script rather than JSON, so search also works from file://

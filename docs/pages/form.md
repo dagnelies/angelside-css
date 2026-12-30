@@ -60,6 +60,14 @@ Add `.switch` to a checkbox to turn it into a switch.
 <label>Attachment <input type="file"></label>
 ```
 
+## One-time code
+
+An input with `autocomplete="one-time-code"` shows a line under each digit. Phones offer the code from a text message. `--as-digits` sets the number of digits, `6` by default.
+
+```html demo
+<label>Code <input type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="482"></label>
+```
+
 ## Validation
 
 Native validation shows up once someone has used the field. Set `aria-invalid` when your server decides. The `<small>` text of an invalid field turns red, so it can hold the error message.

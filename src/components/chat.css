@@ -1,0 +1,48 @@
+/* <ol class="chat">: each <li> is a message and its <p> the bubble. .sent marks your own. */
+@layer angelside.components {
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--as-space);
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      max-width: 85%;
+      margin: 0;
+    }
+    & > li > p {
+      margin: 0;
+      padding: calc(var(--as-space) * 0.55) var(--as-space);
+      border: 1px solid var(--as-line);
+      border-radius: calc(var(--as-radius) * 1.5);
+      border-end-start-radius: calc(var(--as-radius) * 0.3);
+      overflow-wrap: anywhere;
+      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
+    }
+    /* An optional picture sits beside the first bubble. */
+    & > li:has(> :first-child:not(p, small)) { padding-inline-start: 3.1rem; }
+    & > li > :first-child:not(p, small) { position: absolute; top: 0; inset-inline-start: 0; }
+
+    & > .sent {
+      align-self: flex-end;
+      align-items: flex-end;
+      & > p {
+        border-color: var(--as-fill-line);
+        border-end-start-radius: calc(var(--as-radius) * 1.5);
+        border-end-end-radius: calc(var(--as-radius) * 0.3);
+        color: var(--as-on-primary);
+        text-shadow: var(--as-on-primary-shadow);
+        background: var(--as-fill);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(var(--as-depth) * 0.25)), var(--as-raise-1);
+        & a { color: inherit; }
+      }
+    }
+  }
+}

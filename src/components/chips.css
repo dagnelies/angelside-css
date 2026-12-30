@@ -1,0 +1,44 @@
+/* .chips holds labels with a checkbox or radio each, shown as pills. */
+@layer angelside.components {
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--as-space) * 0.5);
+    margin: 0 0 var(--as-space);
+    padding: 0;
+    border: 0;
+
+    & > legend { margin-bottom: calc(var(--as-space) * 0.5); padding: 0; }
+
+    & > label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      width: auto;
+      margin: 0;
+      padding: calc(var(--as-space) * 0.3) var(--as-space);
+      border: 1px solid var(--as-line);
+      border-radius: 2em;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      box-shadow: inset 0 1px 0 var(--as-shine), var(--as-raise-1);
+      cursor: pointer;
+
+      &:hover { border-color: var(--as-primary-line); }
+      &:has(:checked) {
+        border-color: var(--as-fill-line);
+        color: var(--as-on-primary);
+        text-shadow: var(--as-on-primary-shadow);
+        background: var(--as-fill);
+      }
+      &:has(:disabled) { opacity: 0.5; pointer-events: none; }
+      &:has(:focus-visible) { outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); outline-offset: 2px; }
+      & > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+    }
+    @media (forced-colors: active) {
+      & > label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+    }
+  }
+}

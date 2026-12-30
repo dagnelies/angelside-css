@@ -14,7 +14,7 @@ Plain semantic HTML is already styled. Write the right element first, add a clas
 3. Don't restyle what is already styled. No resets, no custom button, input or card CSS.
 4. In your own CSS, use the `--as-*` tokens for colours, shadows and gaps, never fixed values. That keeps dark mode and theming working.
 5. `role` has no effect on the look. Add it only for accessibility.
-6. No JavaScript is needed for tabs, dialogs, menus, accordions, tooltips or colour modes.
+6. No JavaScript is needed for tabs, dialogs, menus, accordions, tooltips, carousels, navbars or colour modes. Only showing a toast takes a line.
 
 ## Setup
 
@@ -58,7 +58,10 @@ With a bundler: `@import "angelside-css";` for everything, or `angelside-css/cor
 | `<nav><ul>` | Horizontal menu; vertical inside `<aside>` or `<dialog>` |
 | `<nav><ol>` | Breadcrumb |
 | `<details><summary>` | Accordion. Neighbours join; the same `name` keeps one open |
-| `<figure><table>` | Table that scrolls sideways on phones |
+| `<header><button popovertarget="menu">Menu</button> <nav popover id="menu">` | Header links that fold into a menu on phones. The button comes right before the `<nav>` |
+| `<select>` | Field with a styled list. For icons, start it with `<button><selectedcontent></selectedcontent></button>` |
+| `<input autocomplete="one-time-code">` | A line per digit. Number of digits: `--as-digits`, default 6 |
+| `<figure><table>` | Table that scrolls sideways on phones. With `max-height` on the figure, the header stays in view |
 | `<figure><blockquote>` + `<figcaption>` | Customer review |
 | `<progress>`, `<meter>` | Bars. Without `value`, progress is animated |
 | `<hgroup>` | Heading with a subtitle in `<p>` |
@@ -70,11 +73,12 @@ Because `<article>` is a card, put long-form text straight into `<main>`.
 
 | Attribute | Effect |
 | --- | --- |
-| `aria-current="page"` | Current item in any `<nav>` |
+| `aria-current` | Current item in any `<nav>`, `.list`, `.tree` or `.stepper` |
 | `aria-busy="true"` | Spinner, on any element |
 | `aria-pressed="true"` | Pressed button |
 | `aria-invalid="true"` / `"false"` | Field with an error / accepted field. The `<small>` in the label turns red on error |
 | `aria-selected="true"` on `<tr>` | Highlighted row |
+| `aria-sort` on `<th>` with a `<button>` | Sort arrow. The sorting itself is up to you |
 | `disabled` | Dimmed control |
 | `data-tooltip="Text"` | Tooltip, on focusable elements only |
 | `data-theme="light"` / `"dark"` | Forces a mode, on `<html>` or any element |
@@ -118,6 +122,29 @@ These are all the column classes: `.cols-2`, `.cols-3`, `.cols-1-2`, `.cols-1-3`
 | `.checks` | Ticked `<ul>` |
 | `.raised`, `.sunk` | The two plain surfaces |
 | `.muted`, `.visually-hidden` | Secondary text; text for screen readers only |
+
+**Form controls**
+
+| Class | Use |
+| --- | --- |
+| `.input-group` | Unit, icon or button inside a field: `<label>Price <span class="input-group"><span>€</span><input type="number"></span></label>`. Not the same as `.group` |
+| `.chips` | Pills: `<fieldset class="chips">` with `<label><input type="checkbox"> Basil</label>` items. Radios work too |
+| `.rating` | `<fieldset class="rating">` with a `<legend>` and one bare `<input type="radio" aria-label="1 star">` per star, all with the same `name` |
+| `.dropzone` | `<label class="dropzone"><strong>or drop files here</strong> <input type="file" multiple></label>` |
+
+**Data and content**
+
+| Class | Use |
+| --- | --- |
+| `.list` | Rows: `<ul class="list"><li><span class="avatar">AL</span> <div><strong>Ada</strong> <small>Owner</small></div> <button class="soft small">Edit</button></li></ul>`. A lone `<a>` in a row makes all of it clickable |
+| `.tree` | Nested `<ul class="tree">`. A branch is `<li><details><summary>src</summary><ul>…</ul></details></li>` |
+| `.timeline` | `<ol class="timeline"><li class="success"><time>9:41</time> <strong>Delivered</strong> <p>…</p></li></ol>` |
+| `.stepper` | `<ol class="stepper">` with `aria-current="step"` on one `<li>`. Earlier ones are ticked. Not the same as `.steps` |
+| `.carousel` | Its children become slides. Slide width: `--as-slide`. Give it `role="region"` and an `aria-label` |
+| `.chat` | `<ol class="chat"><li class="sent"><p>Hello</p> <small>9:41</small></li></ol>`. `.sent` marks your own |
+| `.toasts` | One container, `<div class="toasts" role="status"></div>`. Append an element to show it for `--as-duration`, default 6s. Add `.stay` to errors, with a close button |
+| `.ring` | `<div class="ring" style="--as-value: 72" role="progressbar" aria-valuenow="72" aria-label="Storage used">72%</div>` |
+| `.skeleton` | On placeholder elements, inside a parent with `inert` |
 
 **Landing pages**
 

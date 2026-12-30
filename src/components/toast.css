@@ -1,0 +1,39 @@
+/* .toasts is the corner, and every child is a message that leaves by itself. Add .stay to keep one. */
+@layer angelside.components {
+  .toasts {
+    position: fixed;
+    z-index: 30;
+    inset: auto var(--as-space) var(--as-space) auto;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--as-space) * 0.6);
+    width: min(100% - var(--as-space) * 2, 22rem);
+    pointer-events: none; /* the gaps must not block the page */
+
+    & > * {
+      margin: 0;
+      padding: calc(var(--as-space) * 0.8) var(--as-space);
+      border: 1px solid var(--as-line);
+      border-inline-start: 4px solid var(--as-primary);
+      border-radius: var(--as-radius);
+      color: var(--as-ink);
+      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      box-shadow: var(--as-raise-3);
+      pointer-events: auto;
+      animation: angelside-toast-in 0.3s ease-out, angelside-toast-out 0.3s ease-in var(--as-duration, 6s) forwards;
+    }
+    & > .stay { animation: angelside-toast-in 0.3s ease-out; }
+    & > :has(> button) {
+      display: flex;
+      align-items: center;
+      gap: var(--as-space);
+      & > :not(button) { flex: 1; margin: 0; }
+    }
+    /* Reading or tabbing through them stops the clock. */
+    &:is(:hover, :focus-within) > * { animation-play-state: running, paused; }
+  }
+
+  @keyframes angelside-toast-in { from { opacity: 0; translate: 0 1rem; } }
+  /* display makes the others move down. Older browsers only know visibility and keep the gap. */
+  @keyframes angelside-toast-out { to { opacity: 0; visibility: hidden; display: none; } }
+}

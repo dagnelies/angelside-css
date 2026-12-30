@@ -98,6 +98,22 @@
     &:checked:dir(rtl)::before { translate: -1.02em; }
   }
 
+  /* One-time code: a line under each digit. The font has to be monospaced for them to match. */
+  [autocomplete="one-time-code"] {
+    box-sizing: content-box;
+    width: calc(var(--as-digits, 6) * 2.25ch);
+    max-width: 100%;
+    padding-inline: 1.25ch 0;
+    font: 1.5rem/1.5 var(--as-font-mono);
+    letter-spacing: 1.25ch;
+    background-image: linear-gradient(90deg, color-mix(in oklab, var(--as-ink) 45%, transparent) 1ch, transparent 0), none; /* the empty layer lets the colour fill the whole field */
+    background-size: 2.25ch 2px;
+    background-position: 0 100%;
+    background-repeat: repeat-x;
+    background-origin: content-box;
+    background-clip: content-box, border-box;
+  }
+
   /* Range: a carved track and a raised thumb. Vendor selectors can't be grouped. */
   [type="range"] {
     appearance: none;

@@ -1,0 +1,52 @@
+/* <header> with a <nav popover>: links in a row on wide screens, behind the button before them on small ones. */
+@layer angelside.components {
+  /* A button that opens a submenu looks like the links around it. */
+  header > nav[popover] > ul > li > button {
+    justify-content: flex-start;
+    width: 100%;
+    padding: calc(var(--as-space) * 0.35) calc(var(--as-space) * 0.75);
+    border: 0;
+    font-weight: 500;
+    line-height: inherit;
+    color: var(--as-ink-muted);
+  }
+
+  @media (min-width: 48rem) {
+    header > nav[popover] {
+      display: block;
+      position: static;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      color: inherit;
+      background: none;
+      box-shadow: none;
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
+    header > [popovertarget]:has(+ nav[popover]) { display: none; }
+  }
+
+  @media (width < 48rem) {
+    header > nav[popover] {
+      position-area: none;
+      position-anchor: auto; /* without an area, the button is no longer the anchor by default */
+      inset: 4rem 0.75rem auto;
+      width: auto;
+      max-width: none;
+      margin: 0;
+      padding: calc(var(--as-space) * 0.5);
+      border: 1px solid var(--as-line);
+      border-radius: var(--as-radius);
+      color: var(--as-ink);
+      background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+      box-shadow: var(--as-raise-3);
+      @supports (top: anchor(bottom)) { top: calc(anchor(bottom) + 0.75rem); }
+
+      & > ul { flex-flow: column nowrap; align-items: stretch; }
+    }
+  }
+}

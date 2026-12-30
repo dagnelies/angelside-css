@@ -44,6 +44,7 @@ nav[aria-label="Documentation"] {
   gap: var(--as-space);
   & > a { margin: 0; padding: calc(var(--as-space) * 1.25) calc(var(--as-space) * 0.5); font-weight: 600; text-align: center; }
   & .icon { margin-inline: auto; }
+  & + h3 { margin-top: calc(var(--as-space) * 2); }
 }
 
 /* The sidebar is a panel in the navbar's material, reaching the window's edge while its links stay on the page grid. */

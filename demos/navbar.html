@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar · Angelside</title>
+<link rel="stylesheet" href="../dist/angelside.css">
+</head>
+<body>
+<header>
+  <a href="#">Acme</a>
+  <button class="ghost" popovertarget="main-menu">Menu</button>
+  <nav popover id="main-menu" aria-label="Main">
+    <ul>
+      <li><a href="#" aria-current="page">Home</a></li>
+      <li>
+        <button class="ghost" popovertarget="products">Products</button>
+        <menu popover id="products">
+          <li><a href="#">Desks</a></li>
+          <li><a href="#">Chairs</a></li>
+        </menu>
+      </li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+  <a class="button" href="#">Sign up</a>
+</header>
+<main>
+  <p class="muted">The page goes here.</p>
+</main>
+</body>
+</html>

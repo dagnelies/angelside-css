@@ -1,4 +1,4 @@
-/* <progress>, <meter> and the aria-busy spinner. */
+/* <progress>, <meter>, .ring, the aria-busy spinner and .skeleton. */
 @layer angelside.components {
   progress, meter {
     appearance: none;
@@ -47,6 +47,43 @@
   [aria-busy="true"]:not(button, .button, :empty)::before { margin-inline-end: 0.5em; }
   :is(button, .button)[aria-busy="true"] { pointer-events: none; }
 
+  /* .ring: <progress> can't be round, so this is a plain element with --as-value from 0 to 100. */
+  .ring {
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    width: var(--as-size, 5rem);
+    height: var(--as-size, 5rem);
+    font-size: calc(var(--as-size, 5rem) * 0.24);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--as-primary) calc(var(--as-value, 0) * 1%), color-mix(in oklab, var(--as-ink) 14%, transparent) 0);
+      mask: radial-gradient(closest-side, transparent calc(78% - 1px), #000 78%);
+    }
+  }
+
+  /* .skeleton holds the place of content that is still loading. Its own content only sets the size. */
+  .skeleton {
+    width: fit-content;
+    min-width: 1em;
+    min-height: 1lh;
+    border-color: transparent;
+    border-radius: calc(var(--as-radius) * 0.6);
+    color: transparent;
+    text-shadow: none;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--as-surface-lit) 70%, transparent) 50%, transparent 70%) 0 0 / 250% 100%, color-mix(in oklab, var(--as-ink) 12%, transparent);
+    box-shadow: none;
+    user-select: none;
+    animation: angelside-shimmer 2s linear infinite;
+    & * { visibility: hidden; }
+  }
+
+  @keyframes angelside-shimmer { from { background-position: 130% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
   @keyframes angelside-spin { to { rotate: 1turn; } }
   /* The glow is 40% wide, so these positions put it just outside the left and the right end. */
   @keyframes angelside-slide { from { background-position: -66.7% 0, 0 0; } to { background-position: 166.7% 0, 0 0; } }

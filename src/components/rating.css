@@ -1,0 +1,46 @@
+/* .rating holds one radio per star, in reading order. For a rating that is only shown, see .stars. */
+@layer angelside.components {
+  .rating {
+    display: flex;
+    width: fit-content;
+    margin: 0 0 var(--as-space);
+    padding: 0;
+    border: 0;
+
+    & > legend { padding: 0; }
+
+    & > input {
+      appearance: none;
+      display: block;
+      width: 2rem;
+      height: 2rem;
+      margin: 0;
+      padding: 0.15rem;
+      border: 0;
+      border-radius: calc(var(--as-radius) * 0.5);
+      background: none;
+      box-shadow: none;
+      cursor: pointer;
+
+      /* The star is masked, not the input, or the focus ring would be cut off too. */
+      &::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 100%;
+        scale: 1;
+        clip-path: none;
+        border-radius: 0;
+        background: color-mix(in oklab, var(--as-ink) 24%, transparent);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.2 6.8 7.4 1-5.4 5.1 1.3 7.4L12 18.200l-6.500 3.600 1.300-7.400L1.400 9.300l7.400-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+        forced-color-adjust: none;
+        transition: scale 0.15s;
+      }
+      &:is(:checked, :has(~ :checked))::before { background: var(--as-warning); }
+      &:hover::before { scale: 1.15; }
+    }
+    /* While hovering, show the rating that a click would give. */
+    &:has(> input:hover) > input::before { background: color-mix(in oklab, var(--as-ink) 24%, transparent); }
+    &:has(> input:hover) > input:is(:hover, :has(~ :hover))::before { background: var(--as-warning); }
+  }
+}

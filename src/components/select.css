@@ -1,0 +1,67 @@
+/* <select> with a styled list, where browsers support it. Others keep their own list. */
+@layer angelside.components {
+  @supports (appearance: base-select) {
+    select:not([multiple], [size]) {
+      appearance: base-select;
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      padding-inline-end: var(--as-space);
+      background-image: none; /* the arrow is a real element here */
+
+      &::picker-icon {
+        content: "";
+        flex: none;
+        width: 0.45em;
+        height: 0.45em;
+        margin-inline-start: auto;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        rotate: 45deg;
+        translate: 0 -0.12em;
+        transition: rotate 0.2s, translate 0.2s;
+      }
+      &:open::picker-icon { rotate: 225deg; translate: 0 0.12em; }
+
+      &::picker(select) {
+        appearance: base-select;
+        margin-block: 0.35rem;
+        padding: 0.35rem;
+        border: 1px solid var(--as-line);
+        border-radius: var(--as-radius);
+        color: var(--as-ink);
+        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        box-shadow: var(--as-raise-3);
+        opacity: 0;
+        translate: 0 -0.5rem;
+        transition: opacity 0.15s, translate 0.15s, overlay 0.15s allow-discrete, display 0.15s allow-discrete;
+      }
+      &:open::picker(select) { opacity: 1; translate: 0 0; }
+      @starting-style { &:open::picker(select) { opacity: 0; translate: 0 -0.5rem; } }
+
+      /* Only there to hold <selectedcontent>, so it must not look like a button. */
+      & > button { all: unset; min-width: 0; }
+      & selectedcontent { display: flex; align-items: center; gap: 0.6em; }
+      & selectedcontent small { display: none; }
+
+      & option {
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        padding: calc(var(--as-space) * 0.45) calc(var(--as-space) * 0.7);
+        border-radius: calc(var(--as-radius) - 0.35rem);
+        font-weight: 500;
+        background: none;
+        cursor: pointer;
+        &:is(:hover, :focus-visible) { background: var(--as-primary-soft); outline: 0; }
+        &:checked { color: var(--as-primary-ink); }
+        &:disabled { opacity: 0.5; cursor: not-allowed; }
+        &::checkmark { order: 1; margin-inline-start: auto; }
+        & small { display: block; font-weight: 400; }
+      }
+      & optgroup { padding: 0; font-size: 0.875rem; color: var(--as-ink-muted); }
+      & optgroup option { font-size: 1rem; color: var(--as-ink); }
+      & hr { margin: 0.35rem 0; }
+    }
+  }
+}

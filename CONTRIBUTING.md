@@ -28,11 +28,11 @@ build.mjs             writes dist/ and site/
 
 ## Add a component
 
-Create `src/components/rating.css`:
+Create `src/components/ribbon.css`:
 
 ```css
 @layer angelside.components {
-  .rating {
+  .ribbon {
     padding: calc(var(--as-space) * 0.5);
     border-radius: var(--as-radius);
     color: var(--as-on-primary);
@@ -45,8 +45,8 @@ Create `src/components/rating.css`:
 Then:
 
 1. Import it in `src/angelside.css`.
-2. Document it in `docs/pages/rating.md`. Code blocks marked `html demo` show the result above the source.
-3. Add `rating` to the `NAV` list in `build.mjs`, and an icon to `docs/icons.mjs`.
+2. Document it in `docs/pages/ribbon.md`. Code blocks marked `html demo` show the result above the source.
+3. Add `ribbon` to the `NAV` list in `build.mjs`, and an icon to `docs/icons.mjs`.
 4. Mention it in `skills/angelside-css/SKILL.md`.
 5. Run `npm run build` and look at the result in a browser.
 

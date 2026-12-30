@@ -10,17 +10,40 @@
   figure:has(> table) {
     position: relative; /* contains visually hidden cells while scrolling */
     overflow-x: auto;
-    & > table { margin: 0; border: 0; box-shadow: none; }
-    & > figcaption { position: sticky; left: 0; margin: 0; padding: calc(var(--as-space) * 0.6) var(--as-space); border-top: 1px solid var(--as-line); }
+    & > table { margin: 0; overflow: visible; border: 0; box-shadow: none; }
+    /* With a max-height on the figure, the header stays in view. */
+    & > table > thead th { position: sticky; top: 0; z-index: 1; }
+    & > figcaption { position: sticky; left: 0; bottom: 0; margin: 0; padding: calc(var(--as-space) * 0.6) var(--as-space); border-top: 1px solid var(--as-line); background: var(--as-surface); }
   }
   :where(article, .card, dialog) :is(table, figure:has(> table)) { box-shadow: none; }
   caption { padding-bottom: calc(var(--as-space) * 0.5); text-align: start; font-weight: 600; }
 
   th, td { padding: calc(var(--as-space) * 0.65) var(--as-space); text-align: start; vertical-align: middle; }
   th { font-weight: 600; }
-  :where(thead) th { white-space: nowrap; font-size: 0.875rem; color: var(--as-ink-muted); background: color-mix(in oklab, var(--as-well) 60%, transparent); }
+  :where(thead) th { white-space: nowrap; font-size: 0.875rem; color: var(--as-ink-muted); background: color-mix(in oklab, var(--as-well) 60%, var(--as-surface)); }
   :where(tbody, tfoot) > tr:not(:first-child) > *, :where(thead + tbody, tbody + tfoot) > tr > * { border-top: 1px solid var(--as-line); }
   tfoot { font-weight: 600; }
+
+  /* Sortable columns: aria-sort on the <th>, with a button or link inside. */
+  th[aria-sort] > :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0;
+    border: 0;
+    border-radius: 0.2em;
+    font: inherit;
+    text-decoration: none;
+    color: inherit;
+    text-shadow: none;
+    background: none;
+    box-shadow: none;
+    cursor: pointer;
+    &:hover { filter: none; color: var(--as-ink); }
+    &::after { content: "↕" / ""; opacity: 0.5; }
+  }
+  th[aria-sort="ascending"] > :is(button, a)::after { content: "↑" / ""; opacity: 1; }
+  th[aria-sort="descending"] > :is(button, a)::after { content: "↓" / ""; opacity: 1; }
 
   tbody tr:hover { background: color-mix(in oklab, var(--as-primary) 6%, transparent); }
   .striped tbody tr:nth-child(even) { background: color-mix(in oklab, var(--as-well) 50%, transparent); }

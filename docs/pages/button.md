@@ -65,3 +65,18 @@ A `.neutral` button stays close to the page background, in light and dark mode.
   </div>
 </div>
 ```
+
+## Split button
+
+A group with a [menu](menu.html) for the less common actions. Keep the `<menu>` outside of the group.
+
+```html demo
+<div class="group">
+  <button>Publish</button>
+  <button popovertarget="publish-more" aria-label="More options">▾</button>
+</div>
+<menu popover id="publish-more">
+  <li><button>Schedule</button></li>
+  <li><button>Save as draft</button></li>
+</menu>
+```

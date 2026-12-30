@@ -1,0 +1,62 @@
+/* .carousel: a row you swipe, with snapping. Arrows and dots appear where browsers can make them from CSS. */
+@layer angelside.components {
+  .carousel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(100%, var(--as-slide, 100%));
+    gap: var(--as-space);
+    margin: 0 0 var(--as-space);
+    padding: 0 0 calc(var(--as-space) * 1.5); /* room for the shadows of cards */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    list-style: none;
+    @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+
+    & > * { min-width: 0; margin: 0; scroll-snap-align: start; }
+    & > img, & > * > img:only-child { width: 100%; height: 100%; object-fit: cover; border-radius: var(--as-radius); }
+  }
+
+  @supports selector(::scroll-button(*)) {
+    .carousel {
+      margin-bottom: 0;
+      scrollbar-width: none;
+      scroll-marker-group: after;
+      anchor-name: --as-carousel;
+      anchor-scope: --as-carousel;
+
+      &::scroll-button(*) {
+        position: absolute;
+        position-anchor: --as-carousel;
+        z-index: 1; /* the row of dots would catch the clicks */
+        top: anchor(bottom); /* beside the dots, where they never cover a slide */
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        border: 1px solid var(--as-line);
+        border-radius: 50%;
+        font: 1.5rem/1 var(--as-font);
+        color: var(--as-primary-ink);
+        background: linear-gradient(var(--as-surface-lit), var(--as-surface));
+        box-shadow: var(--as-raise-1);
+        cursor: pointer;
+      }
+      &::scroll-button(left) { content: "‹" / "Previous"; left: anchor(left); }
+      &::scroll-button(right) { content: "›" / "Next"; right: anchor(right); }
+      &::scroll-button(*):disabled { opacity: 0.4; cursor: default; }
+      &::scroll-button(*):focus-visible { outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); }
+
+      &::scroll-marker-group { display: flex; align-items: center; justify-content: center; gap: 0.6rem; height: 2.25rem; margin-bottom: var(--as-space); }
+      & > ::scroll-marker {
+        content: "";
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: color-mix(in oklab, var(--as-ink) 28%, transparent);
+      }
+      & > ::scroll-marker:target-current { background: var(--as-primary-ink); }
+      & > ::scroll-marker:focus-visible { outline: 3px solid color-mix(in oklab, var(--as-primary-ink) 60%, transparent); outline-offset: 2px; }
+    }
+  }
+}
