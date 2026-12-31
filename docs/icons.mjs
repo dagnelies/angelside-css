@@ -38,6 +38,7 @@ export default {
   stepper: "M5 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 12h8",
   toast: "M4 4h16v16H4zM11 14h6v3h-6z",
   carousel: "M7 5h10v11H7zM3 7v7M21 7v7M9 20v.01M12 20v.01M15 20v.01",
+  compare: "M4 5h16v14H4zM12 3v18M9 10l-2 2 2 2M15 10l2 2-2 2",
   chat: "M3 4h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-6",
   list: "M4 5h3v3H4zM4 11h3v3H4zM4 17h3v3H4zM11 6.500h9M11 12.500h9M11 18.500h9",
   tree: "M4 3h6v5H4zM14 10h6v4h-6zM14 17h6v4h-6zM7 8v11h7M7 12h7",

@@ -4,7 +4,7 @@ Angelside is one stylesheet, {{size}} gzipped. There is no JavaScript and no bui
 
 ## Install
 
-In a copy of the repository, run `npm install` and `npm run build`. Then copy `dist/angelside.min.css` into your project and link it:
+<a href="dist/angelside.min.css" download>Download angelside.min.css</a>, put it in your project and link it:
 
 ```html
 <!doctype html>
@@ -34,17 +34,21 @@ In a copy of the repository, run `npm install` and `npm run build`. Then copy `d
 
 That page is complete: a sticky header, centred content and dark mode are already in place.
 
+### npm
+
+<p class="note info"><strong>Coming soon.</strong> Angelside is not on npm yet. Until then, use the download above, or copy the source as shown below.</p>
+
 ## Import only some components
 
-Every component is a separate file in `src/components`. Import `core.css` first, then what you need:
+Every component is a separate file in `src/components`. Copy the `src/` folder from [the repository](https://github.com/dagnelies/angelside-css) into your project, for example as `angelside/`. Import `core.css` first, then what you need:
 
 ```css
-@import "angelside-css/core.css";
-@import "angelside-css/components/button.css";
-@import "angelside-css/components/form.css";
+@import "./angelside/core.css";
+@import "./angelside/components/button.css";
+@import "./angelside/components/form.css";
 ```
 
-These paths are for a bundler, which finds the package and flattens the imports. Without one, copy `src/` into your project and import the files by relative path, such as `./src/core.css`. Components depend on the core and not on each other. The one exception is the [navbar](navbar.html), which is made of `nav.css`, `menu.css` and `button.css`.
+This works in the browser as it is. A bundler also flattens the imports into one file, which loads faster. Components depend on the core and not on each other. The one exception is the [navbar](navbar.html), which is made of `nav.css`, `menu.css` and `button.css`.
 
 | Part | Contains |
 | --- | --- |
@@ -95,4 +99,4 @@ Six newer features degrade gracefully:
 | `::details-content` | [Accordions](details.html) open without animating |
 | `appearance: base-select` | [Selects](select.html) open the browser's own list |
 | `::scroll-button`, `::scroll-marker` | [Carousels](carousel.html) have a scrollbar instead of arrows and dots |
-| Scroll-driven animations | [Reveals](reveal.html) are visible from the start |
+| Scroll-driven animations | [Reveals](reveal.html) are visible from the start, and [comparisons](compare.html) need one line of script to move |

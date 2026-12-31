@@ -1,0 +1,68 @@
+/* .compare: two versions of one thing on top of each other, and a range input that moves the cut between them. */
+@property --as-cut { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+
+@layer angelside.components {
+  .compare {
+    position: relative;
+    display: grid;
+    margin: 0 0 var(--as-space);
+    overflow: clip;
+    border: 1px solid var(--as-border-color);
+    border-radius: calc(var(--as-radius) * 1.25);
+    box-shadow: var(--as-raised-shadow);
+    timeline-scope: --as-compare;
+
+    & > * { grid-area: 1 / 1; min-width: 0; margin: 0; }
+    & > :is(img, video, iframe) { width: 100%; height: 100%; border: 0; object-fit: cover; }
+    & > :nth-child(2) { clip-path: inset(0 0 0 var(--as-cut)); }
+
+    /* The input lies unseen over everything, so a drag can start anywhere. Its position is physical, like that of the cut. */
+    & > [type="range"] {
+      z-index: 1;
+      appearance: none;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      overflow: hidden; /* makes it the scroller that the timeline of its thumb measures against */
+      direction: ltr;
+      opacity: 0;
+      cursor: ew-resize;
+      touch-action: pan-y;
+      /* As thin as can be, so that the cut is right under the pointer. */
+      &::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; border: 0; view-timeline: --as-compare inline; }
+      &::-moz-range-thumb { width: 1px; height: 1px; border: 0; }
+    }
+
+    /* The line and the handle */
+    &::before, &::after { position: absolute; z-index: 2; pointer-events: none; translate: -50%; }
+    &::before { content: ""; inset-block: 0; left: var(--as-cut); width: 3px; background: var(--as-primary); }
+    &::after {
+      content: "‹ ›" / "";
+      top: calc(50% - 1.375rem);
+      left: clamp(1.75rem, var(--as-cut), 100% - 1.75rem);
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid var(--as-filled-border-color);
+      border-radius: 50%;
+      font: 700 1.5rem/2.25rem var(--as-font);
+      text-align: center;
+      white-space: nowrap;
+      color: var(--as-filled-text-color);
+      text-shadow: var(--as-filled-text-shadow);
+      background: var(--as-filled-background);
+      box-shadow: var(--as-filled-shadow);
+    }
+    &:has(> :focus-visible)::after { outline: 3px solid var(--as-primary-text-color); outline-offset: 2px; }
+
+    /* CSS can't read the value of an input, but it can tell how far the thumb has moved. */
+    @supports (animation-timeline: view()) {
+      animation-name: angelside-compare;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --as-compare;
+      animation-range: entry 100% exit 0%;
+    }
+  }
+
+  @keyframes angelside-compare { from { --as-cut: 100%; } to { --as-cut: 0%; } }
+}

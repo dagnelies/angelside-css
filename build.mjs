@@ -1,5 +1,5 @@
 // Builds dist/ (the framework) and site/ (docs + demos). Run: npm run build
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { bundle } from "lightningcss";
 import MarkdownIt from "markdown-it";
@@ -15,7 +15,7 @@ const NAV = {
   "Buttons and forms": ["button", "form", "select", "input-group", "chips", "rating", "dropzone"],
   Navigation: ["nav", "navbar", "tabs", "stepper"],
   Overlays: ["dialog", "menu", "tooltip", "toast"],
-  Content: ["card", "details", "carousel", "chat", "note", "badge", "avatar", "icon"],
+  Content: ["card", "details", "carousel", "compare", "chat", "note", "badge", "avatar", "icon"],
   Data: ["table", "list", "tree", "timeline", "stats", "progress"],
   "Landing page": ["cta", "steps", "review", "mockup", "reveal"],
 };
@@ -33,7 +33,8 @@ mkdirSync("dist", { recursive: true });
 const css = (minify) => bundle({ filename: "src/angelside.css", minify }).code;
 writeFileSync("dist/angelside.css", css(false));
 writeFileSync("dist/angelside.min.css", css(true));
-const size = `${(gzipSync(read("dist/angelside.min.css")).length / 1024).toFixed(1)} kB`;
+const weigh = (...files) => `${(gzipSync(files.map((file) => bundle({ filename: `src/${file}`, minify: true }).code).join("")).length / 1024).toFixed(1)} kB`;
+const size = weigh("angelside.css");
 
 /* ---------- Markdown ---------- */
 
@@ -97,7 +98,9 @@ cpSync("docs/assets", "site/assets", { recursive: true });
 
 const template = read("docs/template.html");
 const fill = (html, values) => html.replace(/\{\{(\w+)\}\}/g, (all, key) => values[key] ?? all);
-const shared = { size, playground: read("docs/playground.html") };
+const lineCount = globSync("src/**/*.css").reduce((sum, file) => sum + read(file).split("\n").length - 1, 0);
+const lines = (Math.round(lineCount / 100) * 100).toLocaleString("en-GB");
+const shared = { size, lines, playground: read("docs/playground.html") };
 
 const pages = Object.values(NAV).flat().map((slug) => {
   const source = read(`docs/pages/${slug}.md`);
@@ -143,10 +146,17 @@ const home = read("docs/home.html").replace(/<script type="text\/(\w+)">([^]*?)<
 const { Start, ...categories } = NAV;
 const { Foundation, ...groups } = categories;
 categories.Foundation = Foundation.filter((slug) => slug !== "layout"); // nothing to look at on the components page
-const components = Object.entries(groups).map(([group, slugs]) =>
-  `<h3>${group}</h3>\n<div class="component-list">${slugs.map((slug) =>
-    `<a class="card" href="${slug}.html"><span class="icon">${icon(slug)}</span>${bySlug[slug].title}</a>`).join("\n")}</div>`).join("\n");
-write("index", "Angelside CSS · Featherlight simplicity", fill(home, { ...shared, components }));
+const components = Object.values(groups).flat().map((slug) => `<a href="${slug}.html">${icon(slug)}${bySlug[slug].title}</a>`).join("\n");
+// One page, with and without the stylesheet, for the slider at the top.
+const compare = (head) => escape(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Fernhill</title>${head}<body>${read("docs/compare.html")}`);
+write("index", "Angelside CSS · Plain HTML, in a better light", fill(home, {
+  ...shared,
+  components,
+  comparePlain: compare(""),
+  compareStyled: compare('<link rel="stylesheet" href="dist/angelside.css">'),
+  coreSize: weigh("core.css"),
+  someSize: weigh("core.css", "components/button.css", "components/form.css"),
+}));
 
 // The components page has a card per docs category. In it, <!-- component: button --> marks
 // an example, to check that none is missing, and <!-- docs: Overlays --> becomes the footer linking to the docs.

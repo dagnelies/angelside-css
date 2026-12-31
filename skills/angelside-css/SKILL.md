@@ -14,11 +14,11 @@ Plain semantic HTML is already styled. Write the right element first, add a clas
 3. Don't restyle what is already styled. No resets, no custom button, input or card CSS.
 4. In your own CSS, use the `--as-*` tokens for colours, shadows and gaps, never fixed values. That keeps dark mode and theming working.
 5. `role` has no effect on the look. Add it only for accessibility.
-6. No JavaScript is needed for tabs, dialogs, menus, accordions, tooltips, carousels, navbars or colour modes. Only showing a toast takes a line.
+6. No JavaScript is needed for tabs, dialogs, menus, accordions, tooltips, carousels, comparison sliders, navbars or colour modes. Only showing a toast takes a line.
 
 ## Setup
 
-One stylesheet. Look for `angelside.min.css` in the project, or for `angelside-css` in its dependencies. If neither is there, ask the user where to get it; don't invent a CDN link.
+One stylesheet. Look for `angelside.min.css` in the project, or for a copy of the source with `core.css` and `components/`. If neither is there, download https://dagnelies.github.io/angelside-css/dist/angelside.min.css into the project. The package is not on npm yet: don't run `npm install angelside-css`, and don't invent a CDN link.
 
 ```html
 <!doctype html>
@@ -45,7 +45,7 @@ One stylesheet. Look for `angelside.min.css` in the project, or for `angelside-c
 
 The header is a sticky bar: first item left, the rest right. For full-width bands, put several `<section>` elements directly in `<body>`.
 
-With a bundler: `@import "angelside-css";` for everything, or `angelside-css/core.css` followed by `angelside-css/components/<name>.css` for parts. Some names are easy to miss: `checkbox.css` (also radio and switch), `range.css`, `one-time-code.css`, `group.css`, `ring.css`, `skeleton.css`, `spinner.css`, `stars.css`. `navbar.css` also needs `nav.css`, `menu.css` and `button.css`.
+To load only parts, import `core.css` from the copied source, followed by `components/<name>.css`. Some names are easy to miss: `checkbox.css` (also radio and switch), `range.css`, `one-time-code.css`, `group.css`, `ring.css`, `skeleton.css`, `spinner.css`, `stars.css`. `navbar.css` also needs `nav.css`, `menu.css` and `button.css`.
 
 ## Elements that need no class
 
@@ -140,6 +140,7 @@ These are all the column classes: `.cols-2`, `.cols-3`, `.cols-1-2`, `.cols-1-3`
 | `.tree` | Nested `<ul class="tree">`. A branch is `<li><details><summary>src</summary><ul>…</ul></details></li>` |
 | `.timeline` | `<ol class="timeline"><li class="success"><time>9:41</time> <strong>Delivered</strong> <p>…</p></li></ol>` |
 | `.stepper` | `<ol class="stepper">` with `aria-current="step"` on one `<li>`. Earlier ones are ticked. Not the same as `.steps` |
+| `.compare` | Before and after with a handle to drag. Exactly three children: the left version, the right version (images, or any markup with `inert`), and `<input type="range" aria-label="…" oninput="this.parentElement.style.setProperty('--as-cut', this.value + '%')">`. The `oninput` is only for browsers without scroll-driven animations. To start elsewhere than the middle, set `value="25"` and `--as-cut: 25%` on the `.compare` |
 | `.carousel` | Its children become slides. Slide width: `--as-slide`. Give it `role="region"` and an `aria-label` |
 | `.chat` | `<ol class="chat"><li class="sent"><p>Hello</p> <small>9:41</small></li></ol>`. `.sent` marks your own |
 | `.toasts` | One container, `<div class="toasts" role="status"></div>`. Append an element to show it for `--as-duration`, default 6s. Add `.stay` to errors, with a close button |

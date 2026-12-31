@@ -53,14 +53,86 @@ nav[aria-label="Documentation"] {
 }
 :is(nav[aria-label="Documentation"], .component-list, .theme) svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Seven tiles in a row on the full page width, two on phones. */
-.component-list {
+/* Home: the light comes from above here too. */
+.home { background: radial-gradient(ellipse 55rem 34rem at 50% -6rem, light-dark(rgb(255 255 255 / 0.95), color-mix(in oklab, var(--as-primary) 38%, transparent)), transparent) no-repeat; }
+.home > section + section { margin-top: clamp(4rem, 9vw, 7rem); }
+.home > .hero { padding-bottom: 0; & h1 { max-width: 13em; margin-inline: auto; } }
+.home > .hero + .wide { max-width: 78rem; margin-top: 3rem; }
+.home hgroup { max-width: 44rem; margin: 0 auto calc(var(--as-space) * 2.5); text-align: center; text-wrap: balance; }
+.home hgroup h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); }
+.home .stats { justify-content: space-around; & dd { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.5rem); } }
+.home > .cta {
+  & .code { width: fit-content; max-width: 100%; margin: calc(var(--as-space) * 1.5) auto; text-align: start; text-shadow: none; }
+  & .code pre { padding-inline-end: 5.5rem; }
+  & h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); }
+  & > p { margin-top: var(--as-space); }
+}
+
+/* The slider at the top holds two copies of one page, and opens with a sweep. */
+.home .compare {
+  height: 46rem;
+  box-shadow: var(--as-floating-shadow);
+  & > iframe:first-child { color-scheme: light; background: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: angelside-compare linear both, unveil 1.6s 0.4s cubic-bezier(0.3, 0, 0.1, 1) backwards;
+      animation-timeline: --as-compare, auto;
+      animation-range: entry 100% exit 0%, normal;
+    }
+  }
+}
+@keyframes unveil { from { --as-cut: 100%; } }
+.caption { margin-top: calc(var(--as-space) * 1.25); text-align: center; }
+
+.bento {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: var(--as-space);
-  & > a { margin: 0; padding: calc(var(--as-space) * 1.25) calc(var(--as-space) * 0.5); font-weight: 600; text-align: center; }
-  & .icon { margin-inline: auto; }
-  & + h3 { margin-top: calc(var(--as-space) * 2); }
+  gap: calc(var(--as-space) * 1.25);
+  & > article { min-width: 0; margin: 0; }
+  & .split { gap: calc(var(--as-space) * 1.5); margin-top: calc(var(--as-space) * 2); }
+  @media (width >= 48rem) { & .split { grid-template-columns: 1.35fr 1fr; } }
+  & .split article { margin: 0; }
+  & .chat > li:not(.sent) { width: 100%; max-width: 100%; }
+  & .chat .code { width: 100%; margin: 0.35rem 0 0; font-size: 0.875rem; }
+  & .mobile { display: flex; flex-direction: column; overflow: clip; }
+  & .phone { --as-phone: 18rem; flex: none; margin-block: auto; }
+  & .phone > iframe:only-child { width: 140%; max-width: none; height: calc(140% - 3rem); margin-top: 2.2rem; scale: calc(1 / 1.4); transform-origin: 0 0; } /* below the camera */
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    & > .agent { grid-column: span 2; }
+    & > .mobile { grid-column: 3; grid-row: 1 / span 2; }
+  }
+}
+.modes > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: calc(var(--as-pad) * 1) calc(var(--as-pad) * -1) calc(var(--as-pad) * -1);
+  overflow: clip;
+  border-radius: 0 0 calc(var(--as-radius) * 1.25 - 1px) calc(var(--as-radius) * 1.25 - 1px);
+  & > div { display: grid; gap: var(--as-space); justify-items: start; padding: var(--as-pad); }
+  & input { margin: 0; }
+}
+
+.component-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  & > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--as-border-color);
+    border-radius: 2rem;
+    font-weight: 600;
+    color: var(--as-text-color);
+    text-decoration: none;
+    background: var(--as-raised-background);
+    box-shadow: var(--as-control-shadow);
+    transition: translate 0.2s;
+    &:hover { translate: 0 calc(var(--as-depth) * -2px); border-color: var(--as-tinted-border-color); }
+  }
+  & svg { width: 1.2rem; height: 1.2rem; color: var(--as-primary-text-color); }
 }
 
 /* The sidebar is a panel in the navbar's material, reaching the window's edge while its links stay on the page grid. */
@@ -153,15 +225,16 @@ nav[aria-label="Documentation"] {
   position: relative;
   & .browser { aspect-ratio: 4 / 3; margin-bottom: calc(var(--as-space) * 1.25); }
   & iframe:only-child { position: absolute; width: 250%; max-width: none; height: 250%; scale: 0.4; transform-origin: 0 0; }
-  & h2 > a { color: inherit; text-decoration: none; }
-  & h2 > a::after { content: ""; position: absolute; inset: 0; border-radius: calc(var(--as-radius) * 1.25); } /* the whole card is the link */
-  & h2 > a:focus-visible { outline: 0; }
-  & h2 > a:focus-visible::after { outline: 3px solid var(--as-primary-text-color); outline-offset: 2px; }
+  & :is(h2, h3) > a { color: inherit; text-decoration: none; }
+  & :is(h2, h3) > a::after { content: ""; position: absolute; inset: 0; border-radius: calc(var(--as-radius) * 1.25); } /* the whole card is the link */
+  & :is(h2, h3) > a:focus-visible { outline: 0; }
+  & :is(h2, h3) > a:focus-visible::after { outline: 3px solid var(--as-primary-text-color); outline-offset: 2px; }
   &:hover { border-color: var(--as-tinted-border-color); box-shadow: var(--as-floating-shadow); }
 }
 
-.playground { align-items: start; }
-.playground label { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.5rem; gap: var(--as-space); align-items: center; }
+.playground .cols-1-2 { align-items: start; }
+.playground .chips > label::before { content: ""; width: 0.8em; height: 0.8em; border: 1px solid rgb(255 255 255 / 0.6); border-radius: 50%; background: var(--dot); }
+.playground [class^="cols-"] label { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.5rem; gap: var(--as-space); align-items: center; }
 .playground output { font: 0.875rem var(--as-font-mono); text-align: end; }
 
 #site-search { --as-dialog: 40rem; margin-top: 12vh; }

@@ -2,11 +2,29 @@
 
 **Featherlight simplicity.** A small, classless-first CSS framework. Buttons and cards are raised, fields and code are carved in. No JavaScript.
 
-Run `npm install` and `npm run build` once to create `dist/`, then link the stylesheet:
+[Documentation and demos](https://dagnelies.github.io/angelside-css/)
+
+- **Small footprint:** about 12 kB gzipped for everything, without dependencies
+- **Small CSS:** a source short enough to read
+- **Modular imports:** one file per component
+- **By AI, for AI:** built with coding agents, and comes with a skill for them
+- **Mobile first:** one column on phones, more when there is room
+- **Light and dark:** both built in
+- **Easy to override:** everything sits in cascade layers
+
+## Install
+
+Download [angelside.min.css](https://dagnelies.github.io/angelside-css/dist/angelside.min.css) and link it:
 
 ```html
-<link rel="stylesheet" href="dist/angelside.min.css">
+<link rel="stylesheet" href="angelside.min.css">
 ```
+
+**npm: coming soon.** The package is not published yet.
+
+## Use
+
+Write plain HTML:
 
 ```html
 <article>
@@ -22,11 +40,11 @@ Theme it with a few properties:
 :root { --as-primary: #b4552d; --as-radius: 0.3rem; --as-depth: 0.6; }
 ```
 
-Import only what you need:
+Import only what you need, from a copy of `src/` in your project:
 
 ```css
-@import "angelside-css/core.css";
-@import "angelside-css/components/button.css";
+@import "./angelside/core.css";
+@import "./angelside/components/button.css";
 ```
 
 ## Coding agents

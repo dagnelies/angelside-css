@@ -114,21 +114,34 @@ if (!("command" in HTMLButtonElement.prototype)) {
   }
 }
 
+/* Comparisons, in browsers without scroll-driven animations */
+document.addEventListener("input", ({ target }) => {
+  if (target.matches(".compare > input")) target.parentElement.style.setProperty("--as-cut", `${target.value}%`);
+});
+
 /* Playground */
 const playground = $(".playground");
 if (playground) {
   const code = playground.querySelector("pre");
+  const knobs = [...playground.querySelectorAll("[data-knob]")];
+  const styled = $(".compare iframe + iframe"); // a document of its own, so it needs the properties too
+  const roots = () => [document.documentElement, styled?.contentDocument?.documentElement].filter(Boolean);
   const update = () => {
     const lines = [];
-    for (const knob of playground.querySelectorAll("[data-knob]")) {
+    for (const knob of knobs) {
       const value = knob.value + (knob.dataset.unit ?? "");
-      document.documentElement.style.setProperty(knob.dataset.knob, value);
+      for (const root of roots()) root.style.setProperty(knob.dataset.knob, value);
       knob.parentElement.querySelector("output").value = value;
       lines.push(`  ${knob.dataset.knob}: ${value};`);
     }
     code.textContent = `:root {\n${lines.join("\n")}\n}`;
   };
-  playground.addEventListener("input", update);
+  playground.addEventListener("input", ({ target }) => {
+    if (target.name === "preset") target.value.split(" ").forEach((value, i) => (knobs[i].value = value));
+    else for (const preset of playground.elements.preset) preset.checked = false;
+    update();
+  });
+  styled?.addEventListener("load", update);
   playground.addEventListener("reset", () => setTimeout(update));
   update();
 }

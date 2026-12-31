@@ -1,89 +1,137 @@
 <main class="home">
   <section class="hero">
-    <h1>Featherlight simplicity</h1>
-    <p>Angelside makes plain HTML beautiful. Buttons rise, fields sink in, and you hardly write a class.</p>
+    <h1>Plain HTML, in&nbsp;a&nbsp;better&nbsp;light</h1>
+    <p>Angelside is one small stylesheet. Link it, write ordinary HTML, and buttons rise, fields sink in and pages look finished.</p>
     <div class="row">
       <a class="button large" href="getting-started.html">Get started</a>
-      <a class="button soft large" href="templates.html">See the templates</a>
+      <a class="button soft large" href="components.html">See the components</a>
     </div>
   </section>
 
-  <section class="cols-1-3">
-    <article>
-      <header><h3>Sign in</h3></header>
-      <form onsubmit="return false">
-        <label>Email <input type="email" placeholder="ada@example.com"></label>
-        <label>Password <input type="password" value="angelside-css"></label>
-        <label><input type="checkbox" checked> Keep me signed in</label>
-        <div class="row"><button>Sign in</button> <button class="ghost">Forgot it?</button></div>
-        <div class="divider">or</div>
-        <button type="button" class="soft neutral" style="width: 100%">
-          <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
-            <path fill="#ea4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285f4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#fbbc05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-            <path fill="#34a853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          Sign in with Google
-        </button>
-      </form>
-    </article>
-    <article>
-      <header><h3>Deploys</h3> <span class="badge success">Healthy</span></header>
-      <label>Build <progress value="72" max="100"></progress></label>
-      <label>Disk <meter min="0" max="100" low="60" high="85" optimum="20" value="74"></meter></label>
-      <label><input type="checkbox" class="switch" checked> Deploy on push</label>
-      <label><input type="checkbox" class="switch"> Notify the team</label>
-      <p class="note info">Preview is ready.</p>
-    </article>
-    <article>
-      <header><h3>Mixer</h3> <button class="soft small" aria-pressed="true">Live</button></header>
-      <label>Volume <input type="range" value="70"></label>
-      <label>Balance <input type="range" value="45"></label>
-      <fieldset class="tabs">
-        <label><input type="radio" name="band" checked> Low</label>
-        <label><input type="radio" name="band"> High</label>
-      </fieldset>
-      <div class="group"><button class="soft">Mute</button><button>Record</button></div>
-    </article>
+  <section class="wide">
+    <div class="compare" style="--as-cut: 24%">
+      <iframe title="The page without a stylesheet" srcdoc="{{comparePlain}}" tabindex="-1" inert></iframe>
+      <iframe title="The same page with Angelside" srcdoc="{{compareStyled}}" tabindex="-1" inert></iframe>
+      <input type="range" min="0" max="100" value="24" aria-label="Move between plain HTML and Angelside">
+    </div>
+    <p class="caption">The same HTML on both sides. <strong>Drag the handle.</strong></p>
   </section>
 
   <section>
-    <h2>Turn the knobs</h2>
-    <p>Every shade, shadow and gap is computed from a few custom properties. This changes the whole page.</p>
+    <dl class="stats">
+      <div><dt>for everything, gzipped</dt><dd>{{size}}</dd></div>
+      <div><dt>lines of CSS to read</dt><dd>{{lines}}</dd></div>
+      <div><dt>lines of JavaScript</dt><dd>0</dd></div>
+      <div><dt>dependencies</dt><dd>0</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <hgroup>
+      <h2>Move the light, change the mood</h2>
+      <p>Everything is lit from above: things you press are raised, things you fill are carved in. Four properties decide the rest. Try one, and watch this whole page.</p>
+    </hgroup>
     <article>{{playground}}</article>
   </section>
 
   <section>
-    <h2>The markup stays yours</h2>
-    <p>The elements already say what they are, so this card needs no classes at all.</p>
-    <div class="split">
-      <script type="text/html">
+    <hgroup>
+      <h2>Small in every direction</h2>
+      <p>Less to download, less to learn and less to write, for you and for your agent.</p>
+    </hgroup>
+    <div class="bento">
+      <article class="agent">
+        <h3>By AI, for AI</h3>
+        <p>Built with coding agents, and easy for them to use. Short markup leaves little to get wrong, and <a href="getting-started.html#use-it-with-a-coding-agent">a skill</a> teaches them the rest.</p>
+        <div class="split">
+          <ol class="chat">
+            <li class="sent"><p>Make me a card to invite a teammate.</p></li>
+            <li>
+              <p>Here it is. No classes needed.</p>
+              <script type="text/html">
 <article>
-  <header><h3>Invite a teammate</h3></header>
-  <label>Email <input type="email" required></label>
+  <h3>Invite a teammate</h3>
+  <label>Email <input type="email"></label>
   <label><input type="checkbox"> Can edit</label>
-  <footer>
-    <button type="reset">Cancel</button>
-    <button>Send invite</button>
-  </footer>
+  <button>Send invite</button>
 </article>
-      </script>
+              </script>
+            </li>
+          </ol>
+          <article>
+            <h3>Invite a teammate</h3>
+            <label>Email <input type="email"></label>
+            <label><input type="checkbox"> Can edit</label>
+            <button type="button">Send invite</button>
+          </article>
+        </div>
+      </article>
+
+      <article class="mobile">
+        <h3>Mobile first</h3>
+        <p>Pages start as one column and spread out when there is room.</p>
+        <div class="phone" inert><iframe src="demos/landing.html" title="A landing page on a phone" loading="lazy" tabindex="-1"></iframe></div>
+      </article>
+
       <article>
-        <header><h3>Invite a teammate</h3></header>
-        <label>Email <input type="email" required></label>
-        <label><input type="checkbox"> Can edit</label>
-        <footer>
-          <button type="reset">Cancel</button>
-          <button>Send invite</button>
-        </footer>
+        <h3>Modular imports</h3>
+        <p>One file per component. <a href="getting-started.html#import-only-some-components">Take only what you use</a>: these three come to {{someSize}}.</p>
+        <script type="text/css">
+@import "core.css";   /* {{coreSize}} */
+@import "components/button.css";
+@import "components/form.css";
+        </script>
+      </article>
+
+      <article class="modes">
+        <h3>Light and dark</h3>
+        <p>Both are built in and follow the system, or <a href="color-modes.html">your own switch</a>.</p>
+        <div inert>
+          <div data-theme="light"><button>Press</button> <input type="text" value="Day" aria-label="Light field"> <input type="checkbox" class="switch" checked aria-label="Light switch"></div>
+          <div data-theme="dark"><button>Press</button> <input type="text" value="Night" aria-label="Dark field"> <input type="checkbox" class="switch" checked aria-label="Dark switch"></div>
+        </div>
       </article>
     </div>
   </section>
 
-  <section id="components">
-    <h2>Components</h2>
-    <p>Each one is a small file of its own, so you can take only what you need. Or see <a href="components.html">all of them on one page</a>.</p>
+  <section>
+    <hgroup>
+      <h2>Start from a finished page</h2>
+      <p>Copy one of the <a href="templates.html">templates</a>, or put a page together from <a href="blocks.html">blocks</a>.</p>
+    </hgroup>
+    <div class="cols-1-3">
+      <article class="template">
+        <div class="browser" data-url="dashboard.html" inert><iframe src="demos/dashboard.html" title="Dashboard" loading="lazy" tabindex="-1"></iframe></div>
+        <h3><a href="demos/dashboard.html">Dashboard</a></h3>
+      </article>
+      <article class="template">
+        <div class="browser" data-url="checkout.html" inert><iframe src="demos/checkout.html" title="Checkout" loading="lazy" tabindex="-1"></iframe></div>
+        <h3><a href="demos/checkout.html">Checkout</a></h3>
+      </article>
+      <article class="template">
+        <div class="browser" data-url="article.html" inert><iframe src="demos/article.html" title="Article" loading="lazy" tabindex="-1"></iframe></div>
+        <h3><a href="demos/article.html">Article</a></h3>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <hgroup>
+      <h2>All the parts, none of the script</h2>
+      <p>Dialogs, menus, tabs and carousels run on what the browser already has. Your own CSS <a href="getting-started.html#override-anything">always wins</a> over ours.</p>
+    </hgroup>
+    <div class="component-list">
 {{components}}
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>One line, and the light is on</h2>
+    <script type="text/html"><link rel="stylesheet" href="angelside.min.css"></script>
+    <div class="row">
+      <a class="button soft large" href="dist/angelside.min.css" download>Download the CSS</a>
+      <a class="button soft large" href="https://github.com/dagnelies/angelside-css">View on GitHub</a>
+    </div>
+    <p>npm package: coming soon.</p>
   </section>
 </main>
