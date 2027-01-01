@@ -228,13 +228,15 @@ Set these on `:root`. Everything else is computed from them.
 :root {
   --as-primary: #b4552d;
   --as-radius: 0.3rem;  /* default 0.75rem */
-  --as-space: 0.9rem;   /* default 1rem; padding and gaps */
+  --as-space: 0.9rem;   /* default 0.75rem; padding and gaps */
   --as-depth: 0.6;      /* default 1; 0 is flat, 2 is dramatic */
   --as-width: 60rem;    /* default 72rem; page content */
 }
 ```
 
 Also available: `--as-font`, `--as-font-heading`, `--as-font-mono`, and the colours `--as-success`, `--as-warning`, `--as-danger`, `--as-info`.
+
+From 48rem wide, `1rem` is 15px, to keep pages compact. Phones keep 16px.
 
 To theme one part, set them in its `style` attribute. When you set them from a stylesheet instead, also add an empty `data-theme` attribute to that element. Without it, the derived colours keep their old values.
 

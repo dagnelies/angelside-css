@@ -8,6 +8,6 @@
 
     & > div { flex: 1 1 auto; display: flex; flex-direction: column-reverse; }
     & dt { font-weight: 400; color: var(--as-text-color-muted); }
-    & dd { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; color: var(--as-primary-text-color); text-shadow: 0 1px 0 var(--as-highlight-color); }
+    & dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; color: var(--as-primary-text-color); text-shadow: 0 1px 0 var(--as-highlight-color); }
   }
 }

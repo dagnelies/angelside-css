@@ -8,11 +8,14 @@
     accent-color: var(--as-primary);
   }
 
+  /* Compact where there is a pointer and room. Phones keep 16px: iOS zooms into inputs with smaller text. */
+  @media (min-width: 48rem) { html { font-size: 93.75%; } }
+
   body {
     margin: 0;
     min-height: 100vh;
     min-height: 100dvh;
-    font: 1rem/1.6 var(--as-font);
+    font: 1rem/1.5 var(--as-font);
     color: var(--as-text-color);
     background: var(--as-page-background);
   }
@@ -39,10 +42,10 @@
     text-wrap: balance;
     text-shadow: 0 1px 0 var(--as-highlight-color);
   }
-  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: var(--as-space); }
-  h2 { font-size: 1.75rem; letter-spacing: -0.022em; }
-  h3 { font-size: 1.3rem; }
-  h4 { font-size: 1.1rem; }
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: var(--as-space); }
+  h2 { font-size: 1.5rem; letter-spacing: -0.022em; }
+  h3 { font-size: 1.2rem; }
+  h4 { font-size: 1.05rem; }
   h5, h6 { font-size: 1rem; }
   /* The main title is lit from above too: the gradient shows through its letters.
      Only on screen, because printers and forced colours drop backgrounds, and the text with them. */
@@ -95,7 +98,7 @@
   pre {
     padding: var(--as-space) calc(var(--as-space) * 1.25);
     overflow-x: auto;
-    line-height: 1.6;
+    line-height: 1.5;
     tab-size: 2;
     border-radius: var(--as-radius);
     background: var(--as-sunk-background);

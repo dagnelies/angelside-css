@@ -18,7 +18,7 @@ Set them on `:root`, after or before Angelside is loaded.
 | `--as-success` `--as-warning` `--as-danger` `--as-info` | | The [colour classes](colors.html) |
 | `--as-depth` | `1` | Strength of all shadows and gradients. `0` is flat, `2` is dramatic |
 | `--as-radius` | `0.75rem` | Corners. Cards are a bit rounder, small controls a bit tighter |
-| `--as-space` | `1rem` | Padding, gaps and margins |
+| `--as-space` | `0.75rem` | Padding, gaps and margins |
 | `--as-width` | `72rem` | Maximum width of page content |
 | `--as-font` `--as-font-heading` `--as-font-mono` | System fonts | Typefaces |
 
@@ -29,6 +29,8 @@ Set them on `:root`, after or before Angelside is loaded.
   --as-depth: 0.6;
 }
 ```
+
+On screens from `48rem` wide, `1rem` is 15px instead of 16px, so that pages stay compact. For larger text everywhere, set `html { font-size: 100%; }`.
 
 Text on the primary colour turns black or white by itself, depending on how light that colour is.
 

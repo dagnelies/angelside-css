@@ -46,7 +46,7 @@ nav[aria-label="Documentation"] {
   & details:last-child { border: 0; }
   & details::details-content { padding: 0; }
   & details[open] { padding-bottom: 0.75rem; }
-  & summary { padding: 0.75rem; }
+  & summary { padding: 0.5rem 0.75rem; }
   & a { display: flex; align-items: center; gap: 0.7rem; }
   & :is(a, summary):focus-visible { outline-offset: -3px; } /* the accordion clips what is outside */
   & svg { flex: none; width: 1.2rem; height: 1.2rem; }
@@ -55,22 +55,22 @@ nav[aria-label="Documentation"] {
 
 /* Home: the light comes from above here too. */
 .home { background: radial-gradient(ellipse 55rem 34rem at 50% -6rem, light-dark(rgb(255 255 255 / 0.95), color-mix(in oklab, var(--as-primary) 38%, transparent)), transparent) no-repeat; }
-.home > section + section { margin-top: clamp(4rem, 9vw, 7rem); }
+.home > section + section { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .home > .hero { padding-bottom: 0; & h1 { max-width: 13em; margin-inline: auto; } }
 .home > .hero + .wide { max-width: 78rem; margin-top: 3rem; }
 .home hgroup { max-width: 44rem; margin: 0 auto calc(var(--as-space) * 2.5); text-align: center; text-wrap: balance; }
-.home hgroup h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); }
-.home .stats { justify-content: space-around; & dd { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.5rem); } }
+.home hgroup h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem); }
+.home .stats { justify-content: space-around; & dd { font-size: clamp(2rem, 1.5rem + 2vw, 2.5rem); } }
 .home > .cta {
   & .code { width: fit-content; max-width: 100%; margin: calc(var(--as-space) * 1.5) auto; text-align: start; text-shadow: none; }
   & .code pre { padding-inline-end: 5.5rem; }
-  & h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); }
+  & h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem); }
   & > p { margin-top: var(--as-space); }
 }
 
 /* The slider at the top holds two copies of one page, and opens with a sweep. */
 .home .wide .compare {
-  height: 48.5rem;
+  height: 40rem;
   box-shadow: var(--as-floating-shadow);
   & > iframe:first-child { color-scheme: light; background: #fff; }
   @media (prefers-reduced-motion: no-preference) {
@@ -150,10 +150,10 @@ nav[aria-label="Documentation"] {
     background: linear-gradient(90deg, var(--as-raised-background-color), color-mix(in oklab, var(--as-raised-background-color) 82%, transparent));
     box-shadow: calc(var(--as-depth) * 1px) 0 calc(var(--as-depth) * 3px) var(--as-shadow-color), calc(var(--as-depth) * 2px) 0 calc(var(--as-depth) * 8px) var(--as-shadow-color);
   }
-  .site-nav nav { position: sticky; top: 4rem; width: 15rem; margin-inline-start: auto; padding: 2rem 1.25rem 2rem 0.25rem; }
-  .doc, .gallery { padding: 3rem 0 3rem 2.5rem; }
+  .site-nav nav { position: sticky; top: 3rem; width: 15rem; margin-inline-start: auto; padding: 1.25rem 1.25rem 1.25rem 0.25rem; }
+  .doc, .gallery { padding: 2rem 0 2rem 2rem; }
 }
-.site-nav nav, .toc { max-height: calc(100dvh - 4rem); overflow-y: auto; scrollbar-width: thin; }
+.site-nav nav, .toc { max-height: calc(100dvh - 3rem); overflow-y: auto; scrollbar-width: thin; }
 .doc { display: grid; gap: 3rem; }
 .doc > div { min-width: 0; max-width: 52rem; }
 .toc { display: none; font-size: 0.875rem; }
@@ -175,8 +175,8 @@ nav[aria-label="Documentation"] {
 .anchor { text-decoration: none; opacity: 0; }
 :is(h2, h3):hover .anchor, .anchor:focus-visible { opacity: 0.7; }
 .toc h2, .site-nav h2:first-child { margin-top: 0; }
-:is(.demo, .code, .note) + :is(h2, h3) { margin-top: 2.5rem; }
-.pager { margin-top: 4rem; }
+:is(.demo, .code, .note) + :is(h2, h3) { margin-top: 2rem; }
+.pager { margin-top: 3rem; }
 .pager > [rel="next"] { margin-inline-start: auto; }
 
 .code { position: relative; margin-bottom: var(--as-space); border-radius: var(--as-radius); background: none; }
