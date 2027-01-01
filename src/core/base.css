@@ -44,6 +44,23 @@
   h3 { font-size: 1.3rem; }
   h4 { font-size: 1.1rem; }
   h5, h6 { font-size: 1rem; }
+  /* The main title is lit from above too: the gradient shows through its letters.
+     Only on screen, because printers and forced colours drop backgrounds, and the text with them. */
+  @media screen and (forced-colors: none) {
+    h1 {
+      --as-title-tint: color-mix(in oklab, currentColor, var(--as-primary-text-color) min(var(--as-depth) * 110%, 100%));
+      /* Room for descenders and the hook of a j, which the gradient would not reach */
+      padding: 0 0 0.15em 0.08em;
+      margin-inline-start: -0.08em;
+      margin-bottom: calc(var(--as-space) - 0.15em);
+      background: linear-gradient(light-dark(var(--as-title-tint), currentColor) 20%, light-dark(currentColor, var(--as-title-tint)) 85%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent; /* unlike color, this leaves currentColor for the gradient */
+      text-shadow: none; /* it would cover the gradient */
+      filter: drop-shadow(0 1px 0 var(--as-highlight-color)) drop-shadow(0 calc(var(--as-depth) * 2px) calc(var(--as-depth) * 3px) var(--as-shadow-color));
+    }
+    h1 * { -webkit-text-fill-color: currentColor; } /* links, marks and emoji keep their own colours */
+  }
   :where(p, ul, ol, dl, pre, figure, table, blockquote, details) + :is(h2, h3, h4) { margin-top: calc(var(--as-space) * 2); }
 
   hgroup > :not(h1, h2, h3, h4, h5, h6) { margin: 0; color: var(--as-text-color-muted); font-size: 1.1em; text-wrap: pretty; }

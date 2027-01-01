@@ -148,8 +148,8 @@ const { Foundation, ...groups } = categories;
 categories.Foundation = Foundation.filter((slug) => slug !== "layout"); // nothing to look at on the components page
 const components = Object.values(groups).flat().map((slug) => `<a href="${slug}.html">${icon(slug)}${bySlug[slug].title}</a>`).join("\n");
 // One page, with and without the stylesheet, for the slider at the top.
-const compare = (head) => escape(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Fernhill</title>${head}<body>${read("docs/compare.html")}`);
-write("index", "Angelside CSS · Plain HTML, in a better light", fill(home, {
+const compare = (head) => escape(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Just plain HTML</title>${head}<body>${read("docs/compare.html")}`);
+write("index", "Angelside CSS", fill(home, {
   ...shared,
   components,
   comparePlain: compare(""),

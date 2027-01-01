@@ -1,33 +1,36 @@
 <header>
-  <a href="#">Fernhill</a>
+  <a href="#">Plain Page</a>
   <nav>
     <ul>
-      <li><a href="#" aria-current="page">Trips</a></li>
-      <li><a href="#">Friends</a></li>
+      <li><a href="#" aria-current="page">Home</a></li>
+      <li><a href="#">About</a></li>
     </ul>
   </nav>
 </header>
 <main>
   <section class="hero">
-    <h1>Weekend in the hills</h1>
-    <p>Three days, two huts and one very long ridge. Pick your night and save a bed.</p>
+    <h1>Just plain HTML</h1>
+    <p>Elements you already know. The stylesheet does the rest.</p>
   </section>
   <div class="cols-1-2">
     <article>
-      <header><h3>Save a bed</h3></header>
+      <header><h3>An ordinary form</h3></header>
       <label>Name <input type="text" value="Ada"></label>
-      <label>Hut
-        <select><option>Larch hut, 1,840 m</option><option>Ridge hut, 2,310 m</option></select>
+      <label>Favourite element
+        <select><option>&lt;button&gt;</option><option>&lt;details&gt;</option><option>&lt;dialog&gt;</option></select>
       </label>
-      <label><input type="checkbox" checked> Dinner at the hut</label>
-      <footer><button type="reset">Cancel</button> <button>Save my bed</button></footer>
+      <label><input type="checkbox" checked> I write my own HTML</label>
+      <footer><button type="reset">Reset</button> <button>Send</button></footer>
     </article>
     <article>
-      <header><h3>Getting ready</h3></header>
-      <label>Beds taken <progress value="68" max="100"></progress></label>
-      <label>Pace <input type="range" value="35"></label>
-      <details open><summary>What to pack</summary>Boots, a warm layer and <mark>a head torch</mark>.</details>
-      <details><summary>How to get there</summary>Take the first bus.</details>
+      <header><h3>Nothing up our sleeves</h3></header>
+      <label>HTML you already know <progress value="95" max="100"></progress></label>
+      <label>Effort <input type="range" value="15"></label>
+      <table>
+        <tr><th>Classes</th><td><mark>Two</mark>, for the layout</td></tr>
+        <tr><th>JavaScript</th><td>None</td></tr>
+        <tr><th>Build step</th><td>None</td></tr>
+      </table>
     </article>
   </div>
 </main>

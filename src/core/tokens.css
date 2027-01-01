@@ -9,9 +9,9 @@
     --as-danger: #c2352f;
     --as-info: #2a69b5;
 
-    --as-radius: 0.65rem;
-    --as-space: 0.9rem;
-    --as-depth: 0.8; /* 0 = flat, 2 = dramatic */
+    --as-radius: 0.75rem;
+    --as-space: 1rem;
+    --as-depth: 1; /* 0 = flat, 2 = dramatic */
     --as-width: 72rem;
 
     --as-font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;

@@ -64,6 +64,7 @@ To load only parts, import `core.css` from the copied source, followed by `compo
 | `<figure><table>` | Table that scrolls sideways on phones. With `max-height` on the figure, the header stays in view |
 | `<figure><blockquote>` + `<figcaption>` | Customer review |
 | `<progress>`, `<meter>` | Bars. Without `value`, progress is animated |
+| `<h1>` | Title with a gradient. Wrap an emoji in it in `<span>`, or it loses its colours |
 | `<hgroup>` | Heading with a subtitle in `<p>` |
 | `<hr>`, `<kbd>`, `<mark>`, `<pre><code>`, `<blockquote>`, `<dl>` | Styled as you would expect |
 
@@ -226,9 +227,9 @@ Set these on `:root`. Everything else is computed from them.
 ```css
 :root {
   --as-primary: #b4552d;
-  --as-radius: 0.3rem;  /* default 0.65rem */
-  --as-space: 1rem;     /* default 0.9rem; padding and gaps */
-  --as-depth: 0.6;      /* default 0.8; 0 is flat, 2 is dramatic */
+  --as-radius: 0.3rem;  /* default 0.75rem */
+  --as-space: 0.9rem;   /* default 1rem; padding and gaps */
+  --as-depth: 0.6;      /* default 1; 0 is flat, 2 is dramatic */
   --as-width: 60rem;    /* default 72rem; page content */
 }
 ```

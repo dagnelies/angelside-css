@@ -11,6 +11,7 @@
     box-shadow: var(--as-raised-shadow);
 
     & :is(h1, h2, h3) { text-shadow: inherit; }
+    & h1 { background: none; -webkit-text-fill-color: currentColor; filter: none; } /* its gradient is made for the page background */
     & > p { max-width: 40rem; margin-inline: auto; text-wrap: balance; }
     & > .row { justify-content: center; }
     & :is(p, small) { color: inherit; }

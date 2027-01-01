@@ -16,9 +16,9 @@ Set them on `:root`, after or before Angelside is loaded.
 | --- | --- | --- |
 | `--as-primary` | `#087cbc` | Buttons, links, selection, and the faint tint in every neutral |
 | `--as-success` `--as-warning` `--as-danger` `--as-info` | | The [colour classes](colors.html) |
-| `--as-depth` | `0.8` | Strength of all shadows and gradients. `0` is flat, `2` is dramatic |
-| `--as-radius` | `0.65rem` | Corners. Cards are a bit rounder, small controls a bit tighter |
-| `--as-space` | `0.9rem` | Padding, gaps and margins |
+| `--as-depth` | `1` | Strength of all shadows and gradients. `0` is flat, `2` is dramatic |
+| `--as-radius` | `0.75rem` | Corners. Cards are a bit rounder, small controls a bit tighter |
+| `--as-space` | `1rem` | Padding, gaps and margins |
 | `--as-width` | `72rem` | Maximum width of page content |
 | `--as-font` `--as-font-heading` `--as-font-mono` | System fonts | Typefaces |
 

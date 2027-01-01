@@ -11,6 +11,8 @@ Text elements are styled directly, with one consistent vertical rhythm.
 <h4>Heading four</h4>
 ```
 
+The `<h1>` is lit from above in the primary colour, and plain when `--as-depth` is `0`. Elements inside it keep their own colour, so wrap an emoji in a `<span>`. For a plain title, set `-webkit-text-fill-color: currentColor`.
+
 Add a subtitle with `<hgroup>`:
 
 ```html demo
