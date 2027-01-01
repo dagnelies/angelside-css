@@ -94,8 +94,10 @@ rmSync("site", { recursive: true, force: true });
 mkdirSync("site/assets", { recursive: true });
 cpSync("demos", "site/demos", { recursive: true });
 // The Markdown template shows what any converter produces, so the README gets a plain one without the rules above.
-// Its relative links only work in the repository.
-const readme = read("README.md").replace(/\]\((?!https?:|#)/g, "](https://github.com/dagnelies/angelside-css/blob/main/");
+// Its relative paths only work in the repository.
+const readme = read("README.md")
+  .replace('src="docs/', 'src="../')
+  .replace(/\]\((?!https?:|#)/g, "](https://github.com/dagnelies/angelside-css/blob/main/");
 writeFileSync("site/demos/markdown.html", `<!doctype html>
 <html lang="en">
 <head>
@@ -106,7 +108,7 @@ writeFileSync("site/demos/markdown.html", `<!doctype html>
 </head>
 <body style="--as-width: 46rem">
 <main>
-${new MarkdownIt().render(readme)}</main>
+${new MarkdownIt({ html: true }).render(readme)}</main>
 </body>
 </html>
 `);

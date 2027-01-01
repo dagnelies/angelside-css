@@ -56,7 +56,7 @@ nav[aria-label="Documentation"] {
 /* Home: the light comes from above here too. */
 .home { background: radial-gradient(ellipse 55rem 34rem at 50% -6rem, light-dark(rgb(255 255 255 / 0.95), color-mix(in oklab, var(--as-primary) 38%, transparent)), transparent) no-repeat; }
 .home > section + section { margin-top: clamp(3rem, 6vw, 4.5rem); }
-.home > .hero { padding-bottom: 0; & h1 { max-width: 13em; margin-inline: auto; } }
+.home > .hero { padding-bottom: 0; & h1 { max-width: 13em; margin-inline: auto; } & h1 img { width: 1.1em; margin-inline-end: 0.1em; } }
 .home > .hero + .wide { max-width: 78rem; margin-top: 3rem; }
 .home hgroup { max-width: 44rem; margin: 0 auto calc(var(--as-space) * 2.5); text-align: center; text-wrap: balance; }
 .home hgroup h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem); }

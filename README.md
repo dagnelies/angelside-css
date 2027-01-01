@@ -1,4 +1,4 @@
-# Angelside CSS
+# <img src="docs/assets/logo.svg" alt="" width="36" height="36" align="center"> Angelside CSS
 
 **Featherlight simplicity.** A small, classless-first CSS framework. Buttons and cards are raised, fields and code are carved in. No JavaScript.
 
