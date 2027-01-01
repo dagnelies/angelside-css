@@ -76,10 +76,10 @@ It suits short content, such as fields or figures. A long paragraph wants a whol
 
 ## Sidebar
 
-`.sidebar` puts an `<aside>` before or after the content, depending on the order in the HTML. The aside sticks while scrolling, and stacks on small screens. `--as-aside` sets its width.
+`.with-sidebar` puts an `<aside>` before or after the content, depending on the order in the HTML. The aside sticks while scrolling, and stacks on small screens. `--as-aside` sets its width.
 
 ```html
-<main class="sidebar" style="--as-aside: 14rem">
+<main class="with-sidebar" style="--as-aside: 14rem">
   <aside><nav>…</nav></aside>
   <div>…</div>
 </main>

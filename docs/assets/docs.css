@@ -137,7 +137,7 @@ nav[aria-label="Documentation"] {
 
 /* The sidebar is a panel in the navbar's material, reaching the window's edge while its links stay on the page grid. */
 @media (width >= 56rem) {
-  main.sidebar {
+  main.with-sidebar {
     --gutter: max(var(--as-space) * 1.25, (100% - var(--as-width)) / 2);
     grid-template-columns: calc(var(--gutter) + 15rem) minmax(0, 1fr) var(--gutter);
     gap: 0;

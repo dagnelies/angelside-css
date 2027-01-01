@@ -151,7 +151,7 @@ pages.forEach(({ slug, source, parts, title }, i) => {
   const toc = parts.filter((s) => s.level === "h2");
   const link = (page, rel, text) => page ? `<a class="button soft" rel="${rel}" href="${page.slug}.html">${text}</a>` : "";
   const [prev, next] = [pages[i - 1], pages[i + 1]];
-  write(slug, `${title} · Angelside`, `<main class="sidebar">
+  write(slug, `${title} · Angelside`, `<main class="with-sidebar">
 <aside class="site-nav">${navigation(slug, "sidebar")}</aside>
 <div class="doc">
 <div>${fill(md.render(source), shared)}
@@ -200,7 +200,7 @@ const blocks = md.parse(read("docs/blocks.md"), {});
 const blockParts = sections(blocks, "blocks");
 const blockLinks = blockParts.slice(1).map(({ level, title, url }) =>
   level === "h2" ? `</ul><h2>${title}</h2><ul>` : `<li><a href="${url}">${title}</a></li>`).join("").replace("</ul>", "");
-write("blocks", "Blocks · Angelside", `<main class="sidebar">
+write("blocks", "Blocks · Angelside", `<main class="with-sidebar">
 <aside class="site-nav"><nav aria-label="On this page">${blockLinks}</ul></nav></aside>
 <div class="gallery">${md.renderer.render(blocks, md.options, {})}</div></main>`);
 

@@ -60,7 +60,7 @@
   :is([class^="cols-"], [class*=" cols-"], .row, .split):not(:last-child) { margin-bottom: calc(var(--as-space) * 1.25); }
 
   /* <aside> beside the content, stacked on small screens. */
-  .sidebar {
+  .with-sidebar {
     display: grid;
     gap: calc(var(--as-space) * 2.5);
     & > * { min-width: 0; }

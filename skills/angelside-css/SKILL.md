@@ -99,7 +99,7 @@ Native validation shows by itself once a field was used.
 | `.cols-1-2-3` | Equal columns on small, medium (48rem) and large (64rem) screens |
 | `.cols-auto` | Columns as wide as their content, wrapping. For fields and figures, not for text |
 | `.row` | Side by side, wrapping |
-| `.sidebar` | `<aside>` next to one content element. Width: `--as-aside` |
+| `.with-sidebar` | `<aside>` next to one content element. Width: `--as-aside` |
 | `.split` | Two halves, such as text and picture |
 | `.hero` | Centred introduction with a large `<h1>` |
 
