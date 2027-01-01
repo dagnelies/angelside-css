@@ -23,7 +23,7 @@
   "scripts": {
     "build": "node build.mjs",
     "prepack": "npm run build",
-    "dev": "node --watch-path=src --watch-path=docs --watch-path=demos build.mjs"
+    "dev": "node --watch-path=src --watch-path=docs --watch-path=demos --watch-path=README.md build.mjs"
   },
   "devDependencies": {
     "lightningcss": "^1.33.0",

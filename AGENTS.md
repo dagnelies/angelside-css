@@ -19,7 +19,7 @@ Open `site/index.html` directly; no server is needed. Never edit `dist/` or `sit
 - `docs/pages/*.md`: docs, one page per component. `docs/assets/` holds styles and scripts for the docs site only
 - `docs/home.html`, `components.html` (every component at a glance), `templates.html`, `blocks.md`: the other pages of the site, also in `MAIN` in `build.mjs`
 - `docs/compare.html`: the page behind the slider on the home page, shown with and without the stylesheet
-- `demos/*.html`: complete example pages, shown on the Templates page
+- `demos/*.html`: complete example pages, shown on the Templates page. The Markdown one is `README.md`, converted by the build
 - `skills/angelside-css/SKILL.md`: written by hand, for agents that build pages with the framework
 - `build.mjs`: the whole build, including the docs navigation (`NAV`)
 

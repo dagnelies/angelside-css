@@ -93,6 +93,23 @@ function sections(tokens, slug) {
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site/assets", { recursive: true });
 cpSync("demos", "site/demos", { recursive: true });
+// The Markdown template shows what any converter produces, so the README gets a plain one without the rules above.
+// Its relative links only work in the repository.
+const readme = read("README.md").replace(/\]\((?!https?:|#)/g, "](https://github.com/dagnelies/angelside-css/blob/main/");
+writeFileSync("site/demos/markdown.html", `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README · Angelside</title>
+<link rel="stylesheet" href="../dist/angelside.css">
+</head>
+<body style="--as-width: 46rem">
+<main>
+${new MarkdownIt().render(readme)}</main>
+</body>
+</html>
+`);
 cpSync("dist", "site/dist", { recursive: true });
 cpSync("docs/assets", "site/assets", { recursive: true });
 
