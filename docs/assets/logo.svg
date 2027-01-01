@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <linearGradient id="a" x2="0" y2="1"><stop stop-color="#008bb8"/><stop offset="1" stop-color="#066da6"/></linearGradient>
-  <!-- A default button: border, gradient, and the light on its top edge. Drawn to match at about 54px, its size on the home page. -->
+  <!-- A default button: border, gradient, and the light on its top edge. Drawn to match a button at about 54px. -->
   <rect width="32" height="32" rx="7" fill="#045786"/>
   <rect x=".6" y=".6" width="30.8" height="30.8" rx="6.4" fill="url(#a)"/>
   <path fill="#fff" fill-opacity=".25" d="M.6 7A6.4 6.4 0 0 1 7 .6H25A6.4 6.4 0 0 1 31.4 7V7.6A6.4 6.4 0 0 0 25 1.2H7A6.4 6.4 0 0 0 .6 7.6z"/>

@@ -228,7 +228,7 @@ Set these on `:root`. Everything else is computed from them.
 :root {
   --as-primary: #b4552d;
   --as-radius: 0.3rem;  /* default 0.75rem */
-  --as-space: 0.9rem;   /* default 0.75rem; padding and gaps */
+  --as-space: 0.7rem;   /* default 0.85rem; padding and gaps */
   --as-depth: 0.6;      /* default 1; 0 is flat, 2 is dramatic */
   --as-width: 60rem;    /* default 72rem; page content */
 }

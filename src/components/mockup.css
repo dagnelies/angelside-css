@@ -1,7 +1,7 @@
 /* .phone and .browser frame a screenshot or live markup. They clip rather than hide, so that .reveal works inside. */
 @layer angelside.components {
   .phone {
-    --as-space: 0.55rem;
+    --as-space: 0.6rem;
     position: relative;
     width: min(100%, var(--as-phone, 17rem));
     aspect-ratio: 9 / 19;
