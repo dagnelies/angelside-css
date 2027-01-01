@@ -1,0 +1,56 @@
+/* .calendar on a <table> with a row per week. A day is plain text, a link, a button, or a label with a radio or checkbox. */
+@layer angelside.components {
+  .calendar {
+    width: 100%;
+    max-width: 21rem;
+    padding: calc(var(--as-space) * 0.5);
+    border: 1px solid var(--as-border-color);
+    border-radius: var(--as-radius);
+    border-spacing: 2px;
+    table-layout: fixed;
+    background: var(--as-raised-background);
+    box-shadow: var(--as-raised-shadow);
+
+    & :is(th, td) { padding: 0; text-align: center; }
+    & th { height: 2rem; font-size: 0.8125rem; font-weight: 600; color: var(--as-text-color-muted); background: none; }
+    & td { height: 2.25rem; border: 1px solid transparent; border-radius: min(var(--as-radius), 0.6rem); }
+    & tr:hover { background: none; } /* a row is no unit here */
+    & td[aria-current] { border-color: var(--as-primary-text-color); font-weight: 700; color: var(--as-primary-text-color); }
+
+    & td > :is(a, button, label) {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 2.25rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: calc(min(var(--as-radius), 0.6rem) - 1px);
+      font-weight: inherit;
+      text-decoration: none;
+      text-shadow: none;
+      color: inherit;
+      background: none;
+      box-shadow: none;
+      cursor: pointer;
+      &:hover { background: color-mix(in oklab, var(--as-primary) 14%, transparent); }
+    }
+    & td > a { font-weight: 600; color: var(--as-primary-text-color); background: var(--as-tinted-background); }
+    & td > :is([aria-pressed="true"], :has(:checked)) {
+      color: var(--as-filled-text-color);
+      text-shadow: var(--as-filled-text-shadow);
+      background: var(--as-filled-background);
+      box-shadow: var(--as-filled-shadow);
+    }
+    & td > :is(:disabled, :has(:disabled)) { opacity: 0.45; text-decoration: line-through; pointer-events: none; }
+    & label:has(:focus-visible) { outline: var(--as-focus-outline); outline-offset: 2px; }
+    & label > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+    @media (forced-colors: active) {
+      & td > :is([aria-pressed="true"], :has(:checked)) { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+    }
+  }
+  /* A card is surface enough. */
+  :is(article, .card, dialog, [popover]) > .calendar { max-width: none; padding: 0; border: 0; background: none; box-shadow: none; }
+}

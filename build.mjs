@@ -16,7 +16,7 @@ const NAV = {
   Navigation: ["nav", "navbar", "tabs", "steps"],
   Overlays: ["dialog", "menu", "tooltip", "toast"],
   Content: ["card", "details", "chat", "note", "badge", "avatar", "icon"],
-  Data: ["table", "list", "tree", "timeline", "progress"],
+  Data: ["table", "calendar", "list", "tree", "timeline", "progress"],
   "Landing page": ["cta", "stats", "carousel", "compare", "review", "mockup", "reveal"],
 };
 

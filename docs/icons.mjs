@@ -14,6 +14,7 @@ export default {
   card: "M4 5h16v14H4zM4 10h16M8 15h5",
   table: "M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14",
   nav: `${circle}M15.5 8.5l-2 5-5 2 2-5z`,
+  calendar: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2",
   tabs: "M3 9h18v11H3zM3 9V5h7v4M10 5h7v4",
   details: "M4 6h16M4 12h8M4 18h8M15 13l2.5 3 2.5-3",
   dialog: "M8 4h13v10H8zM16 14v6H3V9h5",

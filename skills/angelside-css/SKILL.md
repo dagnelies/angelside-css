@@ -140,6 +140,7 @@ These are all the column classes: `.cols-2`, `.cols-3`, `.cols-1-2`, `.cols-1-3`
 | Class | Use |
 | --- | --- |
 | `.list` | Rows: `<ul class="list"><li><span class="avatar">AL</span> <div><strong>Ada</strong> <small>Owner</small></div> <button class="soft small">Edit</button></li></ul>`. A lone `<a>` in a row makes all of it clickable |
+| `.calendar` | `<table class="calendar">`, one `<tr>` per week, `<th abbr="Monday">Mo</th>` in the head, `colspan` to skip to the first day. Today: `aria-current="date"` on the `<td>`. A day is text, an `<a>` (has something to open; a colour class on the `<td>` colours it), a `<label><input type="radio" name="day" value="2026-04-09">9</label>` to pick one, or a `<button aria-pressed>` for scripts |
 | `.tree` | Nested `<ul class="tree">`. A branch is `<li><details><summary>src</summary><ul>…</ul></details></li>` |
 | `.timeline` | `<ol class="timeline"><li class="success"><time>9:41</time> <strong>Delivered</strong> <p>…</p></li></ol>` |
 | `.chat` | `<ol class="chat"><li class="sent"><p>Hello</p> <small>9:41</small></li></ol>`. `.sent` marks your own |
