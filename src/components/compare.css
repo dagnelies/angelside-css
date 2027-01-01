@@ -16,21 +16,26 @@
     & > :is(img, video, iframe) { width: 100%; height: 100%; border: 0; object-fit: cover; }
     & > :nth-child(2) { clip-path: inset(0 0 0 var(--as-cut)); }
 
-    /* The input lies unseen over everything, so a drag can start anywhere. Its position is physical, like that of the cut. */
+    /* The input lies unseen over everything, so a mouse can drag from anywhere.
+       It sticks out by half a thumb on both sides, so that the thumb is centred on the cut all the way. */
     & > [type="range"] {
       z-index: 1;
       appearance: none;
-      width: 100%;
+      --as-thumb: 4rem; /* more than the handle, which stops short of the edges */
+      width: calc(100% + var(--as-thumb));
       height: 100%;
+      margin-inline: calc(var(--as-thumb) / -2);
       padding: 0;
       overflow: hidden; /* makes it the scroller that the timeline of its thumb measures against */
-      direction: ltr;
+      direction: ltr; /* the cut is measured from the left too */
       opacity: 0;
       cursor: ew-resize;
       touch-action: pan-y;
-      /* As thin as can be, so that the cut is right under the pointer. */
-      &::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; border: 0; view-timeline: --as-compare inline; }
-      &::-moz-range-thumb { width: 1px; height: 1px; border: 0; }
+      /* On touch screens only the thumb reacts: a swipe anywhere else has to scroll the page. */
+      @media (pointer: coarse) { pointer-events: none; }
+      &::-webkit-slider-runnable-track { height: var(--as-thumb); }
+      &::-webkit-slider-thumb { appearance: none; width: var(--as-thumb); height: var(--as-thumb); margin: 0; border: 0; pointer-events: auto; view-timeline: --as-compare inline; }
+      &::-moz-range-thumb { width: var(--as-thumb); height: var(--as-thumb); border: 0; pointer-events: auto; }
     }
 
     /* The line and the handle */

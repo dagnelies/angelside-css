@@ -86,9 +86,18 @@
       <article class="modes">
         <h3>Light and dark</h3>
         <p>Both are built in and follow the system, or <a href="color-modes.html">your own switch</a>.</p>
-        <div inert>
-          <div data-theme="light"><button>Press</button> <input type="text" value="Day" aria-label="Light field"> <input type="checkbox" class="switch" checked aria-label="Light switch"></div>
-          <div data-theme="dark"><button>Press</button> <input type="text" value="Night" aria-label="Dark field"> <input type="checkbox" class="switch" checked aria-label="Dark switch"></div>
+        <div class="compare">
+          <div data-theme="light" inert>
+            <label>City <input type="text" value="Lisbon"></label>
+            <label><input type="checkbox" class="switch" checked> Remind me</label>
+            <button>Save trip</button>
+          </div>
+          <div data-theme="dark" inert>
+            <label>City <input type="text" value="Lisbon"></label>
+            <label><input type="checkbox" class="switch" checked> Remind me</label>
+            <button>Save trip</button>
+          </div>
+          <input type="range" aria-label="Compare light and dark">
         </div>
       </article>
     </div>

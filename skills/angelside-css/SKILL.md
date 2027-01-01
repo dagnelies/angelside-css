@@ -73,7 +73,7 @@ Because `<article>` is a card, put long-form text straight into `<main>`.
 
 | Attribute | Effect |
 | --- | --- |
-| `aria-current` | Current item in any `<nav>`, `.list`, `.tree` or `.stepper` |
+| `aria-current` | Current item in any `<nav>`, `.list`, `.tree` or `.steps` |
 | `aria-busy="true"` | Spinner, on any element |
 | `aria-pressed="true"` | Pressed button |
 | `aria-invalid="true"` / `"false"` | Field with an error / accepted field. The `<small>` in the label turns red on error |
@@ -112,6 +112,7 @@ These are all the column classes: `.cols-2`, `.cols-3`, `.cols-1-2`, `.cols-1-3`
 | `.badge` | Short status label |
 | `.switch` | On a checkbox: `<input type="checkbox" class="switch">` |
 | `.tabs` | See below |
+| `.steps` | How it works: `<ol class="steps"><li><h3>…</h3><p>…</p></li></ol>`. With `aria-current="step"` on one `<li>` it shows progress, as in a checkout: earlier ones are ticked |
 | `.card` | Card look on another element. `<a class="card">` lifts on hover |
 | `.featured` | On one card, to make it stand out |
 | `.avatar` | On an `<img>` or initials. Size: `--as-size` |
@@ -127,6 +128,7 @@ These are all the column classes: `.cols-2`, `.cols-3`, `.cols-1-2`, `.cols-1-3`
 
 | Class | Use |
 | --- | --- |
+| `.horizontal` | On the direct parent of the labels (`<form>`, `<article>`, `<fieldset>`): labels beside their fields, above them on phones. Label width: `--as-label`, default `9rem` |
 | `.input-group` | Unit, icon or button inside a field: `<label>Price <span class="input-group"><span>€</span><input type="number"></span></label>`. Not the same as `.group` |
 | `.chips` | Pills: `<fieldset class="chips">` with `<label><input type="checkbox"> Basil</label>` items. Radios work too |
 | `.rating` | `<fieldset class="rating">` with a `<legend>` and one bare `<input type="radio" aria-label="1 star">` per star, all with the same `name` |
@@ -139,9 +141,6 @@ These are all the column classes: `.cols-2`, `.cols-3`, `.cols-1-2`, `.cols-1-3`
 | `.list` | Rows: `<ul class="list"><li><span class="avatar">AL</span> <div><strong>Ada</strong> <small>Owner</small></div> <button class="soft small">Edit</button></li></ul>`. A lone `<a>` in a row makes all of it clickable |
 | `.tree` | Nested `<ul class="tree">`. A branch is `<li><details><summary>src</summary><ul>…</ul></details></li>` |
 | `.timeline` | `<ol class="timeline"><li class="success"><time>9:41</time> <strong>Delivered</strong> <p>…</p></li></ol>` |
-| `.stepper` | `<ol class="stepper">` with `aria-current="step"` on one `<li>`. Earlier ones are ticked. Not the same as `.steps` |
-| `.compare` | Before and after with a handle to drag. Exactly three children: the left version, the right version (images, or any markup with `inert`), and `<input type="range" aria-label="…" oninput="this.parentElement.style.setProperty('--as-cut', this.value + '%')">`. The `oninput` is only for browsers without scroll-driven animations. To start elsewhere than the middle, set `value="25"` and `--as-cut: 25%` on the `.compare` |
-| `.carousel` | Its children become slides. Slide width: `--as-slide`. Give it `role="region"` and an `aria-label` |
 | `.chat` | `<ol class="chat"><li class="sent"><p>Hello</p> <small>9:41</small></li></ol>`. `.sent` marks your own |
 | `.toasts` | One container, `<div class="toasts" role="status"></div>`. Append an element to show it for `--as-duration`, default 6s. Add `.stay` to errors, with a close button |
 | `.ring` | `<div class="ring" style="--as-value: 72" role="progressbar" aria-valuenow="72" aria-label="Storage used">72%</div>` |
@@ -154,7 +153,8 @@ These are all the column classes: `.cols-2`, `.cols-3`, `.cols-1-2`, `.cols-1-3`
 | `.cta` | Panel in the primary colour. Use `.soft` buttons on it |
 | `.icon` | Tile for an emoji or inline `<svg>`. Size: `--as-size` |
 | `.stats` | `<dl class="stats"><div><dt>Teams</dt><dd>4,200</dd></div></dl>` |
-| `.steps` | `<ol class="steps"><li><h3>…</h3><p>…</p></li></ol>` |
+| `.carousel` | Its children become slides. Slide width: `--as-slide`. Give it `role="region"` and an `aria-label` |
+| `.compare` | Before and after with a handle to drag. Exactly three children: the left version, the right version (images, or any markup with `inert`), and `<input type="range" aria-label="…" oninput="this.parentElement.style.setProperty('--as-cut', this.value + '%')">`. The `oninput` is only for browsers without scroll-driven animations. To start elsewhere than the middle, set `value="25"` and `--as-cut: 25%` on the `.compare` |
 | `.stars` | `<span class="stars" style="--as-stars: 4.5" role="img" aria-label="4.5 out of 5 stars"></span>` |
 | `.phone`, `.browser` | Frame for a screenshot or markup. `data-url` fills the browser's address bar. Add `inert` to markup that is only a picture |
 | `.reveal` | Appears on scroll. Add `.left`, `.right` or `.zoom`; `.now` plays on load, delayed by `--as-delay` |

@@ -142,6 +142,5 @@ if (playground) {
     update();
   });
   styled?.addEventListener("load", update);
-  playground.addEventListener("reset", () => setTimeout(update));
   update();
 }

@@ -13,11 +13,11 @@ const NAV = {
   Start: ["getting-started", "customize", "color-modes"],
   Foundation: ["layout", "typography", "surfaces", "colors"],
   "Buttons and forms": ["button", "form", "select", "input-group", "chips", "rating", "dropzone"],
-  Navigation: ["nav", "navbar", "tabs", "stepper"],
+  Navigation: ["nav", "navbar", "tabs", "steps"],
   Overlays: ["dialog", "menu", "tooltip", "toast"],
-  Content: ["card", "details", "carousel", "compare", "chat", "note", "badge", "avatar", "icon"],
-  Data: ["table", "list", "tree", "timeline", "stats", "progress"],
-  "Landing page": ["cta", "steps", "review", "mockup", "reveal"],
+  Content: ["card", "details", "chat", "note", "badge", "avatar", "icon"],
+  Data: ["table", "list", "tree", "timeline", "progress"],
+  "Landing page": ["cta", "stats", "carousel", "compare", "review", "mockup", "reveal"],
 };
 
 // The navbar: each label and the page it opens.

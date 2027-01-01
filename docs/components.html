@@ -127,6 +127,13 @@
         </div>
       </form>
 
+      <form class="horizontal" onsubmit="return false">
+        <label>Street <input type="text"></label>
+        <label>Notes <textarea></textarea> <small>Anything the courier should know.</small></label>
+        <label><input type="checkbox"> Leave it with a neighbour</label>
+        <div class="row"><button>Save address</button> <button type="reset">Clear</button></div>
+      </form>
+
       <div class="cols-1-2">
         <div>
           <!-- component: select -->
@@ -218,8 +225,14 @@
         <section>Four stars from 212 people.</section>
       </div>
 
-      <!-- component: stepper -->
-      <ol class="stepper">
+      <!-- component: steps -->
+      <ol class="steps">
+        <li><h4>Connect</h4><p>Link the cards you already have.</p></li>
+        <li><h4>Set budgets</h4><p>One for each team or project.</p></li>
+        <li><h4>Relax</h4><p>Receipts file themselves.</p></li>
+      </ol>
+
+      <ol class="steps">
         <li><a href="#navigation">Basket</a></li>
         <li><a href="#navigation">Address</a></li>
         <li aria-current="step">Payment</li>
@@ -319,22 +332,6 @@
         <summary>Do you repair things?</summary>
         <p>Yes, for as long as we can find the parts.</p>
       </details>
-
-      <!-- component: carousel -->
-      <div class="carousel" style="--as-slide: 14rem" role="region" aria-label="Desks">
-        <article><h4>Ash</h4><p>€ 640</p></article>
-        <article><h4>Oak</h4><p>€ 720</p></article>
-        <article><h4>Walnut</h4><p>€ 890</p></article>
-        <article><h4>Cherry</h4><p>€ 810</p></article>
-        <article><h4>Beech</h4><p>€ 590</p></article>
-      </div>
-
-      <!-- component: compare -->
-      <div class="compare">
-        <img src="assets/backgrounds/day-sky-1080p.webp" alt="A blue sky with clouds" loading="lazy" style="aspect-ratio: 3">
-        <img src="assets/backgrounds/night-sky-1080p.webp" alt="A night sky with a moon" loading="lazy" style="aspect-ratio: 3">
-        <input type="range" aria-label="Compare day and night">
-      </div>
 
       <!-- component: chat -->
       <ol class="chat">
@@ -463,13 +460,6 @@
         </div>
       </div>
 
-      <!-- component: stats -->
-      <dl class="stats">
-        <div><dt>Teams</dt><dd>4,200</dd></div>
-        <div><dt>Receipts filed</dt><dd>1.8 M</dd></div>
-        <div><dt>Average setup</dt><dd>9 min</dd></div>
-      </dl>
-
       <!-- component: progress -->
       <div class="cols-1-2">
         <div>
@@ -506,12 +496,28 @@
         <div class="row"><a class="button soft large" href="getting-started.html">Get started</a></div>
       </div>
 
-      <!-- component: steps -->
-      <ol class="steps">
-        <li><h4>Connect</h4><p>Link the cards you already have.</p></li>
-        <li><h4>Set budgets</h4><p>One for each team or project.</p></li>
-        <li><h4>Relax</h4><p>Receipts file themselves.</p></li>
-      </ol>
+      <!-- component: stats -->
+      <dl class="stats">
+        <div><dt>Teams</dt><dd>4,200</dd></div>
+        <div><dt>Receipts filed</dt><dd>1.8 M</dd></div>
+        <div><dt>Average setup</dt><dd>9 min</dd></div>
+      </dl>
+
+      <!-- component: carousel -->
+      <div class="carousel" style="--as-slide: 14rem" role="region" aria-label="Desks">
+        <article><h4>Ash</h4><p>€ 640</p></article>
+        <article><h4>Oak</h4><p>€ 720</p></article>
+        <article><h4>Walnut</h4><p>€ 890</p></article>
+        <article><h4>Cherry</h4><p>€ 810</p></article>
+        <article><h4>Beech</h4><p>€ 590</p></article>
+      </div>
+
+      <!-- component: compare -->
+      <div class="compare">
+        <img src="assets/backgrounds/day-sky-1080p.webp" alt="A blue sky with clouds" loading="lazy" style="aspect-ratio: 3">
+        <img src="assets/backgrounds/night-sky-1080p.webp" alt="A night sky with a moon" loading="lazy" style="aspect-ratio: 3">
+        <input type="range" aria-label="Compare day and night">
+      </div>
 
       <!-- component: review -->
       <figure>

@@ -1,40 +1,58 @@
-/* <ol class="steps">: numbered beads, each followed by an engraved groove. */
+/* <ol class="steps">: numbered beads joined by a groove. With aria-current="step" on one of them, it shows progress. */
 @layer angelside.components {
   .steps {
     display: grid;
-    @media (min-width: 48rem) { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-    gap: calc(var(--as-space) * 2) var(--as-space);
+    grid-auto-columns: minmax(0, 1fr);
+    row-gap: calc(var(--as-space) * 2);
     padding: 0;
     list-style: none;
     counter-reset: step;
+    text-align: center;
+    @media (min-width: 48rem) { grid-auto-flow: column; }
+    /* Progress is read at a glance, so it stays on one line on phones too. */
+    &:has(> [aria-current]) { grid-auto-flow: column; font-size: 0.875rem; line-height: 1.35; }
 
     & > li {
       position: relative;
       margin: 0;
+      padding-inline: 0.25rem;
       counter-increment: step;
 
       &::before {
         content: counter(step);
         display: grid;
         place-content: center;
-        width: 2.5rem;
-        height: 2.5rem;
-        margin-bottom: var(--as-space);
+        width: 2.25rem;
+        height: 2.25rem;
+        margin: 0 auto calc(var(--as-space) * 0.6);
+        border: 1px solid var(--as-filled-border-color);
         border-radius: 50%;
+        font-size: 1rem;
         font-weight: 700;
         color: var(--as-filled-text-color);
         text-shadow: var(--as-filled-text-shadow);
         background: var(--as-filled-background);
         box-shadow: var(--as-filled-shadow);
       }
-      &::after {
+      /* The groove back to the step before. */
+      &:not(:first-child)::after {
         content: "";
         position: absolute;
-        top: calc(1.25rem - 1px);
-        inset-inline: 3.25rem 0;
+        top: calc(1.125rem - 1px);
+        inset-inline: calc(-50% + 1.6rem) calc(50% + 1.6rem);
         height: 2px;
         background: linear-gradient(var(--as-border-color) 50%, var(--as-highlight-color) 50%);
       }
+
+      &:has(~ [aria-current])::before { content: "✓" / "Done"; }
+      &:is([aria-current], :has(~ [aria-current]))::after { background: var(--as-primary); }
+      &[aria-current] { font-weight: 650; }
+      &[aria-current]::before { outline: 3px solid var(--as-tinted-border-color); outline-offset: 1px; }
+      &[aria-current] ~ li {
+        color: var(--as-text-color-muted);
+        &::before { border-color: var(--as-border-color); color: inherit; text-shadow: none; background: var(--as-sunk-background); box-shadow: var(--as-sunk-shadow); }
+      }
     }
+    @media (width < 48rem) { &:not(:has(> [aria-current])) > li::after { display: none; } }
   }
 }

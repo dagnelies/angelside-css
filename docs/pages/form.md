@@ -21,6 +21,29 @@ Add help text with `<small>`.
 </form>
 ```
 
+## Horizontal
+
+`.horizontal` puts the labels beside their fields, aligned towards them. Set it on the element that directly holds the labels: a `<form>`, a card or a `<fieldset>`. On phones, the labels move back above the fields.
+
+```html demo
+<form class="horizontal">
+  <label>Name <input type="text" placeholder="Ada Lovelace"></label>
+  <label>Email <input type="email"> <small>We only write about your order.</small></label>
+  <label>Country
+    <select>
+      <option>Belgium</option>
+      <option>Germany</option>
+      <option>Luxembourg</option>
+    </select>
+  </label>
+  <label>Message <textarea></textarea></label>
+  <label><input type="checkbox"> Send me a copy</label>
+  <div class="row"><button>Send</button> <button type="reset">Clear</button></div>
+</form>
+```
+
+`--as-label` sets the width of the labels, `9rem` by default. Checkboxes and buttons line up with the fields.
+
 ## Side by side
 
 ```html demo

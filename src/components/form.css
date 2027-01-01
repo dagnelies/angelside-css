@@ -82,4 +82,30 @@
 
   legend { padding: 0 0.5em; font-weight: 600; }
   output { font-variant-numeric: tabular-nums; }
+
+  /* .horizontal, on the parent of the labels, puts their text beside the field. Phones have no room for that. */
+  @media (min-width: 48rem) {
+    .horizontal {
+      --as-indent: calc(var(--as-label, 9rem) + var(--as-space));
+
+      & > label:not(.dropzone, :has(> :is([type="checkbox"], [type="radio"]))) {
+        display: grid;
+        grid-template-columns: var(--as-label, 9rem) minmax(0, 1fr);
+        column-gap: var(--as-space);
+        align-items: center;
+        text-align: end; /* next to its field, however short it is */
+        & > * { grid-column: 2; text-align: start; }
+        & > :not(small) { margin-top: 0; }
+        /* Level with the first line of a tall field, not with its middle. */
+        &:has(> :is(textarea, select[multiple])) {
+          --as-offset: calc(var(--as-space) * 0.55 + 1px);
+          align-items: start;
+          padding-top: var(--as-offset);
+          & > :is(textarea, select) { margin-top: calc(var(--as-offset) * -1); }
+        }
+      }
+      /* What has no text in front lines up with the fields. */
+      & > label:has(> :is([type="checkbox"], [type="radio"])), & > label + :is(button, .row) { margin-inline-start: var(--as-indent); }
+    }
+  }
 }

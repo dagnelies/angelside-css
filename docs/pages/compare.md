@@ -4,7 +4,7 @@
 
 ## Pictures
 
-The first child is on the left of the handle, the second on the right. The range input moves the handle, and it works with a mouse, a finger and the arrow keys.
+The first child is on the left of the handle, the second on the right. The range input moves the handle, and it works with a mouse, a finger and the arrow keys. On touch screens, swiping next to the handle scrolls the page as usual.
 
 ```html demo
 <div class="compare">
@@ -18,7 +18,7 @@ Use pictures of the same size. The second one is cropped to fit if they differ.
 
 ## Markup
 
-Any two elements will do. The input covers them, so they can only be looked at: add `inert` to keep them out of reach of the keyboard as well.
+Any two elements will do. Add `inert` when they are only there to be looked at, so that nobody clicks or tabs into the hidden part.
 
 ```html demo
 <div class="compare">

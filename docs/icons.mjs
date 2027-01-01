@@ -35,7 +35,6 @@ export default {
   rating: "m7 4 1.500 3 3.500.500-2.500 2.300.600 3.200L7 11.500 3.900 13l.600-3.200L2 7.500 5.500 7zM14 17h8M2 17h8M15 8h7",
   dropzone: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 8v8M9 13l3 3 3-3",
   navbar: "M3 5h18v14H3zM3 10h18M6 7.500h3M14 7.500h1M17 7.500h1",
-  stepper: "M5 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 12h8",
   toast: "M4 4h16v16H4zM11 14h6v3h-6z",
   carousel: "M7 5h10v11H7zM3 7v7M21 7v7M9 20v.01M12 20v.01M15 20v.01",
   compare: "M4 5h16v14H4zM12 3v18M9 10l-2 2 2 2M15 10l2 2-2 2",
