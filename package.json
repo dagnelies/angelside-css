@@ -1,7 +1,14 @@
 {
   "name": "angelside-css",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Featherlight simplicity: a small, classless-first CSS framework.",
+  "keywords": ["css", "css-framework", "classless", "dark-mode", "components", "ui"],
+  "homepage": "https://dagnelies.github.io/angelside-css/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dagnelies/angelside-css.git"
+  },
+  "bugs": "https://github.com/dagnelies/angelside-css/issues",
   "license": "MIT",
   "type": "module",
   "style": "dist/angelside.css",

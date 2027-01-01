@@ -20,7 +20,21 @@ Download [angelside.min.css](https://dagnelies.github.io/angelside-css/dist/ange
 <link rel="stylesheet" href="angelside.min.css">
 ```
 
-**npm: coming soon.** The package is not published yet.
+Or link it from a CDN:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/angelside-css@0.1/dist/angelside.min.css">
+```
+
+Or install it from npm, and import it in your CSS if you use a bundler:
+
+```shell
+npm install angelside-css
+```
+
+```css
+@import "angelside-css";
+```
 
 ## Use
 
@@ -40,11 +54,11 @@ Theme it with a few properties:
 :root { --as-primary: #b4552d; --as-radius: 0.3rem; --as-depth: 0.6; }
 ```
 
-Import only what you need, from a copy of `src/` in your project:
+Import only what you need:
 
 ```css
-@import "./angelside/core.css";
-@import "./angelside/components/button.css";
+@import "angelside-css/core.css";
+@import "angelside-css/components/button.css";
 ```
 
 ## Coding agents

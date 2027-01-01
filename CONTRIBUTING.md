@@ -19,3 +19,14 @@ Create `src/components/ribbon.css`:
 ```
 
 Then follow the steps under "Adding or changing a component" in [AGENTS.md](AGENTS.md).
+
+## Releasing
+
+Raise the version, which also commits and tags it, and push both:
+
+```shell
+npm version minor   # or patch, major
+git push --follow-tags
+```
+
+Then create a GitHub release from that tag. [publish.yml](.github/workflows/publish.yml) publishes it to npm. A release marked as pre-release goes to the `next` tag on npm, and `latest` stays as it is.

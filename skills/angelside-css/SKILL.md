@@ -18,7 +18,7 @@ Plain semantic HTML is already styled. Write the right element first, add a clas
 
 ## Setup
 
-One stylesheet. Look for `angelside.min.css` in the project, or for a copy of the source with `core.css` and `components/`. If neither is there, download https://dagnelies.github.io/angelside-css/dist/angelside.min.css into the project. The package is not on npm yet: don't run `npm install angelside-css`, and don't invent a CDN link.
+One stylesheet. Look for `angelside.min.css` in the project, for `angelside-css` in `package.json`, or for a copy of the source with `core.css` and `components/`. If none is there and the project has a bundler, run `npm install angelside-css` and put `@import "angelside-css";` in its CSS. Otherwise download https://dagnelies.github.io/angelside-css/dist/angelside.min.css into the project.
 
 ```html
 <!doctype html>

@@ -36,19 +36,35 @@ That page is complete: a sticky header, centred content and dark mode are alread
 
 ### npm
 
-<p class="note info"><strong>Coming soon.</strong> Angelside is not on npm yet. Until then, use the download above, or copy the source as shown below.</p>
+```shell
+npm install angelside-css
+```
+
+With a bundler, import it in your CSS:
+
+```css
+@import "angelside-css";
+```
+
+### CDN
+
+jsDelivr serves the npm package, so you can also link it without a download:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/angelside-css@0.1/dist/angelside.min.css">
+```
 
 ## Import only some components
 
-Every component is a separate file in `src/components`. Copy the `src/` folder from [the repository](https://github.com/dagnelies/angelside-css) into your project, for example as `angelside/`. Import `core.css` first, then what you need:
+Every component is a separate file. Import `core.css` first, then what you need:
 
 ```css
-@import "./angelside/core.css";
-@import "./angelside/components/button.css";
-@import "./angelside/components/form.css";
+@import "angelside-css/core.css";
+@import "angelside-css/components/button.css";
+@import "angelside-css/components/form.css";
 ```
 
-This works in the browser as it is. A bundler also flattens the imports into one file, which loads faster. Components depend on the core and not on each other. The one exception is the [navbar](navbar.html), which is made of `nav.css`, `menu.css` and `button.css`.
+The bundler flattens the imports into one file. Without a bundler, copy the `src/` folder from [the repository](https://github.com/dagnelies/angelside-css) into your project and import the files by their path: that works in the browser as it is. Components depend on the core and not on each other. The one exception is the [navbar](navbar.html), which is made of `nav.css`, `menu.css` and `button.css`.
 
 | Part | Contains |
 | --- | --- |
